@@ -11,7 +11,6 @@ Port / recompilación estática de *Crash Tag Team Racing* (PS2, `SLES_534.39`) 
 - `jugar/` — Carpeta de ejecución del juego (`juego.exe`, `tarjeta/`, `idioma.txt`, `nuevos.bin`).
 - `cttr_elf/` — Archivos ELF de referencia del juego (`SLES_534.39`, extraídos por el usuario).
 - `src/` — Código fuente y módulos del port (`gen/`, `genmut/`, `s_gen/`, `s_genmut/`, `gl/`, `gpusrc/`, `inst/`, `ext/`).
-- `ports/` — Ports y experimentos alternativos (`nx/`, `sw_hola/`).
 - `snapshots/` — Copias y snapshots históricos de desarrollo (`base*`, `dbg*`, `fix107`, `new80`, `bak20`, `v8_guardado`, `wipcur`).
 
 ## Uso rápido
