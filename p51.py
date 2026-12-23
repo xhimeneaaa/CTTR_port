@@ -1,0 +1,25 @@
+def sub(p,*prs):
+    s=open(p).read()
+    for a,b in prs:
+        assert s.count(a)==1,(p,a,s.count(a)); s=s.replace(a,b)
+    open(p,'w').write(s)
+s=open('gs.h').read()
+i=s.index("/* --- estado de dibujo --- */"); j=s.index("static void gs_reg(int r, u64 v) {")
+s=s[:i]+'static u32 x16(u32, u32, u32, int);\n#include "raster.h"\n'+s[j:]
+s=s.replace("static void img_data(const u8 *d, u32 n) { u64 t","static void gs_flush(void);\nstatic void img_data(const u8 *d, u32 n) { gs_flush(); { u64 t").replace("tc_img += __rdtsc() - t; }","tc_img += __rdtsc() - t; } }")
+s=s.replace("static void img_local(void) {\n","static void img_local(void) {\n    gs_flush();\n")
+a="    n = f == 0x13 || f == 0x1b ? 256 : 16;\n    for (i = 0; i < n; i++) {\n        u32 v, x, y"; assert s.count(a)==1
+s=s.replace(a,"    clut_hazard(cbp);\n"+a).replace("/* --- paleta --- */","/* --- paleta --- */\nstatic void clut_hazard(u32 cbp);")
+s=s.replace("static void gs_reg(int r, u64 v) {","static void clut_hazard(u32 b) { if ((b + 4 > pfb && b < pfe) || (b + 4 > pzb && b < pze)) gs_flush(); }\nstatic void gs_reg(int r, u64 v) {")
+open('gs.h','w').write(s)
+s=open('video.c').read()
+s=s.replace('#include "rt.h"','#define NOMINMAX\n#define WIN32_LEAN_AND_MEAN\n#include <windows.h>\n#pragma comment(lib, "synchronization.lib")\n#include "rt.h"',1)
+s=s.replace("static void xgkick(u32 q) {","static u32 chk_n, kick_h; static int kick_mute;\nstatic void xgkick(u32 q) {")
+s=s.replace("    gp[1].left = 0; v1_kick++;","    { u32 i; if (kick_mute || chk_n) for (i = 0; i < 0x1000; i++) kick_h = kick_h * 31 + ((u32 *)b)[i]; } if (kick_mute) return;\n    gp[1].left = 0; v1_kick++;")
+s=s.replace("static void mscal(u32 a) {",'#include "vu1.h"\nstatic void mscal(u32 a) {').replace("k = tc_ras; vrun1(a);","k = tc_ras; static int ck = -1; if (ck < 0) ck = getenv(\"VUCHK\") != 0; if (ck) vrun1c(a); else vrun1f(a);")
+s=s.replace("v1_mpg++; }","v1_mpg++; vu1_dirty((im * 8) & 0x3ff8, need / 2); }")
+s=s.replace("ini = 1; gs_init();","ini = 1; gs_init(); r_init();")
+s=s.replace("/* imagen visible en 32 bits","static int vini;\n/* imagen visible en 32 bits").replace("    u64 *g = (u64 *)(hwmem + 0x800000), pm","    if (nwk) gs_flush(); { u64 *g = (u64 *)(hwmem + 0x800000), pm").replace("    *pw = w; *ph = h;\n}","    *pw = w; *ph = h; }\n}")
+s=s.replace("void video_stats(void) {",'void video_stats(void) {\n    printf("HILOS=%d vaciados=%u VU1 comparadas=%u distintas=%u\\n", nwk, rflush, chk_n, chk_bad);')
+open('video.c','w').write(s)
+v=open('vu1.h').read().replace("static u32 chk_n, chk_bad, kick_h; static int kick_mute;","static u32 chk_bad;"); open('vu1.h','w').write(v)

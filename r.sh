@@ -1,0 +1,2 @@
+S=/c/Users/mortal/AppData/Local/Temp/claude/aea2d7695cf626cc/315d55ec-b9ee-4ec1-bf86-f13d8afc731e/scratchpad
+cp boot.c *.h $S/full; cd $S/full; cmd //c '..\bb1.bat' | grep error && exit; bash ../run.sh ${1:-2000000000} ${2:-60} >/dev/null 2>&1; grep -av "^VIF1\|^   \|^ \[\|80000701" ../boot.log | grep -an "^FIO abre\|CD lee\|RAD\|RPC nuevo\|BLOQ\|HILO\|TAREA\|tarea\|codigo\|fallo\|arranca\|sin hacer"|tail -${3:-25}|cut -c1-200; tail -23 ../boot.log | cut -c1-300

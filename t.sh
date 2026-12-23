@@ -1,0 +1,3 @@
+S=/c/Users/mortal/AppData/Local/Temp/claude/aea2d7695cf626cc/315d55ec-b9ee-4ec1-bf86-f13d8afc731e/scratchpad
+cp boot.c video.c *.h $S/full; cd $S; python -I trace4.py; cd full; rm -f boott.exe; cmd //c '..\bb3.bat' | grep -i error; [ -f boott.exe ] || { echo NO COMPILA; exit 1; }
+timeout $(($1+25)) ./boott.exe ../cttr_elf/SLES_534.39 4294967295 "C:/Users/mortal/Downloads/Crash Tag Team Racing (Europe, Australia) (En,Fr,De,Es,It,Nl).iso" $1 > ../tr.log 2>&1; grep -a "^FIN\|fallo\|^interrup\|^TAREA\|^pila\|sin hacer\|^cambios\|VIDEO\|VU1\|FRAME=\|COP0\|mando\|lee IOP\|IOP sin" ../tr.log | cut -c1-300; grep -a "RPC nuevo" ../tr.log|tail -5; grep -a "CD lee" ../tr.log | sed -n '1p;$p'; grep -ac "CD lee" ../tr.log

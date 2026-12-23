@@ -1,0 +1,159 @@
+#include <windows.h>
+#include <stdio.h>
+#include <string.h>
+
+static void error(const char *msg) {
+    MessageBoxA(NULL, msg, "Crash Tag Team Racing", MB_ICONERROR);
+}
+
+/* Ejecuta un comando sin consola y devuelve su codigo de salida (-1 si no arranca) */
+static int ejecutar(char *cmd, HANDLE salida) {
+    STARTUPINFOA si = { sizeof(si) };
+    PROCESS_INFORMATION pi;
+    DWORD codigo = 0;
+    if (salida) {
+        si.dwFlags = STARTF_USESTDHANDLES;
+        si.hStdOutput = si.hStdError = salida;
+    }
+    if (!CreateProcessA(NULL, cmd, NULL, NULL, salida != NULL,
+                        CREATE_NO_WINDOW, NULL, NULL, &si, &pi))
+        return -1;
+    WaitForSingleObject(pi.hProcess, INFINITE);
+    GetExitCodeProcess(pi.hProcess, &codigo);
+    CloseHandle(pi.hThread);
+    CloseHandle(pi.hProcess);
+    return (int)codigo;
+}
+
+/* Crea controles.txt si no existe (se puede editar) y lo abre en el Bloc de notas */
+static void mostrar_controles(void) {
+    const char *ruta = "..\\controles.txt";
+    if (GetFileAttributesA(ruta) == INVALID_FILE_ATTRIBUTES) {
+        FILE *t = fopen(ruta, "w");
+        if (!t) return;
+        fputs("CONTROLES - Crash Tag Team Racing\n\n"
+              "Flechas  = mover\n"
+              "Z        = X\n"
+              "X        = circulo\n"
+              "A        = cuadrado\n"
+              "S        = triangulo\n"
+              "Enter    = START\n"
+              "Q / W    = L1 / R1\n"
+              "1 / 2    = L2 / R2\n\n"
+              "Mando PS4 o Xbox: conectalo antes de abrir el juego.\n"
+              "Botones iguales a los de PS2 (Share = SELECT, Options = START).\n\n"
+              "F2 = proporcion 4:3 o estirado\n"
+              "F3 = suave o pixelado\n"
+              "F4 = cambiar idioma (se aplica al volver a abrir el juego)\n\n"
+              "El menu tarda unos 15 segundos. Cierra la ventana del juego para salir.\n", t);
+        fclose(t);
+    }
+    STARTUPINFOA si = { sizeof(si) };
+    PROCESS_INFORMATION pi;
+    char cmd[] = "notepad.exe ..\\controles.txt";
+    if (CreateProcessA(NULL, cmd, NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi)) {
+        CloseHandle(pi.hThread);
+        CloseHandle(pi.hProcess);
+    }
+}
+
+static void set_env_default(const char *nombre, const char *valor) {
+    char tmp[8];
+    if (GetEnvironmentVariableA(nombre, tmp, sizeof(tmp)) == 0 &&
+        GetLastError() == ERROR_ENVVAR_NOT_FOUND) {
+        SetEnvironmentVariableA(nombre, valor);
+    }
+}
+
+static int buscar_dir_jugar(char *out, size_t cap) {
+    char exe[MAX_PATH];
+    DWORD n = GetModuleFileNameA(NULL, exe, MAX_PATH);
+    if (n > 0 && n < MAX_PATH) {
+        char *slash = strrchr(exe, '\\');
+        if (slash) {
+            *slash = '\0';
+            snprintf(out, cap, "%s\\jugar", exe);
+            DWORD attr = GetFileAttributesA(out);
+            if (attr != INVALID_FILE_ATTRIBUTES && (attr & FILE_ATTRIBUTE_DIRECTORY))
+                return 1;
+        }
+    }
+    char perfil[MAX_PATH];
+    if (GetEnvironmentVariableA("USERPROFILE", perfil, MAX_PATH)) {
+        snprintf(out, cap, "%s\\Documents\\CTTR_port\\jugar", perfil);
+        DWORD attr = GetFileAttributesA(out);
+        if (attr != INVALID_FILE_ATTRIBUTES && (attr & FILE_ATTRIBUTE_DIRECTORY))
+            return 1;
+    }
+    return 0;
+}
+
+int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
+    char perfil[MAX_PATH], dir[MAX_PATH * 2], iso[MAX_PATH * 2], cmd[MAX_PATH * 4];
+    char debug[8] = "";
+    (void)a; (void)b; (void)c; (void)d;
+
+    if (!buscar_dir_jugar(dir, sizeof(dir))) {
+        error("No existe la carpeta jugar junto al lanzador ni en Documents\\CTTR_port\\jugar.");
+        return 1;
+    }
+    if (!SetCurrentDirectoryA(dir)) {
+        error("No se pudo acceder a la carpeta jugar.");
+        return 1;
+    }
+
+    if (GetEnvironmentVariableA("CTTR_ISO", iso, sizeof(iso)) == 0) {
+        if (!GetEnvironmentVariableA("USERPROFILE", perfil, MAX_PATH)) {
+            error("No se encontro USERPROFILE y CTTR_ISO no esta definida.");
+            return 1;
+        }
+        snprintf(iso, sizeof(iso),
+                 "%s\\Downloads\\Crash Tag Team Racing (Europe, Australia) (En,Fr,De,Es,It,Nl).iso",
+                 perfil);
+    }
+    if (GetFileAttributesA(iso) == INVALID_FILE_ATTRIBUTES) {
+        error("No se encontro la ISO del juego (usa Descargas o la variable CTTR_ISO).");
+        return 1;
+    }
+
+    if (GetFileAttributesA("..\\cttr_elf\\SLES_534.39") == INVALID_FILE_ATTRIBUTES) {
+        error("Falta cttr_elf\\SLES_534.39. Extraelo de tu propia ISO y copialo en la carpeta cttr_elf.");
+        return 1;
+    }
+
+    /* copia de seguridad de la partida */
+    if (GetFileAttributesA("tarjeta") != INVALID_FILE_ATTRIBUTES) {
+        char copia[] = "xcopy tarjeta tarjeta_inicio /E /I /Y /Q";
+        ejecutar(copia, NULL);
+    }
+
+    GetEnvironmentVariableA("CTTR_DEBUG", debug, sizeof(debug));
+    if (debug[0] == '1') {
+        WIN32_FIND_DATAA f;
+        HANDLE h = FindFirstFileA("foto*.bmp", &f);
+        if (h != INVALID_HANDLE_VALUE) {
+            do DeleteFileA(f.cFileName); while (FindNextFileA(h, &f));
+            FindClose(h);
+        }
+        set_env_default("GRABA", "partida");
+        set_env_default("FOTOS", "3000");
+    }
+
+    set_env_default("VENTANA", "1");
+    set_env_default("CHOP", "1");
+    set_env_default("VUBLK", "nuevos.bin");
+
+    SECURITY_ATTRIBUTES sa = { sizeof(sa), NULL, TRUE };
+    HANDLE log = CreateFileA("jugar.log", GENERIC_WRITE, FILE_SHARE_READ, &sa,
+                             CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (log == INVALID_HANDLE_VALUE) { error("No se pudo crear jugar.log (el juego ya esta abierto?)."); return 1; }
+
+    mostrar_controles();
+
+    snprintf(cmd, sizeof(cmd), "\".\\juego.exe\" ..\\cttr_elf\\SLES_534.39 4294967295 \"%s\"", iso);
+    int r = ejecutar(cmd, log);
+    CloseHandle(log);
+    if (r == -1) error("No se pudo iniciar juego.exe.");
+    else if (r != 0) error("El juego se cerro con un error. Revisa jugar\\jugar.log.");
+    return r;
+}

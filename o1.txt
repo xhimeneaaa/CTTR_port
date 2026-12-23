@@ -1,0 +1,54 @@
+mando abre puerto=0 datos=5e0e40
+mando abre puerto=1 datos=5e0f40
+CD lee IOP t=738727 lbn=1838045 sectores=4 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683074 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683090 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683106 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683122 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683138 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683154 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683170 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683186 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683202 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683218 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683234 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683250 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683266 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683282 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683298 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683314 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683330 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683346 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683362 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683378 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683394 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683410 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683426 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683442 sectores=16 destino=0 modo=0
+CD lee IOP t=741930 lbn=1683458 sectores=16 destino=0 modo=0
+CD lee IOP t=741946 lbn=1683474 sectores=16 destino=0 modo=0
+CD lee IOP t=741946 lbn=1683490 sectores=16 destino=0 modo=0
+CD lee IOP t=741946 lbn=1683506 sectores=16 destino=0 modo=0
+CD lee IOP t=741946 lbn=1683522 sectores=16 destino=0 modo=0
+CD lee IOP t=741946 lbn=1683538 sectores=16 destino=0 modo=0
+CD lee IOP t=741946 lbn=1842471 sectores=16 destino=0 modo=0
+IOP sin memoria: 526336
+CD lee IOP t=811383 lbn=1936069 sectores=16 destino=0 modo=0
+CD lee IOP t=811383 lbn=1936089 sectores=8 destino=0 modo=0
+FIN codigo=1 pc=4e6894 funcion=4e6890 saltos=1825996007 syscalls=35022472
+mando: 1:2 6:1 8:1 10:1 16:1 18:1 refrescos=11757 modo=79
+cambios de hilo=29806 refrescos=11762
+CD lecturas=1047 sectores=17694 fallos=0 busquedas=0
+RAD: listo=1 abiertos=0 lecturas=0 cierres=0 fallos=0 otras=9 | modulos=10 memoria=19b800 | avisos perdidos=0
+pila: 3a14f0 3a11c0 1a5884 1d4580 1d2ac8 26e350 10037c 1f9f1c 100210
+COPIAS=6310 HILOS=9 vaciados=196851 motivos fb=72425 tex=60934 subida=56762 paleta=4059 enlinea=6545404 pixeles comparados=0 distintos=0 VU1 comparadas=0 distintas=0
+VIDEO dma=14919818 mpg=248894 unpack=8316611 malVIF=0 | VU1 lanz=2244597 pasos=1315747190 malas=0 largas=0 kicks=4790931 | GS prims=42778083 pix=0 subidas=338011 imgqw=138354680 fmtmal=0 resto=0 esperas=14735609
+FRAME=a0050 ZBUF=1010000f0 SCI=1ff0000027f0000 OFF=700000006c00 TEST=3000a gif 280948544 599221968 2251615024
+RPC nuevo 80000400 num=3 a los 31738334
+RPC nuevo 80000400 num=5 a los 31738721
+RPC nuevo 80000400 num=a a los 31738758
+RPC nuevo 80000400 num=e a los 31739209
+RPC nuevo 80000003 num=8 a los 32069456
+CD lee t=730290 lbn=16 sectores=1 destino=884e00 modo=0
+CD lee t=813712 lbn=122642 sectores=8 destino=cfb800 modo=0
+1047

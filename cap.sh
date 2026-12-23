@@ -1,0 +1,2 @@
+S=/c/Users/mortal/AppData/Local/Temp/claude/aea2d7695cf626cc/315d55ec-b9ee-4ec1-bf86-f13d8afc731e/scratchpad
+cd $S/full; rm -f foto*.bmp; env FOTOS=1000 SIN_ALTAVOZ=1 $2 timeout -k 5 95 ./boott.exe ../cttr_elf/SLES_534.39 4294967295 "C:/Users/mortal/Downloads/Crash Tag Team Racing (Europe, Australia) (En,Fr,De,Es,It,Nl).iso" 52 > ../tl.log 2>&1; mkdir -p ../let$1; rm -f ../let$1/*; cp foto*.bmp ../let$1/; rm -rf tarjeta; grep -a IMAGENES ../tl.log | tail -2 | cut -c1-30

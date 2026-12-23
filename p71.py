@@ -1,0 +1,8 @@
+s=open('video.c').read()
+s=s.replace("static int dchain(u8 *ch, int vif) {","static struct { u32 k, a, w0, w1, wp, t, n; } dlog[64]; static u32 dln;\nstatic void dlg(u32 k, u32 a, u32 w0, u32 w1, u32 wp) { u32 i = dln++ & 63; dlog[i].k = k; dlog[i].a = a; dlog[i].w0 = w0; dlog[i].w1 = w1; dlog[i].wp = wp; dlog[i].n = v1_dma; dlog[i].t = (u32)GetTickCount64(); }\nstatic int dchain(u8 *ch, int vif) {",1)
+s=s.replace("tadr = mnext; if (mstop) { v1run();","tadr = mnext; if (mstop) { dlg(1, tadr, mq, mdat, wp); v1run();",1)
+s=s.replace("tadr = mnext; if (mstop) break; continue;","tadr = mnext; if (mstop) { dlg(2, tadr, w0, ad, wp); break; } continue;",1)
+s=s.replace("if (stop || ((w0 >> 31) && (chcr & 0x80))) break;","if (stop || ((w0 >> 31) && (chcr & 0x80))) { if (mf) dlg(3, tadr, w0, ad, wp); break; }",1)
+s=s.replace("if (vif && !(chcr & 1)) { *qwc = 0; return 1; }","if (vif && !(chcr & 1)) { dlg(4, tadr, chcr, *qwc, wp); *qwc = 0; return 1; }",1)
+s=s.replace('    printf("CADENA','    { u32 i; for (i = 0; i < 64; i++) printf("PARO %u tipo=%u tadr=%x w0=%x w1=%x wp=%x n=%u t=%u@n", i, dlog[(dln + i) & 63].k, dlog[(dln + i) & 63].a, dlog[(dln + i) & 63].w0, dlog[(dln + i) & 63].w1, dlog[(dln + i) & 63].wp, dlog[(dln + i) & 63].n, dlog[(dln + i) & 63].t); printf("ahora t=%u n=%u@n", (u32)GetTickCount64(), v1_dma); }\n    printf("CADENA'.replace('@',chr(92)),1)
+open('video.c','w').write(s)

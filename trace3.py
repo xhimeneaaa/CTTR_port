@@ -1,0 +1,5 @@
+s = open('full/boot.c').read(); a = '    printf("SPR bytes'; assert s.count(a) == 1
+open('full/boott.c', 'w').write(s.replace(a, r'''    { Ctx *q = vctx; u32 sp = 0x1fe0000, k; for (k = sp; k < 0x1ff0000; k += 4) if (L32(q, k) == 0x208670 || L32(q, k) == 0x208cf8 || L32(q, k) == 0x208dd0 || L32(q, k) == 0x259e80) printf("  ret %x en %x\n", L32(q, k), k);
+      { u32 *g = (u32 *)0; u32 x, n = 0; for (x = 0x600000; x < 0x1fe0000 && n < 10; x += 4) if (L32(q, x + 28) == 0xffffffff && L32(q, x + 80) && L32(q, x + 80) < 2 && L32(q, x + 8) > 0x600000 && L32(q, x + 8) < 0x1fe0000 && L32(q, L32(q, x + 8)) > 0x4f0000 && L32(q, L32(q, x + 8)) < 0x600000 && L32(q, x + 84) < 2) {
+        u32 p = L32(q, x + 8), v = L32(q, p), j; n++; printf("  REP %x:", x); for (j = 0; j < 92; j += 4) printf(" %x", L32(q, x + j)); printf("\n   jug %x vt=%x f104=%x f120=%x f128=%x:", p, v, L32(q, v + 108), L32(q, v + 124), L32(q, v + 132)); for (j = 0; j < 160; j += 4) printf(" %x", L32(q, p + j)); puts(""); } } }
+''' + a))

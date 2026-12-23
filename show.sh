@@ -1,0 +1,1 @@
+for f in "$@"; do awk -v f="fn_00$f(Ctx" 'index($0,"EXPORT")==1{p=index($0,f)>0} p' full/p*.c | sed -E 's/\{u32 s=\(u32\)R\(29\);int e=([^;]*);.*goto RES;\}\}/ CALL \1 /; s/if\(\+\+c->n>c->lim\)return 1;//; s/\(u32\)//g; s/X32//g; /^L[0-9]+:\{;\}/d; /^RES/d; /S64\(c,R\(29|L64\(c,R\(29/d' | cut -c1-120; done

@@ -1,0 +1,35 @@
+# Temporales y logs
+*.log
+*.log.k
+*.tmp
+*.bak
+__pycache__/
+*.pyc
+
+# Capturas y volcados de prueba
+*.bmp
+*.png
+*.bin
+jugar/foto*.bmp
+jugar/partida*.bin
+
+# Ejecutables compilados localmente (mantener solo si se distribuyen por Releases)
+*.exe
+*.dll
+*.obj
+*.pdb
+*.lib
+*.exp
+
+# Carpetas de pruebas y backups locales
+tarjeta_prueba*/
+tarjeta_usuario_copia/
+jugar/tarjeta_inicio/
+
+# Archivos extraídos de la ISO original (cada usuario debe aportar los suyos)
+*.iso
+*.ISO
+cttr_elf/SLES_534.39
+irx/*.IRX
+irx/*.irx
+

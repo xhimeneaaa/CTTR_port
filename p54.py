@@ -1,0 +1,15 @@
+import re
+s=open('gsq.h').read()
+s=s.replace("> GQZ) { gq_pub(); _mm_pause(); }","> GQLIM) { gq_pub(); _mm_pause(); }").replace("#define GQZ (64u << 20)","#define GQZ (64u << 20)\n#define GQLIM (12u << 20)   /* tope de datos en espera, para no acumular retraso */"); open('gsq.h','w').write(s)
+s=open('video.c').read(); s=s.replace("if (nwk) { gq_drain(); gs_flush(); } {","{").replace("    video_frame(px, &w, &h); hd[0]","    if (nwk) gq_drain();\n    video_frame(px, &w, &h); hd[0]")
+s=s.replace('VU1 comparadas','motivos fb=%u tex=%u subida=%u paleta=%u VU1 comparadas').replace("nwk, rflush, chk_n","nwk, rflush, fl_[0], hzn, fl_[1], fl_[2], chk_n")
+s=s.replace('printf("CADENA','{ int i; for (i = 0; i < 200 && cnt_[i].n; i++) if (cnt_[i].n > 300) printf("MOTIVO fb=%x zb=%x fpsm=%x -> fb=%x zb=%x fpsm=%x veces=%u\n", cnt_[i].a, cnt_[i].b, cnt_[i].c, cnt_[i].d, cnt_[i].e, cnt_[i].f, cnt_[i].n); }\n    printf("CADENA'.replace("\n\",","@n\",").replace("@",chr(92)))
+open('video.c','w').write(s)
+g=open('raster.h').read()
+g=g.replace("{ gs_flush(); pfb = g->fbp;","{ fl_[0]++; mot(pfb, pzb, pff, g->fbp, g->zbp, g->fpsm); gs_flush(); pfb = g->fbp;")
+g=g.replace("/* zona [a,ae)","static u32 fl_[4]; static struct { u32 a, b, c, d, e, f, n; } cnt_[200];\nstatic void mot(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) { int i; for (i = 0; i < 199 && cnt_[i].n; i++) if (cnt_[i].a == a && cnt_[i].b == b && cnt_[i].c == c && cnt_[i].d == d && cnt_[i].e == e && cnt_[i].f == f) break; cnt_[i].a = a; cnt_[i].b = b; cnt_[i].c = c; cnt_[i].d = d; cnt_[i].e = e; cnt_[i].f = f; cnt_[i].n++; }\n/* zona [a,ae)")
+i=g.index("static void r_touch(u32 a, u32 ae) {"); j=g.index("static u32 video_fin_")
+t=g[i:j].replace("gs_flush()","(fl_[1]++, gs_flush())"); g=g[:i]+t+g[j:]
+g=g.replace("pzm)))) { gs_flush(); hzn++; }","pzm)))) { mot(cst->tbp, cst->tpsm, pym, pfb, pzb, pff | 0x100); gs_flush(); hzn++; }")
+open('raster.h','w').write(g)
+h=open('gs.h').read(); h=h.replace("fend(pzb, pfw, 0, pzm))) gs_flush(); }","fend(pzb, pfw, 0, pzm))) { fl_[2]++; gs_flush(); } }"); open('gs.h','w').write(h)

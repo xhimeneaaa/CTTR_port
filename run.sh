@@ -1,0 +1,2 @@
+cd /c/Users/mortal/AppData/Local/Temp/claude/aea2d7695cf626cc/315d55ec-b9ee-4ec1-bf86-f13d8afc731e/scratchpad/full; time timeout ${2:-100} ./boot.exe ../cttr_elf/SLES_534.39 ${1:-200000000} "C:/Users/mortal/Downloads/Crash Tag Team Racing (Europe, Australia) (En,Fr,De,Es,It,Nl).iso" > ../boot.log 2>&1; echo rc $?
+grep -n "RAD\|modulo\|sin serv\|hilo\|IOP sin\|CD busca" ../boot.log | awk '{k=$0;sub(/^[0-9]+:/,"",k)} !s[k]++' | tail -n +2| head -60; tail -22 ../boot.log | grep -v "^hilo" | cut -c1-250

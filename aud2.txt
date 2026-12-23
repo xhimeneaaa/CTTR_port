@@ -1,0 +1,1539 @@
+lo 0 hi 2e10 text 0+23d0 {'.text': ('0x0', '0x23d0'), '.rodata': ('0x23d0', '0x9f0'), '.data': ('0x2dc0', '0x50')}
+1400 sltu v0,s3,s5
+1404 jal 4bc 
+1408 move a0,s1
+140c subu s0,v0,s2
+1410 subu v1,s5,s3
+1414 sltu v0,v1,s0
+1418 beq v0,zero,1424
+141c nop
+1420 move s0,v1
+1424 jal 358 
+1428 move a0,s1
+142c move a0,s0
+1430 move a1,s4
+1434 jal 1484 
+1438 addu a2,v0,s2
+143c addu s3,s3,s0
+1440 addu s4,s4,s0
+1444 move s2,zero
+1448 jal 458 
+144c move a0,s1
+1450 move s1,v0
+1454 sltu v0,s3,s5
+1458 bne v0,zero,1404
+145c nop
+1460 lw ra,56(sp)
+1464 lw s5,52(sp)
+1468 lw s4,48(sp)
+146c lw s3,44(sp)
+1470 lw s2,40(sp)
+1474 lw s1,36(sp)
+1478 lw s0,32(sp)
+147c jr ra
+1480 addiu sp,sp,64
+1484 lui v0,0
+1488 lw v0,20032(v0)   ; [4e40]
+148c addiu sp,sp,-40
+1490 sw s0,16(sp)
+1494 move s0,a0
+1498 sw s4,32(sp)
+149c move s4,a1
+14a0 sw s1,20(sp)
+14a4 move s1,a2
+14a8 sw ra,36(sp)
+14ac sw s3,28(sp)
+14b0 beq v0,zero,14d0
+14b4 sw s2,24(sp)
+14b8 lui a0,0
+14bc addiu a0,a0,11004   ; =2afc "DmaIopToSpu16:
+    Bytes: [0x%x] IopAddress:[0x%x] SpuStartA"
+14c0 move a1,s0
+14c4 move a2,s4
+14c8 jal 2300 stdio#4
+14cc move a3,s1
+14d0 sltiu v0,s0,64
+14d4 bne v0,zero,14e4
+14d8 move s2,zero
+14dc andi v0,s0,0x3f
+14e0 subu s2,s0,v0
+14e4 beq s2,zero,14fc
+14e8 andi s3,s0,0x3f
+14ec move a0,s2
+14f0 move a1,s4
+14f4 jal 155c 
+14f8 move a2,s1
+14fc beq s3,zero,153c
+1500 li a0,64
+1504 addu s1,s1,s2
+1508 move a1,s1
+150c lui s0,0
+1510 addiu s0,s0,28296   ; =6e88
+1514 jal 1670 
+1518 move a2,s0
+151c move a0,s0
+1520 addu a1,s4,s2
+1524 jal 2324 sysclib#12
+1528 move a2,s3
+152c li a0,64
+1530 move a1,s0
+1534 jal 155c 
+1538 move a2,s1
+153c lw ra,36(sp)
+1540 lw s4,32(sp)
+1544 lw s3,28(sp)
+1548 lw s2,24(sp)
+154c lw s1,20(sp)
+1550 lw s0,16(sp)
+1554 jr ra
+1558 addiu sp,sp,40
+155c lui v0,0
+1560 lw v0,20032(v0)   ; [4e40]
+1564 addiu sp,sp,-40
+1568 sw s0,24(sp)
+156c move s0,a0
+1570 sw s2,32(sp)
+1574 move s2,a1
+1578 sw s1,28(sp)
+157c move s1,a2
+1580 beq v0,zero,15a0
+1584 sw ra,36(sp)
+1588 lui a0,0
+158c addiu a0,a0,11080   ; =2b48 "DmaIopToSpu64:
+    Bytes: [0x%x] IopAddress:[0x%x] SpuStartA"
+1590 move a1,s0
+1594 move a2,s2
+1598 jal 2300 stdio#4
+159c move a3,s1
+15a0 andi v0,s0,0x3f
+15a4 beq v0,zero,15d4
+15a8 andi v0,s1,0xf
+15ac lui a0,0
+15b0 addiu a0,a0,9520   ; =2530 "Assert Failed: [%s] [%s] [%d]"
+15b4 lui a1,0
+15b8 addiu a1,a1,11156   ; =2b94 "bytes % 64 == 0"
+15bc lui a2,0
+15c0 addiu a2,a2,9604   ; =2584 "../../../.././runtime/code/audio/src/hal/device/ps2/iop/iops"
+15c4 jal 2300 stdio#4
+15c8 li a3,947
+15cc break zero,zero,zero
+15d0 andi v0,s1,0xf
+15d4 beq v0,zero,1600
+15d8 nop
+15dc lui a0,0
+15e0 addiu a0,a0,9520   ; =2530 "Assert Failed: [%s] [%s] [%d]"
+15e4 lui a1,0
+15e8 addiu a1,a1,11172   ; =2ba4 "spuStartAddress % 16 == 0"
+15ec lui a2,0
+15f0 addiu a2,a2,9604   ; =2584 "../../../.././runtime/code/audio/src/hal/device/ps2/iop/iops"
+15f4 jal 2300 stdio#4
+15f8 li a3,948
+15fc break zero,zero,zero
+1600 sw s0,16(sp)
+1604 move a0,zero
+1608 move a1,a0
+160c move a2,s2
+1610 jal 222c libsd#17
+1614 move a3,s1
+1618 bne v0,s0,1600
+161c move a0,zero
+1620 jal 2234 libsd#19
+1624 li a1,1
+1628 li v1,1
+162c beq v0,v1,1658
+1630 nop
+1634 lui a0,0
+1638 addiu a0,a0,9520   ; =2530 "Assert Failed: [%s] [%s] [%d]"
+163c lui a1,0
+1640 addiu a1,a1,11200   ; =2bc0 "ret == 1"
+1644 lui a2,0
+1648 addiu a2,a2,9604   ; =2584 "../../../.././runtime/code/audio/src/hal/device/ps2/iop/iops"
+164c jal 2300 stdio#4
+1650 li a3,964
+1654 break zero,zero,zero
+1658 lw ra,36(sp)
+165c lw s2,32(sp)
+1660 lw s1,28(sp)
+1664 lw s0,24(sp)
+1668 jr ra
+166c addiu sp,sp,40
+1670 addiu sp,sp,-40
+1674 sw s0,24(sp)
+1678 move s0,a0
+167c sw s1,28(sp)
+1680 move s1,a1
+1684 sw s2,32(sp)
+1688 move s2,a2
+168c andi v0,s0,0x3f
+1690 beq v0,zero,16bc
+1694 sw ra,36(sp)
+1698 lui a0,0
+169c addiu a0,a0,9520   ; =2530 "Assert Failed: [%s] [%s] [%d]"
+16a0 lui a1,0
+16a4 addiu a1,a1,11156   ; =2b94 "bytes % 64 == 0"
+16a8 lui a2,0
+16ac addiu a2,a2,9604   ; =2584 "../../../.././runtime/code/audio/src/hal/device/ps2/iop/iops"
+16b0 jal 2300 stdio#4
+16b4 li a3,981
+16b8 break zero,zero,zero
+16bc andi v0,s1,0xf
+16c0 beq v0,zero,16ec
+16c4 nop
+16c8 lui a0,0
+16cc addiu a0,a0,9520   ; =2530 "Assert Failed: [%s] [%s] [%d]"
+16d0 lui a1,0
+16d4 addiu a1,a1,11172   ; =2ba4 "spuStartAddress % 16 == 0"
+16d8 lui a2,0
+16dc addiu a2,a2,9604   ; =2584 "../../../.././runtime/code/audio/src/hal/device/ps2/iop/iops"
+16e0 jal 2300 stdio#4
+16e4 li a3,982
+16e8 break zero,zero,zero
+16ec sw s0,16(sp)
+16f0 move a0,zero
+16f4 li a1,1
+16f8 move a2,s2
+16fc jal 222c libsd#17
+1700 move a3,s1
+1704 bne v0,s0,16ec
+1708 move a0,zero
+170c jal 2234 libsd#19
+1710 li a1,1
+1714 li v1,1
+1718 beq v0,v1,1744
+171c nop
+1720 lui a0,0
+1724 addiu a0,a0,9520   ; =2530 "Assert Failed: [%s] [%s] [%d]"
+1728 lui a1,0
+172c addiu a1,a1,11200   ; =2bc0 "ret == 1"
+1730 lui a2,0
+1734 addiu a2,a2,9604   ; =2584 "../../../.././runtime/code/audio/src/hal/device/ps2/iop/iops"
+1738 jal 2300 stdio#4
+173c li a3,998
+1740 break zero,zero,zero
+1744 lw ra,36(sp)
+1748 lw s2,32(sp)
+174c lw s1,28(sp)
+1750 lw s0,24(sp)
+1754 jr ra
+1758 addiu sp,sp,40
+175c addiu sp,sp,-40
+1760 sw ra,32(sp)
+1764 jal 2378 thbase#34
+1768 addiu a0,sp,16
+176c beq v0,zero,179c
+1770 addiu a0,sp,16
+1774 lui a0,0
+1778 addiu a0,a0,9520   ; =2530 "Assert Failed: [%s] [%s] [%d]"
+177c lui a1,0
+1780 addiu a1,a1,11212   ; =2bcc "ret == KE_OK"
+1784 lui a2,0
+1788 addiu a2,a2,9604   ; =2584 "../../../.././runtime/code/audio/src/hal/device/ps2/iop/iops"
+178c jal 2300 stdio#4
+1790 li a3,1015
+1794 break zero,zero,zero
+1798 addiu a0,sp,16
+179c addiu a1,sp,24
+17a0 jal 2380 thbase#40
+17a4 addiu a2,sp,28
+17a8 lw a0,24(sp)
+17ac lw ra,32(sp)
+17b0 sll v1,a0,5
+17b4 subu v1,v1,a0
+17b8 sll v0,v1,6
+17bc subu v0,v0,v1
+17c0 sll v0,v0,3
+17c4 addu v0,v0,a0
+17c8 lw v1,28(sp)
+17cc sll v0,v0,6
+17d0 addu v0,v0,v1
+17d4 jr ra
+17d8 addiu sp,sp,40
+17dc addiu sp,sp,-32
+17e0 sw s0,16(sp)
+17e4 li s0,24576
+17e8 sw s1,20(sp)
+17ec lui s1,1f
+17f0 ori s1,s1,0x9fff
+17f4 sw ra,24(sp)
+17f8 li a0,64
+17fc lui a1,0
+1800 addiu a1,a1,11728   ; =2dd0
+1804 jal 155c 
+1808 move a2,s0
+180c addiu s0,s0,64
+1810 sltu v0,s1,s0
+1814 beq v0,zero,17fc
+1818 li a0,64
+181c lw ra,24(sp)
+1820 lw s1,20(sp)
+1824 lw s0,16(sp)
+1828 jr ra
+182c addiu sp,sp,32
+1830 addiu sp,sp,-56
+1834 li v0,1024
+1838 sw ra,48(sp)
+183c sw s7,44(sp)
+1840 sw s6,40(sp)
+1844 sw s5,36(sp)
+1848 sw s4,32(sp)
+184c sw s3,28(sp)
+1850 sw s2,24(sp)
+1854 sw s1,20(sp)
+1858 beq a1,v0,1874
+185c sw s0,16(sp)
+1860 lui a0,0
+1864 jal 2300 stdio#4
+1868 addiu a0,a0,11592   ; =2d48 "Iop: ERROR: Fatal problem in audio IOP code"
+186c j 1bc4 
+1870 move v0,zero
+1874 jal 108 
+1878 move s5,a0
+187c move s3,zero
+1880 move s7,s3
+1884 li s6,4
+1888 move s1,zero
+188c move s4,s7
+1890 move s2,s1
+1894 addu s0,s5,s6
+1898 lh v0,6(s0)
+189c lhu v1,6(s0)
+18a0 beq v0,zero,1968
+18a4 andi v0,v1,0x4
+18a8 beq v0,zero,18c4
+18ac nop
+18b0 lhu a1,0(s0)
+18b4 or a0,s3,s2
+18b8 ori a0,a0,0x200
+18bc jal 2204 libsd#5
+18c0 andi a0,a0,0xffff
+18c4 lhu v0,6(s0)
+18c8 nop
+18cc andi v0,v0,0x8
+18d0 beq v0,zero,18e8
+18d4 nop
+18d8 lhu a1,2(s0)
+18dc or a0,s3,s2
+18e0 jal 2204 libsd#5
+18e4 andi a0,a0,0xffff
+18e8 lhu v0,6(s0)
+18ec nop
+18f0 andi v0,v0,0x10
+18f4 beq v0,zero,1910
+18f8 nop
+18fc lhu a1,4(s0)
+1900 or a0,s3,s2
+1904 ori a0,a0,0x100
+1908 jal 2204 libsd#5
+190c andi a0,a0,0xffff
+1910 lhu v0,6(s0)
+1914 nop
+1918 andi v0,v0,0x1
+191c beq v0,zero,1938
+1920 nop
+1924 lw a1,8(s0)
+1928 or a0,s3,s2
+192c ori a0,a0,0x2040
+1930 jal 221c libsd#9
+1934 andi a0,a0,0xffff
+1938 lhu v0,6(s0)
+193c nop
+1940 andi v0,v0,0x2
+1944 beq v0,zero,1958
+1948 nop
+194c lui a0,0
+1950 jal 2300 stdio#4
+1954 addiu a0,a0,11640   ; =2d78 "Set Loop Address Not Supported:"
+1958 lw v0,16(s0)
+195c lui at,0
+1960 addu at,at,s4
+1964 sw v0,28596(at)   ; [6fb4]
+1968 addiu s4,s4,4
+196c addiu s2,s2,2
+1970 addiu s1,s1,1
+1974 slti v0,s1,24
+1978 bne v0,zero,1898
+197c addiu s0,s0,20
+1980 addiu s7,s7,96
+1984 addiu s3,s3,1
+1988 slti v0,s3,2
+198c bne v0,zero,1888
+1990 addiu s6,s6,480
+1994 li a0,6400
+1998 lw a1,980(s5)
+199c jal 220c libsd#7
+19a0 move s3,zero
+19a4 lw a1,988(s5)
+19a8 jal 220c libsd#7
+19ac li a0,6912
+19b0 lw a1,984(s5)
+19b4 jal 220c libsd#7
+19b8 li a0,6401
+19bc lw a1,992(s5)
+19c0 jal 220c libsd#7
+19c4 li a0,6913
+19c8 lw a1,996(s5)
+19cc jal 220c libsd#7
+19d0 li a0,6144
+19d4 lw a1,1004(s5)
+19d8 jal 220c libsd#7
+19dc li a0,6656
+19e0 lw a1,1000(s5)
+19e4 jal 220c libsd#7
+19e8 li a0,6145
+19ec lw a1,1008(s5)
+19f0 jal 220c libsd#7
+19f4 li a0,6657
+19f8 lw a1,972(s5)
+19fc jal 220c libsd#7
+1a00 li a0,5632
+1a04 lw a1,976(s5)
+1a08 jal 220c libsd#7
+1a0c li a0,5633
+1a10 jal 212c 
+1a14 nop
+1a18 lw a1,964(s5)
+1a1c jal 220c libsd#7
+1a20 li a0,5376
+1a24 lw a1,968(s5)
+1a28 jal 220c libsd#7
+1a2c li a0,5377
+1a30 jal 212c 
+1a34 nop
+1a38 jal 1bf0 
+1a3c nop
+1a40 li t0,1
+1a44 move a3,s3
+1a48 move a2,s5
+1a4c move s1,zero
+1a50 move a1,a2
+1a54 move a0,a3
+1a58 lw v0,972(a1)
+1a5c sllv v1,s1,t0
+1a60 and v0,v0,v1
+1a64 beq v0,zero,1a78
+1a68 nop
+1a6c lui at,0
+1a70 addu at,at,a0
+1a74 sw zero,28404(at)   ; [6ef4]
+1a78 lw v0,964(a1)
+1a7c nop
+1a80 and v0,v0,v1
+1a84 beq v0,zero,1a98
+1a88 nop
+1a8c lui at,0
+1a90 addu at,at,a0
+1a94 sw t0,28404(at)   ; [6ef4]
+1a98 addiu s1,s1,1
+1a9c slti v0,s1,24
+1aa0 bne v0,zero,1a58
+1aa4 addiu a0,a0,4
+1aa8 addiu a3,a3,96
+1aac addiu s3,s3,1
+1ab0 slti v0,s3,2
+1ab4 bne v0,zero,1a4c
+1ab8 addiu a2,a2,4
+1abc li a0,5888
+1ac0 move s3,zero
+1ac4 li s6,1
+1ac8 lw v0,1012(s5)
+1acc lui v1,0
+1ad0 addiu v1,v1,28788   ; =7074
+1ad4 sw v0,0(v1)
+1ad8 lw v0,1016(s5)
+1adc move s4,s3
+1ae0 sw v0,4(v1)
+1ae4 lw v0,0(s5)
+1ae8 lui s0,0
+1aec addiu s0,s0,28800   ; =7080
+1af0 jal 2214 libsd#8
+1af4 sw v0,0(s0)
+1af8 li a0,5889
+1afc jal 2214 libsd#8
+1b00 sw v0,4(s0)
+1b04 sw v0,8(s0)
+1b08 move s1,zero
+1b0c sll s0,s3,2
+1b10 move s2,s4
+1b14 sll a0,s1,1
+1b18 or a0,s3,a0
+1b1c ori a0,a0,0x2240
+1b20 jal 2224 libsd#10
+1b24 andi a0,a0,0xffff
+1b28 lui at,0
+1b2c addu at,at,s2
+1b30 sw v0,28812(at)   ; [708c]
+1b34 jal 624 
+1b38 move a0,v0
+1b3c beq v0,zero,1b6c
+1b40 sllv v1,s1,s6
+1b44 lui v0,0
+1b48 addu v0,v0,s0
+1b4c lw v0,28804(v0)   ; [7084]
+1b50 nop
+1b54 or v0,v0,v1
+1b58 lui at,0
+1b5c addu at,at,s0
+1b60 sw v0,28804(at)   ; [7084]
+1b64 j 1b94 
+1b68 addiu s2,s2,4
+1b6c sllv v0,s1,s6
+1b70 lui v1,0
+1b74 addu v1,v1,s0
+1b78 lw v1,28804(v1)   ; [7084]
+1b7c nor v0,zero,v0
+1b80 and v1,v1,v0
+1b84 lui at,0
+1b88 addu at,at,s0
+1b8c sw v1,28804(at)   ; [7084]
+1b90 addiu s2,s2,4
+1b94 addiu s1,s1,1
+1b98 slti v0,s1,24
+1b9c bne v0,zero,1b18
+1ba0 sll a0,s1,1
+1ba4 addiu s3,s3,1
+1ba8 slti v0,s3,2
+1bac bne v0,zero,1b08
+1bb0 addiu s4,s4,96
+1bb4 jal 15c 
+1bb8 nop
+1bbc lui v0,0
+1bc0 addiu v0,v0,28800   ; =7080
+1bc4 lw ra,48(sp)
+1bc8 lw s7,44(sp)
+1bcc lw s6,40(sp)
+1bd0 lw s5,36(sp)
+1bd4 lw s4,32(sp)
+1bd8 lw s3,28(sp)
+1bdc lw s2,24(sp)
+1be0 lw s1,20(sp)
+1be4 lw s0,16(sp)
+1be8 jr ra
+1bec addiu sp,sp,56
+1bf0 addiu sp,sp,-56
+1bf4 sw s3,28(sp)
+1bf8 move s3,zero
+1bfc sw fp,48(sp)
+1c00 lui fp,0
+1c04 addiu fp,fp,28788   ; =7074
+1c08 sw s7,44(sp)
+1c0c move s7,s3
+1c10 sw ra,52(sp)
+1c14 sw s6,40(sp)
+1c18 sw s5,36(sp)
+1c1c sw s4,32(sp)
+1c20 sw s2,24(sp)
+1c24 sw s1,20(sp)
+1c28 sw s0,16(sp)
+1c2c move s6,zero
+1c30 move s5,s6
+1c34 move s4,s7
+1c38 or a0,s3,s5
+1c3c ori a0,a0,0x2240
+1c40 jal 2224 libsd#10
+1c44 andi a0,a0,0xffff
+1c48 jal 268 
+1c4c move a0,v0
+1c50 move s0,v0
+1c54 jal 544 
+1c58 move a0,s0
+1c5c beq v0,zero,1c74
+1c60 nop
+1c64 jal 614 
+1c68 nop
+1c6c j 1d08 
+1c70 move s0,v0
+1c74 jal 5ac 
+1c78 move a0,s0
+1c7c beq v0,zero,1cf4
+1c80 nop
+1c84 lui v0,0
+1c88 addu v0,v0,s4
+1c8c lw v0,28404(v0)   ; [6ef4]
+1c90 lui s1,0
+1c94 addu s1,s1,s4
+1c98 lw s1,28596(s1)   ; [6fb4]
+1c9c beq v0,zero,1ce4
+1ca0 nop
+1ca4 bne s1,zero,1cbc
+1ca8 nop
+1cac jal 614 
+1cb0 nop
+1cb4 j 1d08 
+1cb8 move s0,v0
+1cbc jal 458 
+1cc0 move a0,s0
+1cc4 jal 358 
+1cc8 move a0,v0
+1ccc move s0,v0
+1cd0 li v0,1
+1cd4 bne s1,v0,1d0c
+1cd8 andi v0,s0,0xf
+1cdc j 1d08 
+1ce0 addiu s0,s0,16
+1ce4 jal 614 
+1ce8 nop
+1cec j 1d08 
+1cf0 move s0,v0
+1cf4 jal 458 
+1cf8 move a0,s0
+1cfc jal 358 
+1d00 move a0,v0
+1d04 move s0,v0
+1d08 andi v0,s0,0xf
+1d0c beq v0,zero,1d3c
+1d10 or s2,s3,s5
+1d14 lui a0,0
+1d18 addiu a0,a0,11232   ; =2be0 "Assert Failed: [%s] [%s] [%d]"
+1d1c lui a1,0
+1d20 addiu a1,a1,11676   ; =2d9c "( address % 16 ) == 0"
+1d24 lui a2,0
+1d28 addiu a2,a2,11320   ; =2c38 "../../../.././runtime/code/audio/src/hal/device/ps2/iop/iops"
+1d2c jal 2300 stdio#4
+1d30 li a3,471
+1d34 break zero,zero,zero
+1d38 or s2,s3,s5
+1d3c ori v0,s2,0x2140
+1d40 andi s1,v0,0xffff
+1d44 move a0,s1
+1d48 jal 221c libsd#9
+1d4c move a1,s0
+1d50 lw v0,0(fp)
+1d54 nop
+1d58 bne s3,v0,1d84
+1d5c nop
+1d60 lw v0,4(fp)
+1d64 nop
+1d68 bne s6,v0,1d84
+1d6c nop
+1d70 jal 2224 libsd#10
+1d74 move a0,s1
+1d78 ori a0,s2,0x2240
+1d7c jal 2224 libsd#10
+1d80 andi a0,a0,0xffff
+1d84 addiu s5,s5,2
+1d88 addiu s6,s6,1
+1d8c sltiu v0,s6,24
+1d90 bne v0,zero,1c38
+1d94 addiu s4,s4,4
+1d98 addiu s3,s3,1
+1d9c sltiu v0,s3,2
+1da0 bne v0,zero,1c2c
+1da4 addiu s7,s7,96
+1da8 lw ra,52(sp)
+1dac lw fp,48(sp)
+1db0 lw s7,44(sp)
+1db4 lw s6,40(sp)
+1db8 lw s5,36(sp)
+1dbc lw s4,32(sp)
+1dc0 lw s3,28(sp)
+1dc4 lw s2,24(sp)
+1dc8 lw s1,20(sp)
+1dcc lw s0,16(sp)
+1dd0 jr ra
+1dd4 addiu sp,sp,56
+1dd8 addiu sp,sp,-48
+1ddc addiu a0,sp,16
+1de0 lui v0,200
+1de4 sw v0,16(sp)
+1de8 lui v0,0
+1dec addiu v0,v0,7756   ; =1e4c
+1df0 sw v0,24(sp)
+1df4 li v0,10
+1df8 sw v0,32(sp)
+1dfc li v0,2048
+1e00 sw ra,40(sp)
+1e04 sw v0,28(sp)
+1e08 jal 2350 thbase#4
+1e0c sw zero,20(sp)
+1e10 blez v0,1e28
+1e14 move a0,v0
+1e18 jal 2358 thbase#6
+1e1c move a1,zero
+1e20 j 1e34 
+1e24 nop
+1e28 lui a0,0
+1e2c jal 2300 stdio#4
+1e30 addiu a0,a0,11396   ; =2c84 "Iop: Failed to create VoiceServerThread"
+1e34 lw ra,40(sp)
+1e38 nop
+1e3c jr ra
+1e40 addiu sp,sp,48
+1e44 jr ra
+1e48 nop
+1e4c addiu sp,sp,-136
+1e50 move a0,zero
+1e54 sw ra,132(sp)
+1e58 jal 22c4 sifcmd#14
+1e5c sw s0,128(sp)
+1e60 jal 2368 thbase#20
+1e64 nop
+1e68 addiu a0,sp,32
+1e6c jal 22d4 sifcmd#19
+1e70 move a1,v0
+1e74 addiu a0,sp,56
+1e78 li a1,18
+1e7c addiu s0,sp,32
+1e80 lui a2,0
+1e84 addiu a2,a2,7868   ; =1ebc
+1e88 lui a3,0
+1e8c addiu a3,a3,28800   ; =7080
+1e90 sw zero,16(sp)
+1e94 sw zero,20(sp)
+1e98 jal 22cc sifcmd#17
+1e9c sw s0,24(sp)
+1ea0 jal 22dc sifcmd#22
+1ea4 move a0,s0
+1ea8 lw ra,132(sp)
+1eac lw s0,128(sp)
+1eb0 li v0,1
+1eb4 jr ra
+1eb8 addiu sp,sp,136
+1ebc addiu sp,sp,-24
+1ec0 beq a0,zero,1edc
+1ec4 sw ra,16(sp)
+1ec8 li v0,16
+1ecc beq a0,v0,1ef0
+1ed0 move a0,a1
+1ed4 j 1f00 
+1ed8 nop
+1edc move a0,a1
+1ee0 jal 1f20 
+1ee4 move a1,a2
+1ee8 j 1f10 
+1eec nop
+1ef0 jal 1830 
+1ef4 move a1,a2
+1ef8 j 1f10 
+1efc nop
+1f00 lui a0,0
+1f04 jal 2300 stdio#4
+1f08 addiu a0,a0,11440   ; =2cb0 "Iop: Unknown voice server function called!"
+1f0c move v0,zero
+1f10 lw ra,16(sp)
+1f14 nop
+1f18 jr ra
+1f1c addiu sp,sp,24
+1f20 addiu sp,sp,-72
+1f24 sw s1,60(sp)
+1f28 move s1,a0
+1f2c sw s0,56(sp)
+1f30 sw ra,64(sp)
+1f34 lw a1,0(s1)
+1f38 li v0,325
+1f3c beq a1,v0,1f5c
+1f40 move s0,zero
+1f44 lui a0,0
+1f48 addiu a0,a0,11484   ; =2cdc ": IopVoiceServer Version Missmatch EE:[%d] Iop:[%d]"
+1f4c jal 2300 stdio#4
+1f50 move a2,v0
+1f54 j 200c 
+1f58 nop
+1f5c lui s0,0
+1f60 addiu s0,s0,28788   ; =7074
+1f64 li v0,-1
+1f68 sw v0,0(s0)
+1f6c sw v0,4(s0)
+1f70 lw v0,28(s1)
+1f74 nop
+1f78 sw v0,16(sp)
+1f7c lw v0,32(s1)
+1f80 nop
+1f84 sw v0,20(sp)
+1f88 lw v0,36(s1)
+1f8c nop
+1f90 sw v0,24(sp)
+1f94 lw a0,12(s1)
+1f98 lw a1,16(s1)
+1f9c lw a2,20(s1)
+1fa0 lw a3,24(s1)
+1fa4 jal 0 
+1fa8 nop
+1fac addiu a0,sp,32
+1fb0 lw v1,4(s1)
+1fb4 lui v0,200
+1fb8 sw v0,32(sp)
+1fbc lui v0,0
+1fc0 addiu v0,v0,8236   ; =202c
+1fc4 sw v0,40(sp)
+1fc8 sw v1,-388(s0)
+1fcc lw v1,8(s1)
+1fd0 li v0,2048
+1fd4 sw v0,44(sp)
+1fd8 sw zero,36(sp)
+1fdc jal 2350 thbase#4
+1fe0 sw v1,48(sp)
+1fe4 blez v0,1ffc
+1fe8 move a0,v0
+1fec jal 2358 thbase#6
+1ff0 move a1,zero
+1ff4 j 200c 
+1ff8 li s0,1
+1ffc lui a0,0
+2000 addiu a0,a0,11540   ; =2d14 "Iop: Failed to create Voice Param Update Thread"
+2004 jal 2300 stdio#4
+2008 li s0,1
+200c lui v0,0
+2010 addiu v0,v0,28800   ; =7080
+2014 sw s0,0(v0)
+2018 lw ra,64(sp)
+201c lw s1,60(sp)
+2020 lw s0,56(sp)
+2024 jr ra
+2028 addiu sp,sp,72
+202c addiu sp,sp,-32
+2030 sw s2,24(sp)
+2034 li s2,50
+2038 sw s0,16(sp)
+203c move s0,zero
+2040 sw ra,28(sp)
+2044 jal 20d8 
+2048 sw s1,20(sp)
+204c move s1,v0
+2050 jal 108 
+2054 nop
+2058 jal 1bf0 
+205c nop
+2060 jal 15c 
+2064 nop
+2068 jal 20d8 
+206c nop
+2070 lui v1,0
+2074 lw v1,28400(v1)   ; [6ef0]
+2078 subu a0,v0,s1
+207c sltu v0,a0,v1
+2080 bne v0,zero,208c
+2084 subu a0,v1,a0
+2088 move a0,zero
+208c jal 2370 thbase#33
+2090 nop
+2094 beq v0,zero,20c0
+2098 nop
+209c lui a0,0
+20a0 addiu a0,a0,11232   ; =2be0 "Assert Failed: [%s] [%s] [%d]"
+20a4 lui a1,0
+20a8 addiu a1,a1,11700   ; =2db4 "0 == ret"
+20ac lui a2,0
+20b0 addiu a2,a2,11320   ; =2c38 "../../../.././runtime/code/audio/src/hal/device/ps2/iop/iops"
+20b4 jal 2300 stdio#4
+20b8 li a3,525
+20bc break zero,zero,zero
+20c0 jal 20d8 
+20c4 addiu s0,s0,1
+20c8 bne s0,s2,2050
+20cc move s1,v0
+20d0 j 2050 
+20d4 move s0,zero
+20d8 addiu sp,sp,-40
+20dc sw ra,32(sp)
+20e0 jal 2378 thbase#34
+20e4 addiu a0,sp,16
+20e8 addiu a0,sp,16
+20ec addiu a1,sp,24
+20f0 jal 2380 thbase#40
+20f4 addiu a2,sp,28
+20f8 lw a0,24(sp)
+20fc lw ra,32(sp)
+2100 sll v1,a0,5
+2104 subu v1,v1,a0
+2108 sll v0,v1,6
+210c subu v0,v0,v1
+2110 sll v0,v0,3
+2114 addu v0,v0,a0
+2118 lw v1,28(sp)
+211c sll v0,v0,6
+2120 addu v0,v0,v1
+2124 jr ra
+2128 addiu sp,sp,40
+212c addiu sp,sp,-48
+2130 addiu a0,sp,16
+2134 sw ra,44(sp)
+2138 jal 2378 thbase#34
+213c sw s0,40(sp)
+2140 addiu a0,sp,16
+2144 addiu a1,sp,24
+2148 jal 2380 thbase#40
+214c addiu a2,sp,28
+2150 lw a0,24(sp)
+2154 nop
+2158 sll v1,a0,5
+215c subu v1,v1,a0
+2160 sll v0,v1,6
+2164 subu v0,v0,v1
+2168 sll v0,v0,3
+216c addu v0,v0,a0
+2170 lw v1,28(sp)
+2174 sll v0,v0,6
+2178 addu v0,v0,v1
+217c addiu s0,v0,84
+2180 jal 2378 thbase#34
+2184 addiu a0,sp,16
+2188 addiu a0,sp,16
+218c addiu a1,sp,32
+2190 jal 2380 thbase#40
+2194 addiu a2,sp,36
+2198 lw a0,32(sp)
+219c nop
+21a0 sll v1,a0,5
+21a4 subu v1,v1,a0
+21a8 sll v0,v1,6
+21ac subu v0,v0,v1
+21b0 sll v0,v0,3
+21b4 addu v0,v0,a0
+21b8 lw v1,36(sp)
+21bc sll v0,v0,6
+21c0 addu v0,v0,v1
+21c4 sltu v0,s0,v0
+21c8 bne v0,zero,21e0
+21cc move v0,zero
+21d0 jal 2360 thbase#16
+21d4 li a0,10
+21d8 j 2180 
+21dc nop
+21e0 lw ra,44(sp)
+21e4 lw s0,40(sp)
+21e8 jr ra
+21ec addiu sp,sp,48
+21f0 cop0 41e00000
+21f4 nop
+21f8 ? zero,zero,zero
+21fc .word 7362696c
+2200 and zero,zero,zero
+2204 jr ra
+2208 li zero,5
+220c jr ra
+2210 li zero,7
+2214 jr ra
+2218 li zero,8
+221c jr ra
+2220 li zero,9
+2224 jr ra
+2228 li zero,10
+222c jr ra
+2230 li zero,17
+2234 jr ra
+2238 li zero,19
+223c nop
+2240 nop
+2244 cop0 41e00000
+2248 nop
+224c ? zero,zero,4
+2250 .word 6d737973
+2254 move t5,zero
+2258 jr ra
+225c li zero,4
+2260 nop
+2264 nop
+2268 cop0 41e00000
+226c nop
+2270 srl zero,zero,4
+2274 .word 72746e69
+2278 ? t4,v1,t6
+227c jr ra
+2280 li zero,9
+2284 nop
+2288 nop
+228c cop0 41e00000
+2290 nop
+2294 sra zero,zero,4
+2298 .word 64616f6c
+229c .word 65726f63
+22a0 jr ra
+22a4 li zero,5
+22a8 nop
+22ac nop
+22b0 cop0 41e00000
+22b4 nop
+22b8 ? zero,zero,4
+22bc .word 63666973
+22c0 ? t4,zero,zero
+22c4 jr ra
+22c8 li zero,14
+22cc jr ra
+22d0 li zero,17
+22d4 jr ra
+22d8 li zero,19
+22dc jr ra
+22e0 li zero,22
+22e4 nop
+22e8 nop
+22ec cop0 41e00000
+22f0 nop
+22f4 sra zero,zero,4
+22f8 .word 69647473
+22fc ? zero,zero,zero
+2300 jr ra
+2304 li zero,4
+2308 nop
+230c nop
+2310 cop0 41e00000
+2314 nop
+2318 sllv zero,zero,zero
+231c .word 63737973
+2320 ? t5,v1,v0
+2324 jr ra
+2328 li zero,12
+232c jr ra
+2330 li zero,14
+2334 nop
+2338 nop
+233c cop0 41e00000
+2340 nop
+2344 srl zero,zero,4
+2348 .word 61626874
+234c ? t4,zero,zero
+2350 jr ra
+2354 li zero,4
+2358 jr ra
+235c li zero,6
+2360 jr ra
+2364 li zero,16
+2368 jr ra
+236c li zero,20
+2370 jr ra
+2374 li zero,33
+2378 jr ra
+237c li zero,34
+2380 jr ra
+2384 li zero,40
+2388 nop
+238c nop
+2390 cop0 41e00000
+2394 nop
+2398 ? zero,zero,4
+239c .word 65736874
+23a0 ? t4,v1,s0
+23a4 jr ra
+23a8 li zero,4
+23ac jr ra
+23b0 li zero,5
+23b4 jr ra
+23b8 li zero,6
+23bc jr ra
+23c0 li zero,8
+23c4 nop
+23c8 nop
+23cc nop
+23d0 .word 65737341
+23d4 .word 46207472
+23d8 .word 656c6961
+23dc .word 5b203a64
+23e0 addi sp,v0,29477
+23e4 .word 5d73255b
+23e8 .word 64255b20
+23ec ? at,zero,zero
+23f0 .word 706f4967
+23f4 .word 65676150
+23f8 .word 616e614d
+23fc sltiu s2,s3,25959
+2400 .word 616d6573
+2404 lui zero,6449
+2408 ? a0,at,s0
+240c sltiu t7,s1,11822
+2410 sltiu t6,s1,12078
+2414 sltiu t6,t9,11823
+2418 .word 75722f2e
+241c .word 6d69746e
+2420 .word 6f632f65
+2424 .word 612f6564
+2428 .word 6f696475
+242c .word 6372732f
+2430 .word 6c61682f
+2434 .word 7665642f
+2438 sltiu a1,k1,25449
+243c sltiu s2,t9,29552
+2440 sltiu s0,k1,28521
+2444 .word 70706f69
+2448 sltiu a1,s3,26465
+244c subu zero,zero,zero
+2450 .word 4f5f454b
+2454 lui sp,204b
+2458 .word 74657220
+245c nop
+2460 .word 73726966
+2464 .word 67615074
+2468 addi t3,at,8293
+246c .word 506d756e
+2470 .word 73656761
+2474 addi sp,at,15392
+2478 .word 706f4967
+247c .word 65676150
+2480 .word 616e614d
+2484 sltiu s2,s3,25959
+2488 .word 65676170
+248c .word 61746f54
+2490 .word 6761506c
+2494 move t6,zero
+2498 .word 65676170
+249c .word 67203c20
+24a0 .word 50706f49
+24a4 .word 4d656761
+24a8 .word 67616e61
+24ac .word 702e7265
+24b0 .word 54656761
+24b4 .word 6c61746f
+24b8 .word 65676150
+24bc ? zero,zero,zero
+24c0 .word 72646461
+24c4 addi s3,v1,29541
+24c8 .word 67203d3e
+24cc .word 50706f49
+24d0 .word 4d656761
+24d4 .word 67616e61
+24d8 .word 662e7265
+24dc .word 74737269
+24e0 .word 72646441
+24e4 addi s3,v1,29541
+24e8 .word 61202626
+24ec .word 65726464
+24f0 lui zero,7373
+24f4 .word 6f496720
+24f8 .word 67615070
+24fc .word 6e614d65
+2500 .word 72656761
+2504 .word 73616c2e
+2508 .word 64644174
+250c .word 73736572
+2510 nop
+2514 nop
+2518 nop
+251c nop
+2520 .word 69647561
+2524 ? zero,zero,zero
+2528 nop
+252c nop
+2530 .word 65737341
+2534 .word 46207472
+2538 .word 656c6961
+253c .word 5b203a64
+2540 addi sp,v0,29477
+2544 .word 5d73255b
+2548 .word 64255b20
+254c ? at,zero,zero
+2550 .word 69732028
+2554 .word 666f657a
+2558 .word 49672028
+255c .word 6f4c706f
+2560 .word 65536461
+2564 .word 72657672
+2568 .word 61507846
+256c cop0 426d6172
+2570 .word 65666675
+2574 addi t1,at,8306
+2578 ori s6,at,0x2025
+257c lui zero,2920
+2580 ? a0,at,s0
+2584 sltiu t7,s1,11822
+2588 sltiu t6,s1,12078
+258c sltiu t6,t9,11823
+2590 .word 75722f2e
+2594 .word 6d69746e
+2598 .word 6f632f65
+259c .word 612f6564
+25a0 .word 6f696475
+25a4 .word 6372732f
+25a8 .word 6c61682f
+25ac .word 7665642f
+25b0 sltiu a1,k1,25449
+25b4 sltiu s2,t9,29552
+25b8 sltiu s0,k1,28521
+25bc .word 73706f69
+25c0 .word 65767265
+25c4 .word 616f6c72
+25c8 and a1,v1,v1
+25cc xori s0,s3,0x6f49
+25d0 .word 69614620
+25d4 addi a0,v1,25964
+25d8 .word 63206f74
+25dc .word 74616572
+25e0 .word 6f4c2065
+25e4 .word 65536461
+25e8 .word 72657672
+25ec .word 65726854
+25f0 addu t4,zero,t2
+25f4 xori s0,s3,0x6f49
+25f8 .word 6b6e5520
+25fc .word 6e776f6e
+2600 .word 616f6c20
+2604 .word 65732064
+2608 .word 72657672
+260c .word 6e756620
+2610 .word 6f697463
+2614 .word 6163206e
+2618 .word 64656c6c
+261c move at,zero
+2620 .word 6f49203a
+2624 .word 616f4c70
+2628 .word 72655364
+262c addi s2,v1,25974
+2630 .word 73726556
+2634 addi t6,v1,28521
+2638 .word 7373694d
+263c .word 6374616d
+2640 .word 45452068
+2644 .word 64255b3a
+2648 .word 6f49205d
+264c addiu k1,t2,14960
+2650 and t3,zero,t2
+2654 ? zero,zero,zero
+2658 sltiu t5,t1,11563
+265c sltiu t5,t1,11565
+2660 sltiu t5,t1,11565
+2664 sltiu t5,t1,11565
+2668 sltiu t5,t1,11565
+266c sltiu t5,t1,11565
+2670 sltiu t5,t1,11565
+2674 sltiu t5,t1,11565
+2678 sltiu t5,t1,11565
+267c sltiu t5,t1,11565
+2680 j 8acb4b4 
+2684 nop
+2688 .word 5541207c
+268c xori t7,s2,0x4944
+2690 .word 706f4920
+2694 .word 64616f4c
+2698 .word 76726553
+269c .word 49207265
+26a0 xori s4,s3,0x696e
+26a4 addi zero,at,8224
+26a8 addi zero,at,8224
+26ac addi zero,at,8224
+26b0 j 9f08080 
+26b4 nop
+26b8 sltiu t5,t1,11563
+26bc sltiu t5,t1,11565
+26c0 sltiu t5,t1,11565
+26c4 sltiu t5,t1,11565
+26c8 sltiu t5,t1,11565
+26cc sltiu t5,t1,11565
+26d0 sltiu t5,t1,11565
+26d4 slti t5,t9,11565
+26d8 sltiu t5,t1,11565
+26dc sltiu t5,t1,11565
+26e0 j 8acb4b4 
+26e4 nop
+26e8 .word 6556207c
+26ec .word 6f697372
+26f0 addi zero,at,8302
+26f4 addi zero,at,8224
+26f8 addi zero,at,8224
+26fc addi zero,at,8224
+2700 addi zero,at,8224
+2704 .word 7c202020
+2708 xori v1,at,0x2520
+270c j 9f081e0 
+2710 nop
+2714 .word 6946207c
+2718 .word 53206c6c
+271c .word 57207570
+2720 addi t0,v1,29801
+2724 .word 62726147
+2728 addi a1,v1,26465
+272c addi zero,at,8224
+2730 .word 7c202020
+2734 .word 73382520
+2738 add t7,zero,t2
+273c .word 65757274
+2740 nop
+2744 .word 736c6166
+2748 move zero,zero
+274c .word 6544207c
+2750 addi a3,v1,30050
+2754 .word 6e616843
+2758 addi t4,v1,25966
+275c .word 62616e45
+2760 addi a0,v1,25964
+2764 addi zero,at,8224
+2768 .word 7c202020
+276c .word 73382520
+2770 add t7,zero,t2
+2774 .word 5644207c
+2778 .word 72542044
+277c .word 66736e61
+2780 cop0 42207265
+2784 .word 65666675
+2788 .word 79422072
+278c addi s3,v1,25972
+2790 .word 7c202020
+2794 .word 75382520
+2798 add t7,zero,t2
+279c .word 654d207c
+27a0 .word 79726f6d
+27a4 .word 61725420
+27a8 .word 6566736e
+27ac .word 75422072
+27b0 .word 72656666
+27b4 .word 74794220
+27b8 .word 7c207365
+27bc .word 75382520
+27c0 add t7,zero,t2
+27c4 .word 6e55207c
+27c8 .word 65746e49
+27cc .word 61656c72
+27d0 cop0 42206576
+27d4 .word 65666675
+27d8 .word 79422072
+27dc addi s3,v1,25972
+27e0 .word 7c202020
+27e4 .word 75382520
+27e8 add t7,zero,t2
+27ec .word 6c43207c
+27f0 addi s2,v1,24933
+27f4 .word 66667542
+27f8 cop0 42207265
+27fc .word 73657479
+2800 addi zero,at,8224
+2804 addi zero,at,8224
+2808 .word 7c202020
+280c .word 75382520
+2810 add t7,zero,t2
+2814 .word 6f54207c
+2818 addi t4,v1,24948
+281c .word 65747942
+2820 .word 73552073
+2824 addi zero,at,25701
+2828 addi zero,at,8224
+282c addi zero,at,8224
+2830 .word 7c202020
+2834 .word 75382520
+2838 add t7,zero,t2
+283c .word 72615070
+2840 sltiu s3,t3,28001
+2844 .word 696e753e
+2848 .word 7265746e
+284c .word 7661656c
+2850 .word 66754265
+2854 .word 53726566
+2858 addi a1,v1,31337
+285c .word 70203d3e
+2860 .word 61726150
+2864 lui t5,736d
+2868 .word 54647664
+286c .word 736e6172
+2870 cop0 42726566
+2874 .word 65666675
+2878 .word 7a695372
+287c move zero,zero
+2880 .word 72615070
+2884 sltiu s3,t3,28001
+2888 .word 696e753e
+288c .word 7265746e
+2890 .word 7661656c
+2894 .word 66754265
+2898 .word 53726566
+289c addi a1,v1,31337
+28a0 .word 70203d3e
+28a4 .word 61726150
+28a8 lui t5,736d
+28ac .word 546d656d
+28b0 .word 736e6172
+28b4 cop0 42726566
+28b8 .word 65666675
+28bc .word 7a695372
+28c0 move zero,zero
+28c4 .word 66754267
+28c8 .word 73726566
+28cc .word 76446d2e
+28d0 .word 61725464
+28d4 .word 6566736e
+28d8 .word 706d2e72
+28dc .word 6f6d654d
+28e0 addi zero,t1,31090
+28e4 .word 554e203d
+28e8 syscall t1,zero,zero
+28ec .word 66754267
+28f0 .word 73726566
+28f4 .word 654d6d2e
+28f8 .word 6172546d
+28fc .word 6566736e
+2900 .word 706d2e72
+2904 .word 6f6d654d
+2908 addi zero,t1,31090
+290c .word 554e203d
+2910 syscall t1,zero,zero
+2914 .word 66754267
+2918 .word 73726566
+291c .word 6e556d2e
+2920 .word 65746e69
+2924 .word 61656c72
+2928 .word 6d2e6576
+292c .word 6d654d70
+2930 addi t9,v1,29295
+2934 .word 4e203d21
+2938 ? t1,v0,t4
+293c .word 66754267
+2940 .word 73726566
+2944 .word 6c436d2e
+2948 sltiu s2,s3,24933
+294c .word 654d706d
+2950 .word 79726f6d
+2954 addi sp,at,8480
+2958 .word 4c4c554e
+295c nop
+2960 .word 657a6973
+2964 addi sp,at,15648
+2968 .word 657a6973
+296c addi t0,at,26223
+2970 cop0 42706f49
+2974 .word 65666675
+2978 .word 72655372
+297c .word 46726576
+2980 .word 70555f78
+2984 .word 65746164
+2988 .word 69647541
+298c .word 6761506f
+2990 .word 78654e65
+2994 .word 505f7374
+2998 .word 6d617261
+299c ? a0,at,t1
+29a0 .word 657a6973
+29a4 addi sp,at,15648
+29a8 .word 657a6973
+29ac addi t0,at,26223
+29b0 cop0 42706f49
+29b4 .word 65666675
+29b8 .word 72655372
+29bc .word 46726576
+29c0 .word 6f4c5f78
+29c4 .word 75426461
+29c8 .word 72656666
+29cc .word 7261505f
+29d0 addi s3,v1,28001
+29d4 ? zero,zero,zero
+29d8 .word 66667542
+29dc .word 4c207265
+29e0 xori a0,s3,0x616f
+29e4 cop0 42544920
+29e8 addiu t8,t3,12379
+29ec .word 5d783830
+29f0 .word 4f505320
+29f4 .word 78255b3a
+29f8 .word 5045205d
+29fc addiu k1,t2,14927
+2a00 cop0 42205d78
+2a04 .word 5b3a4350
+2a08 addi sp,v0,25637
+2a0c addiu k1,t2,14915
+2a10 .word 53205d64
+2a14 addiu k1,t2,14896
+2a18 .word 53205d64
+2a1c addiu k1,t2,14897
+2a20 j 8817590 
+2a24 nop
+2a28 .word 657a6973
+2a2c addi t0,at,26223
+2a30 cop0 42706f49
+2a34 .word 65666675
+2a38 .word 72655372
+2a3c .word 46726576
+2a40 .word 6c435f78
+2a44 cop0 42726165
+2a48 .word 65666675
+2a4c .word 61505f72
+2a50 .word 736d6172
+2a54 lui zero,2920
+2a58 .word 6973203d
+2a5c ? t4,zero,zero
+2a60 .word 66667542
+2a64 cop0 43207265
+2a68 .word 7261656c
+2a6c .word 5053203a
+2a70 addiu k1,t2,14927
+2a74 .word 45205d78
+2a78 .word 5b3a4f50
+2a7c addi sp,v0,30757
+2a80 xori v1,s2,0x5042
+2a84 .word 5d64255b
+2a88 .word 5b3a4320
+2a8c addi sp,v0,25637
+2a90 .word 5b3a3053
+2a94 addi sp,v0,25637
+2a98 .word 5b3a3153
+2a9c addi sp,v0,25637
+2aa0 ? zero,zero,zero
+2aa4 .word 44202020
+2aa8 .word 505f414d
+2aac .word 53454741
+2ab0 .word 5f4f545f
+2ab4 xori s5,s2,0x5053
+2ab8 addi zero,at,8202
+2abc .word 73202020
+2ac0 andi k1,v0,0x6372
+2ac4 .word 5d782578
+2ac8 .word 61747320
+2acc .word 61507472
+2ad0 andi k1,v0,0x6567
+2ad4 .word 5d782578
+2ad8 .word 74796220
+2adc andi k1,v0,0x7365
+2ae0 .word 5d782578
+2ae4 .word 5d64255b
+2ae8 .word 66666f20
+2aec .word 5b746573
+2af0 .word 78257830
+2af4 .word 64255b5d
+2af8 ? at,zero,zero
+2afc .word 49616d44
+2b00 .word 6f54706f
+2b04 andi s5,t3,0x7053
+2b08 addi t2,zero,14902
+2b0c cop0 42202020
+2b10 .word 73657479
+2b14 andi k1,v0,0x203a
+2b18 .word 5d782578
+2b1c .word 706f4920
+2b20 .word 72646441
+2b24 xori s3,s3,0x7365
+2b28 addiu t8,t3,12379
+2b2c .word 53205d78
+2b30 .word 74537570
+2b34 cop0 41747261
+2b38 .word 65726464
+2b3c .word 5b3a7373
+2b40 .word 78257830
+2b44 ? at,zero,zero
+2b48 .word 49616d44
+2b4c .word 6f54706f
+2b50 ori s5,s3,0x7053
+2b54 addi t2,zero,14900
+2b58 cop0 42202020
+2b5c .word 73657479
+2b60 andi k1,v0,0x203a
+2b64 .word 5d782578
+2b68 .word 706f4920
+2b6c .word 72646441
+2b70 xori s3,s3,0x7365
+2b74 addiu t8,t3,12379
+2b78 .word 53205d78
+2b7c .word 74537570
+2b80 cop0 41747261
+2b84 .word 65726464
+2b88 .word 5b3a7373
+2b8c .word 78257830
+2b90 ? at,zero,zero
+2b94 .word 65747962
+2b98 addi a1,at,8307
+2b9c lui zero,3436
+2ba0 ? a0,at,s0
+2ba4 .word 53757073
+2ba8 .word 74726174
+2bac .word 72646441
+2bb0 addi s3,v1,29541
+2bb4 ori s1,s1,0x2025
+2bb8 addi sp,at,15648
+2bbc ? zero,zero,zero
+2bc0 addi s4,v1,25970
+2bc4 andi zero,t1,0x3d3d
+2bc8 nop
+2bcc addi s4,v1,25970
+2bd0 .word 4b203d3d
+2bd4 .word 4b4f5f45
+2bd8 nop
+2bdc nop
+2be0 .word 65737341
+2be4 .word 46207472
+2be8 .word 656c6961
+2bec .word 5b203a64
+2bf0 addi sp,v0,29477
+2bf4 .word 5d73255b
+2bf8 .word 64255b20
+2bfc ? at,zero,zero
