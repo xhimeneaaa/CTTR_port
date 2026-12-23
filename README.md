@@ -1,59 +1,63 @@
 # CTTR_port
 
-Port / recompilación estática de *Crash Tag Team Racing* (PS2, `SLES_534.39`) para Windows, con un lanzador Win32 en [lanzador.c](lanzador.c).
+Static port / recompilation of *Crash Tag Team Racing* (PS2, `SLES_534.39`) for Windows, with a Win32 launcher in [lanzador.c](lanzador.c).
 
-> **Nota:** Este repositorio no incluye la ISO del juego. Debes aportar tu propia copia legal de *Crash Tag Team Racing*.
+> **Note:** This repository does not include the game ISO. You must provide your own legal copy of *Crash Tag Team Racing*.
 
-## Estructura principal
+## Project Structure
 
-- [lanzador.c](lanzador.c) — Lanzador de Windows que prepara el entorno, respalda la tarjeta de memoria, abre `controles.txt` y ejecuta `jugar\juego.exe`.
-- [build.bat](build.bat) — Script de compilación de `gen.dll` con MSVC (`cl`).
-- `jugar/` — Carpeta de ejecución del juego (`juego.exe`, `tarjeta/`, `idioma.txt`, `nuevos.bin`).
-- `cttr_elf/` — Archivos ELF de referencia del juego (`SLES_534.39`, extraídos por el usuario).
-- `src/` — Código fuente y módulos del port (`gen/`, `genmut/`, `s_gen/`, `s_genmut/`, `gl/`, `gpusrc/`, `inst/`, `ext/`).
-- `snapshots/` — Copias y snapshots históricos de desarrollo (`base*`, `dbg*`, `fix107`, `new80`, `bak20`, `v8_guardado`, `wipcur`).
+- [lanzador.c](lanzador.c) — Windows launcher that detects the OS language, backs up the memory card, opens `controles.txt`, and runs `jugar\juego.exe`.
+- [extractor.py](extractor.py) / [extraer_iso.bat](extraer_iso.bat) — Standalone ISO 9660 extractor (no external tools required).
+- [build.bat](build.bat) — MSVC build script for `gen.dll`.
+- `jugar/` — Runtime folder (`juego.exe`, `nuevos.bin`; `idioma.txt`, `tarjeta/`, and `jugar.log` are generated at runtime).
+- `cttr_elf/` — Extracted PS2 executable (`SLES_534.39`, provided by the user via the extractor).
+- `src/` — Source code and modules (`gen/`, `genmut/`, `s_gen/`, `s_genmut/`, `gl/`, `gpusrc/`, `inst/`, `ext/`).
+- `snapshots/` — Historical development snapshots.
+- `tools/` — Auxiliary scripts, logs, and data.
 
-## Uso rápido
+## Quick Start
 
-1. Consigue tu propia copia legal de *Crash Tag Team Racing* en formato ISO y colócala en `Downloads` (o indica la ruta con la variable de entorno `CTTR_ISO`).
-2. Arrastra tu ISO sobre [`extraer_iso.bat`](extraer_iso.bat) (o ejecútalo con doble clic si está en `Downloads`), o corre:
+1. Place your legal *Crash Tag Team Racing* ISO in `Downloads` (or set the `CTTR_ISO` environment variable to its path).
+2. Drag and drop your ISO onto [`extraer_iso.bat`](extraer_iso.bat) (or double-click it if the ISO is in `Downloads`), or run:
    ```bat
-   python extractor.py "ruta\a\tu.iso"
+   python extractor.py "path\to\your.iso"
    ```
-   Esto extrae automáticamente (sin herramientas externas):
-   - `SLES_534.39` → `cttr_elf/SLES_534.39` (obligatorio).
-   - `AUDIO.IRX`, `LIBSD.IRX`, `SDRDRV.IRX` (si están en la ISO) → `irx/`.
-3. Ejecuta `CrashTTR.exe`.
-   - El lanzador verifica que existan la ISO y `cttr_elf\SLES_534.39`.
-   - Busca la carpeta `jugar/` junto al ejecutable y, si no existe, usa `%USERPROFILE%\Documents\CTTR_port\jugar`.
-   - Se genera una copia de seguridad de `jugar\tarjeta` en `jugar\tarjeta_inicio`.
-   - La salida del juego se guarda en `jugar\jugar.log`.
+   This extracts:
+   - `SLES_534.39` → `cttr_elf/SLES_534.39` (required).
+   - `AUDIO.IRX`, `LIBSD.IRX`, `SDRDRV.IRX` (if present) → `irx/`.
+3. Run `CrashTTR.exe`.
+   - The launcher checks for both the ISO and `cttr_elf\SLES_534.39`.
+   - It looks for `jugar/` next to the executable, falling back to `%USERPROFILE%\Documents\CTTR_port\jugar`.
+   - On first launch, the game language is detected automatically from Windows (`en`, `fr`, `es`, `de`, `it`, `nl`).
+   - Your memory card (`jugar\tarjeta`) is backed up to `jugar\tarjeta_inicio`.
+   - Game output is written to `jugar\jugar.log`.
 
-## Variables de entorno opcionales
+## Optional Environment Variables
 
-| Variable | Descripción |
+| Variable | Description |
 |---|---|
-| `CTTR_ISO` | Ruta personalizada a la ISO del juego. |
-| `VENTANA` | Se establece en `1` por defecto si no está definida. |
-| `CHOP` | Se establece en `1` por defecto si no está definida. |
-| `VUBLK` | Se establece en `nuevos.bin` por defecto si no está definida. |
+| `CTTR_ISO` | Custom path to your game ISO. |
+| `IDIOMA` | Override language code (`en`, `fr`, `es`, `de`, `it`, `nl`). |
+| `VENTANA` | Defaults to `1` if not set. |
+| `CHOP` | Defaults to `1` if not set. |
+| `VUBLK` | Defaults to `nuevos.bin` if not set. |
 
-## Controles por defecto
+## Default Controls
 
-- **Flechas:** mover
-- **Z / X / A / S:** X / círculo / cuadrado / triángulo
+- **Arrow keys:** D-pad / move
+- **Z / X / A / S:** Cross / Circle / Square / Triangle
 - **Enter:** START
 - **Q / W:** L1 / R1
 - **1 / 2:** L2 / R2
-- **F2:** proporción 4:3 o estirado
-- **F3:** suave o pixelado
-- **F4:** cambiar idioma (se aplica al reiniciar)
+- **F2:** toggle 4:3 / stretched aspect ratio
+- **F3:** toggle smooth / pixelated scaling
+- **F4:** cycle language (applies on next launch)
 
-También admite mando PS4 o Xbox si se conecta antes de abrir el juego.
+PS4 and Xbox controllers are also supported when connected before launching the game.
 
-## Compilación de `gen.dll`
+## Building `gen.dll`
 
-Desde un entorno de Visual Studio (o ajustando la ruta de `vcvars64.bat` en [build.bat](build.bat)):
+From a Visual Studio Developer Command Prompt (or after adjusting the `vcvars64.bat` path in [build.bat](build.bat)):
 
 ```bat
 build.bat
