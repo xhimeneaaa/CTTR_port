@@ -88,6 +88,33 @@ static int buscar_dir_jugar(char *out, size_t cap) {
     return 0;
 }
 
+static const char *detectar_idioma_windows(void) {
+    switch (PRIMARYLANGID(GetUserDefaultUILanguage())) {
+        case LANG_ENGLISH: return "en";
+        case LANG_FRENCH:  return "fr";
+        case LANG_SPANISH: return "es";
+        case LANG_GERMAN:  return "de";
+        case LANG_ITALIAN: return "it";
+        case LANG_DUTCH:   return "nl";
+        default:           return "en";
+    }
+}
+
+static void configurar_idioma(void) {
+    char tmp[16];
+    if (GetEnvironmentVariableA("IDIOMA", tmp, sizeof(tmp)) > 0)
+        return;
+    if (GetFileAttributesA("idioma.txt") != INVALID_FILE_ATTRIBUTES)
+        return;
+    const char *lang = detectar_idioma_windows();
+    SetEnvironmentVariableA("IDIOMA", lang);
+    FILE *f = fopen("idioma.txt", "w");
+    if (f) {
+        fprintf(f, "%s", lang);
+        fclose(f);
+    }
+}
+
 int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
     char perfil[MAX_PATH], dir[MAX_PATH * 2], iso[MAX_PATH * 2], cmd[MAX_PATH * 4];
     char debug[8] = "";
@@ -120,6 +147,8 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
         error("Falta cttr_elf\\SLES_534.39. Extraelo de tu propia ISO y copialo en la carpeta cttr_elf.");
         return 1;
     }
+
+    configurar_idioma();
 
     /* copia de seguridad de la partida */
     if (GetFileAttributesA("tarjeta") != INVALID_FILE_ATTRIBUTES) {
