@@ -24,6 +24,7 @@ jugar/partida*.bin
 # Carpetas de pruebas y backups locales
 tarjeta_prueba*/
 tarjeta_usuario_copia/
+jugar/tarjeta/
 jugar/tarjeta_inicio/
 
 # Archivos extraídos de la ISO original (cada usuario debe aportar los suyos)

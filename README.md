@@ -10,7 +10,9 @@ Port / recompilación estática de *Crash Tag Team Racing* (PS2, `SLES_534.39`) 
 - [build.bat](build.bat) — Script de compilación de `gen.dll` con MSVC (`cl`).
 - `jugar/` — Carpeta de ejecución del juego (`juego.exe`, `tarjeta/`, `idioma.txt`, `nuevos.bin`).
 - `cttr_elf/` — Archivos ELF de referencia del juego (`SLES_534.39`, extraídos por el usuario).
-- `base*/`, `rep*/` — Snapshots y pruebas históricas de desarrollo.
+- `src/` — Código fuente y módulos del port (`gen/`, `genmut/`, `s_gen/`, `s_genmut/`, `gl/`, `gpusrc/`, `inst/`, `ext/`).
+- `ports/` — Ports y experimentos alternativos (`nx/`, `sw_hola/`).
+- `snapshots/` — Copias y snapshots históricos de desarrollo (`base*`, `dbg*`, `fix107`, `new80`, `bak20`, `v8_guardado`, `wipcur`).
 
 ## Uso rápido
 
@@ -33,7 +35,6 @@ Port / recompilación estática de *Crash Tag Team Racing* (PS2, `SLES_534.39`) 
 | Variable | Descripción |
 |---|---|
 | `CTTR_ISO` | Ruta personalizada a la ISO del juego. |
-| `CTTR_DEBUG` | Si vale `1`, activa `GRABA=partida` y `FOTOS=3000` (borrando capturas `foto*.bmp` previas). |
 | `VENTANA` | Se establece en `1` por defecto si no está definida. |
 | `CHOP` | Se establece en `1` por defecto si no está definida. |
 | `VUBLK` | Se establece en `nuevos.bin` por defecto si no está definida. |
@@ -58,7 +59,3 @@ Desde un entorno de Visual Studio (o ajustando la ruta de `vcvars64.bat` en [bui
 ```bat
 build.bat
 ```
-
-## Mantenimiento sugerido
-
-El historial actual incluye carpetas y binarios de prueba pesados (`full/`, `part1/`, `part2/`, `jugar/juego*.exe`, capturas `.bmp`). Se recomienda no añadir nuevos binarios ni volcados al repositorio (ya están cubiertos por `.gitignore`) y, cuando corresponda, limpiar las carpetas temporales o mover los ejecutables a GitHub Releases.
