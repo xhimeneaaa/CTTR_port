@@ -220,7 +220,7 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
         return 1;
     }
 
-    snprintf(iso, sizeof(iso), ".\\game.iso");
+    snprintf(iso, sizeof(iso), "%s\\game.iso", dir);
     if (GetFileAttributesA(iso) == INVALID_FILE_ATTRIBUTES && !seleccionar_iso(iso, sizeof(iso)))
         return 1;
 
