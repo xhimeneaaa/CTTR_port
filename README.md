@@ -47,7 +47,7 @@ Automatically detected from your Windows settings.
 - **Standalone ISO extractor:** `extractor.py` and `extraer_iso.bat` extract `SLES_534.39` and the IRX modules from your own legal ISO without external tools.
 - **Fixed launcher paths:** `lanzador.c` locates `data\` relative to `CrashTTR.exe`, supports `CTTR_ISO`, and verifies `cttr_elf\SLES_534.39` before launching.
 - **Fixed `build.bat`:** Removed the hardcoded temporary path and duplicate compiler invocation.
-- **Repository cleanup:** Removed extracted ISO binaries, save files, logs, screenshots, temporary scripts, and unused files.
+- **Repository cleanup:** Removed temporary logs, screenshots, save files, and unused development files. Required game files remain in `data/`.
 
 ## How to Play
 
