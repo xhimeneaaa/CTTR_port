@@ -44,28 +44,29 @@ Automatically detected from your Windows settings.
 ## Fixes & Improvements
 
 - **Auto-detect Windows language:** On first launch, `CrashTTR.exe` detects the Windows UI language (`en`, `fr`, `es`, `de`, `it`, `nl`). Changes made with `F4` are preserved.
-- **Standalone ISO extractor:** `extractor.py` and `extraer_iso.bat` extract `SLES_534.39` and the IRX modules from your own legal ISO without external tools.
-- **Fixed launcher paths:** `lanzador.c` locates `data\` relative to `CrashTTR.exe`, supports `CTTR_ISO`, and verifies `cttr_elf\SLES_534.39` before launching.
+- **Standalone ISO extractor:** `extractor.py` and `extract_iso.bat` extract `SLES_534.39` and the IRX modules from your own legal ISO without external tools.
+- **Fixed launcher paths:** `launcher.c` locates `data\` relative to `CrashTTR.exe`, supports `CTTR_ISO`, and verifies `cttr_elf\SLES_534.39` before launching.
 - **Fixed `build.bat`:** Removed the hardcoded temporary path and duplicate compiler invocation.
 
 ## How to Play
 
 1. Download and extract the Windows port.
-2. Drag and drop your legal *Crash Tag Team Racing* ISO onto `extraer_iso.bat` (or run `python extractor.py "path\\to\\your.iso"`).
+2. Drag and drop your legal *Crash Tag Team Racing* ISO onto `extract_iso.bat` (or run `python extractor.py "path\\to\\your.iso"`).
 3. Run `CrashTTR.exe`.
 
 ## ❓ Troubleshooting
 
 - **The menu takes a while:** this is normal, about 15 seconds.
-- **The game closes:** check `data\jugar.log`.
+- **The game closes:** check `data\game.log`.
 - **You want to change the ISO:** delete `iso.txt`.
 
 <details>
 <summary>🛠️ For developers</summary>
 
-- `lanzador.c`: Windows launcher.
+- `launcher.c`: Windows launcher.
 - `build.bat`: builds `gen.dll` with Visual Studio.
 - `src/`: source code. `tools/`: utilities.
 - Optional environment variables: `CTTR_ISO`, `IDIOMA`, `VENTANA`, `CHOP`, `VUBLK`.
 
 </details>
+

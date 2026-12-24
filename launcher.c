@@ -25,9 +25,9 @@ static int ejecutar(char *cmd, HANDLE salida) {
     return (int)codigo;
 }
 
-/* Crea controles.txt si no existe (se puede editar) y lo abre en el Bloc de notas */
+/* Crea controls.txt si no existe (se puede editar) y lo abre en el Bloc de notas */
 static void mostrar_controles(void) {
-    const char *ruta = "..\\controles.txt";
+    const char *ruta = "..\\controls.txt";
     if (GetFileAttributesA(ruta) == INVALID_FILE_ATTRIBUTES) {
         FILE *t = fopen(ruta, "w");
         if (!t) return;
@@ -50,7 +50,7 @@ static void mostrar_controles(void) {
     }
     STARTUPINFOA si = { sizeof(si) };
     PROCESS_INFORMATION pi;
-    char cmd[] = "notepad.exe ..\\controles.txt";
+    char cmd[] = "notepad.exe ..\\controls.txt";
     if (CreateProcessA(NULL, cmd, NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi)) {
         CloseHandle(pi.hThread);
         CloseHandle(pi.hProcess);
@@ -181,9 +181,9 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
     set_env_default("VUBLK", "nuevos.bin");
 
     SECURITY_ATTRIBUTES sa = { sizeof(sa), NULL, TRUE };
-    HANDLE log = CreateFileA("jugar.log", GENERIC_WRITE, FILE_SHARE_READ, &sa,
+    HANDLE log = CreateFileA("game.log", GENERIC_WRITE, FILE_SHARE_READ, &sa,
                              CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
-    if (log == INVALID_HANDLE_VALUE) { error("No se pudo crear jugar.log (el juego ya esta abierto?)."); return 1; }
+    if (log == INVALID_HANDLE_VALUE) { error("No se pudo crear game.log (el juego ya esta abierto?)."); return 1; }
 
     mostrar_controles();
 
@@ -191,6 +191,7 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
     int r = ejecutar(cmd, log);
     CloseHandle(log);
     if (r == -1) error("No se pudo iniciar juego.exe.");
-    else if (r != 0) error("El juego se cerro con un error. Revisa data\\jugar.log.");
+    else if (r != 0) error("El juego se cerro con un error. Revisa data\\game.log.");
     return r;
 }
+
