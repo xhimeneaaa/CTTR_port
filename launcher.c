@@ -1,9 +1,28 @@
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
+#include <commdlg.h>
 
 static void error(const char *msg) {
     MessageBoxA(NULL, msg, "Crash Tag Team Racing", MB_ICONERROR);
+}
+
+static int seleccionar_iso(char *dest, size_t cap) {
+    char seleccionado[MAX_PATH] = "";
+    OPENFILENAMEA ofn = {0};
+    ofn.lStructSize = sizeof(ofn);
+    ofn.lpstrFile = seleccionado;
+    ofn.nMaxFile = sizeof(seleccionado);
+    ofn.lpstrFilter = "Imagen ISO (*.iso)\0*.iso\0Todos los archivos\0*.*\0";
+    ofn.lpstrTitle = "Select your Crash Tag Team Racing ISO";
+    ofn.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST;
+    if (!GetOpenFileNameA(&ofn)) return 0;
+    snprintf(dest, cap, "%s\\game.iso", ".");
+    if (!CopyFileA(seleccionado, dest, FALSE)) {
+        error("Could not copy the ISO into the data folder.");
+        return 0;
+    }
+    return 1;
 }
 
 /* Ejecuta un comando sin consola y devuelve su codigo de salida (-1 si no arranca) */
@@ -129,19 +148,9 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
         return 1;
     }
 
-    if (GetEnvironmentVariableA("CTTR_ISO", iso, sizeof(iso)) == 0) {
-        if (!GetEnvironmentVariableA("USERPROFILE", perfil, MAX_PATH)) {
-            error("No se encontro USERPROFILE y CTTR_ISO no esta definida.");
-            return 1;
-        }
-        snprintf(iso, sizeof(iso),
-                 "%s\\Downloads\\Crash Tag Team Racing (Europe, Australia) (En,Fr,De,Es,It,Nl).iso",
-                 perfil);
-    }
-    if (GetFileAttributesA(iso) == INVALID_FILE_ATTRIBUTES) {
-        error("No se encontro la ISO del juego (usa Descargas o la variable CTTR_ISO).");
+    snprintf(iso, sizeof(iso), ".\\game.iso");
+    if (GetFileAttributesA(iso) == INVALID_FILE_ATTRIBUTES && !seleccionar_iso(iso, sizeof(iso)))
         return 1;
-    }
 
     if (GetFileAttributesA("..\\cttr_elf\\SLES_534.39") == INVALID_FILE_ATTRIBUTES) {
         error("Falta cttr_elf\\SLES_534.39. Extraelo de tu propia ISO y copialo en la carpeta cttr_elf.");
