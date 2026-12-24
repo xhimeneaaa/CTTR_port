@@ -9,11 +9,9 @@ Static port / recompilation of *Crash Tag Team Racing* (PS2, `SLES_534.39`) for 
 - [lanzador.c](lanzador.c) — Windows launcher that detects the OS language, backs up the memory card, opens `controles.txt`, and runs `jugar\juego.exe`.
 - [extractor.py](extractor.py) / [extraer_iso.bat](extraer_iso.bat) — Standalone ISO 9660 extractor (no external tools required).
 - [build.bat](build.bat) — MSVC build script for `gen.dll`.
-- `jugar/` — Runtime folder (`juego.exe`, `nuevos.bin`; `idioma.txt`, `tarjeta/`, and `jugar.log` are generated at runtime).
 - `cttr_elf/` — Extracted PS2 executable (`SLES_534.39`, provided by the user via the extractor).
 - `src/` — Source code and modules (`gen/`, `genmut/`, `s_gen/`, `s_genmut/`, `gl/`, `gpusrc/`, `inst/`, `ext/`).
-- `snapshots/` — Historical development snapshots.
-- `tools/` — Auxiliary scripts, logs, and data.
+- `tools/scripts/` — Auxiliary development scripts.
 
 ## Quick Start
 
