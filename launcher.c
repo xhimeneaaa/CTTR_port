@@ -65,14 +65,14 @@ static void set_env_default(const char *nombre, const char *valor) {
     }
 }
 
-static int buscar_dir_jugar(char *out, size_t cap) {
+static int buscar_dir_data(char *out, size_t cap) {
     char exe[MAX_PATH];
     DWORD n = GetModuleFileNameA(NULL, exe, MAX_PATH);
     if (n > 0 && n < MAX_PATH) {
         char *slash = strrchr(exe, '\\');
         if (slash) {
             *slash = '\0';
-            snprintf(out, cap, "%s\\jugar", exe);
+            snprintf(out, cap, "%s\\data", exe);
             DWORD attr = GetFileAttributesA(out);
             if (attr != INVALID_FILE_ATTRIBUTES && (attr & FILE_ATTRIBUTE_DIRECTORY))
                 return 1;
@@ -80,7 +80,7 @@ static int buscar_dir_jugar(char *out, size_t cap) {
     }
     char perfil[MAX_PATH];
     if (GetEnvironmentVariableA("USERPROFILE", perfil, MAX_PATH)) {
-        snprintf(out, cap, "%s\\Documents\\CTTR_port\\jugar", perfil);
+        snprintf(out, cap, "%s\\Documents\\CTTR_port\\data", perfil);
         DWORD attr = GetFileAttributesA(out);
         if (attr != INVALID_FILE_ATTRIBUTES && (attr & FILE_ATTRIBUTE_DIRECTORY))
             return 1;
@@ -117,23 +117,15 @@ static void configurar_idioma(void) {
 
 int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
     char perfil[MAX_PATH], dir[MAX_PATH * 2], iso[MAX_PATH * 2], cmd[MAX_PATH * 4];
-<<<<<<< HEAD
     char debug[8] = "";
     (void)a; (void)b; (void)c; (void)d;
-=======
-    if (!GetEnvironmentVariableA("USERPROFILE", perfil, MAX_PATH)) {
-        error("No se encontro USERPROFILE."); return 1;
-    }
-    snprintf(dir, sizeof(dir), "%s\\Documents\\CTTR_port\\data", perfil);
-    if (!SetCurrentDirectoryA(dir)) { error("No existe la carpeta CTTR_port\\data."); return 1; }
->>>>>>> 95f624e (Rename jugar directory to data)
 
-    if (!buscar_dir_jugar(dir, sizeof(dir))) {
-        error("No existe la carpeta jugar junto al lanzador ni en Documents\\CTTR_port\\jugar.");
+    if (!buscar_dir_data(dir, sizeof(dir))) {
+        error("No existe la carpeta data junto al lanzador ni en Documents\\CTTR_port\\data.");
         return 1;
     }
     if (!SetCurrentDirectoryA(dir)) {
-        error("No se pudo acceder a la carpeta jugar.");
+        error("No se pudo acceder a la carpeta data.");
         return 1;
     }
 
