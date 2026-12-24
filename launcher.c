@@ -104,11 +104,11 @@ static void configurar_idioma(void) {
     char tmp[16];
     if (GetEnvironmentVariableA("IDIOMA", tmp, sizeof(tmp)) > 0)
         return;
-    if (GetFileAttributesA("idioma.txt") != INVALID_FILE_ATTRIBUTES)
+    if (GetFileAttributesA("language.txt") != INVALID_FILE_ATTRIBUTES)
         return;
     const char *lang = detectar_idioma_windows();
     SetEnvironmentVariableA("IDIOMA", lang);
-    FILE *f = fopen("idioma.txt", "w");
+    FILE *f = fopen("language.txt", "w");
     if (f) {
         fprintf(f, "%s", lang);
         fclose(f);
@@ -151,8 +151,8 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
     configurar_idioma();
 
     /* copia de seguridad de la partida */
-    if (GetFileAttributesA("tarjeta") != INVALID_FILE_ATTRIBUTES) {
-        char copia[] = "xcopy tarjeta tarjeta_inicio /E /I /Y /Q";
+    if (GetFileAttributesA("memory_card") != INVALID_FILE_ATTRIBUTES) {
+        char copia[] = "xcopy memory_card memory_card_backup /E /I /Y /Q";
         ejecutar(copia, NULL);
     }
 
@@ -170,7 +170,7 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
 
     set_env_default("VENTANA", "1");
     set_env_default("CHOP", "1");
-    set_env_default("VUBLK", "nuevos.bin");
+    set_env_default("VUBLK", "new_block.bin");
 
     SECURITY_ATTRIBUTES sa = { sizeof(sa), NULL, TRUE };
     HANDLE log = CreateFileA("game.log", GENERIC_WRITE, FILE_SHARE_READ, &sa,

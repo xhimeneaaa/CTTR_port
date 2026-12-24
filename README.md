@@ -58,7 +58,7 @@ Automatically detected from your Windows settings.
 
 - **The menu takes a while:** this is normal, about 15 seconds.
 - **The game closes:** check `data\game.log`.
-- **You want to change the ISO:** delete `iso.txt`.
+- **You want to change the ISO:** delete `iso_path.txt`.
 
 <details>
 <summary>🛠️ For developers</summary>
