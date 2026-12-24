@@ -18,7 +18,6 @@ static int seleccionar_iso(char *dest, size_t cap) {
     ofn.lpstrTitle = "Select your Crash Tag Team Racing ISO";
     ofn.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST;
     if (!GetOpenFileNameA(&ofn)) return 0;
-    snprintf(dest, cap, "%s\\game.iso", ".");
     if (!CopyFileA(seleccionado, dest, FALSE)) {
         error("Could not copy the ISO into the data folder.");
         return 0;
