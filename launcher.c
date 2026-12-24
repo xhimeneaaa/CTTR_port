@@ -49,7 +49,7 @@ static int extraer_archivo_iso(FILE *iso, unsigned int extent, unsigned int size
 }
 
 static int buscar_sles(FILE *iso, unsigned int extent, unsigned int size,
-                       unsigned int *resultado_extent, unsigned int *resultado_size) {
+                       unsigned int *resultado_extent, unsigned int *resultado_size, int profundidad) {
     unsigned char *data = (unsigned char *)malloc(size);
     unsigned int pos = 0;
     int ok = 0;
@@ -64,10 +64,16 @@ static int buscar_sles(FILE *iso, unsigned int extent, unsigned int size,
         if (pos + len > size || len < 34) break;
         name_len = data[pos + 32];
         flags = data[pos + 25];
-        if (!(flags & 2) && name_len >= 12 && memcmp(data + pos + 33, "SLES_534.39", 11) == 0) {
+        if (!(flags & 2) && name_len >= 11 && memcmp(data + pos + 33, "SLES_534.39", 11) == 0) {
             *resultado_extent = le32(data + pos + 2);
             *resultado_size = le32(data + pos + 10);
             ok = 1; break;
+        }
+        if ((flags & 2) && profundidad < 8 && name_len > 1 && data[pos + 33] != 0 && data[pos + 33] != 1) {
+            if (buscar_sles(iso, le32(data + pos + 2), le32(data + pos + 10),
+                            resultado_extent, resultado_size, profundidad + 1)) {
+                ok = 1; break;
+            }
         }
         pos += len;
     }
@@ -84,7 +90,7 @@ static int extraer_sles_desde_iso(const char *iso_path) {
         pvd[0] != 1 || memcmp(pvd + 1, "CD001", 5) != 0) { fclose(iso); return 0; }
     root_extent = le32(pvd + 156 + 2);
     root_size = le32(pvd + 156 + 10);
-    if (!buscar_sles(iso, root_extent, root_size, &file_extent, &file_size)) { fclose(iso); return 0; }
+    if (!buscar_sles(iso, root_extent, root_size, &file_extent, &file_size, 0)) { fclose(iso); return 0; }
     CreateDirectoryA("..\\cttr_elf", NULL);
     fclose(iso);
     iso = fopen(iso_path, "rb");
