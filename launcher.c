@@ -102,12 +102,14 @@ static int ejecutar(char *cmd, HANDLE salida) {
     STARTUPINFOA si = { sizeof(si) };
     PROCESS_INFORMATION pi;
     DWORD codigo = 0;
+    char directorio[MAX_PATH];
+    GetCurrentDirectoryA(sizeof(directorio), directorio);
     if (salida) {
         si.dwFlags = STARTF_USESTDHANDLES;
         si.hStdOutput = si.hStdError = salida;
     }
     if (!CreateProcessA(NULL, cmd, NULL, NULL, salida != NULL,
-                        CREATE_NO_WINDOW, NULL, NULL, &si, &pi))
+                        CREATE_NO_WINDOW, NULL, directorio, &si, &pi))
         return -1;
     WaitForSingleObject(pi.hProcess, INFINITE);
     GetExitCodeProcess(pi.hProcess, &codigo);
