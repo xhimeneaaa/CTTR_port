@@ -1,35 +1,58 @@
-# Crash Tag Team Racing Port
+<div align="center">
 
-Port para Windows de *Crash Tag Team Racing* de PS2.
+# 🏁 Crash Tag Team Racing — Windows Port
 
-## Instalación
+**The PS2 classic, now on your PC.**
 
-1. Usa una copia legal de la ISO del juego.
-2. Ejecuta `extraer_iso.bat` o `python extractor.py "C:\ruta\al\juego.iso"`.
-3. Comprueba que existan `cttr_elf\SLES_534.39` y `data\juego.exe`.
-4. Ejecuta `CrashTTR.exe`.
+![Windows](https://img.shields.io/badge/Windows-x64-0078D6?style=for-the-badge&logo=windows)
+![Version](https://img.shields.io/badge/version-0.1.1-orange?style=for-the-badge)
 
-La ISO debe estar disponible al iniciar el juego. También puedes indicar su ubicación con `CTTR_ISO`.
+</div>
 
-## Controles
+## 🚀 How to play
 
-- Flechas: mover
-- `Z`, `X`, `A`, `S`: botones del mando
-- `Enter`: Start
-- `Q`, `W`: L1/R1
-- `1`, `2`: L2/R2
-- `F2`: proporción de pantalla
-- `F3`: suavizado
-- `F4`: idioma
+| Step | What to do |
+|:---:|---|
+| 1️⃣ | Open **`CrashTTR.exe`** |
+| 2️⃣ | Select your ISO (first time only) |
+| 3️⃣ | Race! 🏎️ |
 
-También son compatibles los mandos de PlayStation y Xbox.
+> [!IMPORTANT]
+> The game is **not included**. You need your own legal copy as an ISO (PAL / Europe version).
 
-## Compilar
+## 🎮 Controls
 
-Desde una Developer Command Prompt de Visual Studio:
+| Action | Key |
+|---|:---:|
+| Move | Arrow keys |
+| ✕ / ○ / □ / △ | `Z` `X` `A` `S` |
+| START | `Enter` |
+| L1 / R1 | `Q` `W` |
+| L2 / R2 | `1` `2` |
+| 4:3 / stretched | `F2` |
+| Smooth / pixelated | `F3` |
+| Change language (after restart) | `F4` |
 
-```bat
-build.bat
-```
+🕹️ Using a **PS4 or Xbox** controller? Connect it before opening the game.
 
-La ISO original no se incluye en este repositorio.
+## 🌍 Languages
+
+English · Français · Español · Deutsch · Italiano · Nederlands
+
+Automatically detected from your Windows settings.
+
+## ❓ Troubleshooting
+
+- **The menu takes a while:** this is normal, about 15 seconds.
+- **The game closes:** check `data\jugar.log`.
+- **You want to change the ISO:** delete `iso.txt`.
+
+<details>
+<summary>🛠️ For developers</summary>
+
+- `lanzador.c`: Windows launcher.
+- `build.bat`: builds `gen.dll` with Visual Studio.
+- `src/`: source code. `tools/`: utilities.
+- Optional environment variables: `CTTR_ISO`, `IDIOMA`, `VENTANA`, `CHOP`, `VUBLK`.
+
+</details>
