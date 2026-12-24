@@ -153,8 +153,11 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
         return 1;
 
     if (GetFileAttributesA("..\\cttr_elf\\SLES_534.39") == INVALID_FILE_ATTRIBUTES) {
-        error("Falta cttr_elf\\SLES_534.39. Extraelo de tu propia ISO y copialo en la carpeta cttr_elf.");
-        return 1;
+        char extraer[] = "py -3 ..\\iso_extract.py .\\game.iso";
+        if (ejecutar(extraer, NULL) != 0) {
+            error("Could not extract the game files from the selected ISO. Install Python 3 and try again.");
+            return 1;
+        }
     }
 
     configurar_idioma();
