@@ -1,0 +1,1052 @@
+imagen: abierta
+syscall 60 a0=5c2ef0 a1=ffffffff a2=10000 pc=1001c8
+syscall 61 a0=62392c a1=ffffffff a2=10000 pc=1001e4
+syscall 64 a0=1fffd00 a1=ffffffff a2=10000 pc=4e69a4
+syscall 64 a0=1fffd20 a1=ffffffff a2=10000 pc=4e69a4
+syscall 116 a0=83 a1=4ec6d8 a2=10000 pc=4ec834
+syscall 116 a0=5a a1=4ec6a0 a2=10000 pc=4ec834
+syscall 131 a0=80000000 a1=80080000 a2=4ec6d8 pc=4ec71c
+syscall 131 a0=80000000 a1=80080000 a2=4ec6a0 pc=4ec71c
+syscall 116 a0=5a a1=4ecaa0 a2=4ec6a0 pc=4eca84
+syscall 90 a0=80076000 a1=5360e8 a2=740 pc=4eca94
+syscall 90 a0=82000 a1=536828 a2=28 pc=4eca94
+syscall 116 a0=5b a1=80076000 a2=a pc=4eca84
+syscall 91 a0=fc a1=80076000 a2=a pc=4ecadc
+syscall 116 a0=fc a1=0 a2=a pc=4eca84
+syscall 91 a0=fe a1=0 a2=a pc=4ecadc
+syscall 116 a0=fe a1=0 a2=a pc=4eca84
+syscall 91 a0=fd a1=0 a2=a pc=4ecadc
+syscall 116 a0=fd a1=0 a2=a pc=4eca84
+syscall 91 a0=ff a1=0 a2=a pc=4ecadc
+syscall 116 a0=ff a1=0 a2=a pc=4eca84
+syscall 91 a0=12c a1=0 a2=a pc=4ecadc
+syscall 116 a0=12c a1=0 a2=a pc=4eca84
+syscall 91 a0=8 a1=0 a2=a pc=4ecadc
+syscall 116 a0=8 a1=0 a2=a pc=4eca84
+syscall 16 a0=b a1=4ed0a8 a2=0 pc=4e6694
+syscall 20 a0=b a1=f82 a2=10000 pc=4e66e4
+syscall 64 a0=1fffd00 a1=f82 a2=10000 pc=4e69a4
+syscall 32 a0=1fffcd0 a1=5c2ef0 a2=400 pc=4e67a4
+syscall 34 a0=2 a1=60f198 a2=400 pc=4e67c4
+hilo 2 arranca func=4e7560 prio=0
+syscall 68 a0=3 a1=0 a2=0 pc=4e69e4
+syscall 47 a0=2 a1=60f198 a2=400 pc=4e6894
+syscall 41 a0=1 a1=1 a2=400 pc=4e6834
+syscall 75 a0=1fffce0 a1=1 a2=400 pc=4e6a54
+syscall 74 a0=1fffce4 a1=1 a2=400 pc=4e6a44
+syscall 75 a0=1fffce4 a1=1 a2=400 pc=4e6a54
+syscall 74 a0=1fffce0 a1=1 a2=400 pc=4e6a44
+syscall 116 a0=5a a1=4edf60 a2=400 pc=4edfac
+syscall 90 a0=80075000 a1=5368b8 a2=330 pc=4edf54
+syscall 116 a0=5b a1=80075000 a2=cc pc=4edfac
+syscall 116 a0=54 a1=4ee340 a2=cc pc=4edfac
+syscall 91 a0=55 a1=4ee340 a2=cc pc=4edf9c
+syscall 116 a0=55 a1=0 a2=cc pc=4edfac
+syscall 91 a0=56 a1=0 a2=cc pc=4edf9c
+syscall 116 a0=56 a1=0 a2=cc pc=4edfac
+syscall 91 a0=57 a1=0 a2=cc pc=4edf9c
+syscall 116 a0=57 a1=0 a2=cc pc=4edfac
+syscall 91 a0=58 a1=0 a2=cc pc=4edf9c
+syscall 116 a0=58 a1=0 a2=cc pc=4edfac
+syscall 91 a0=59 a1=0 a2=cc pc=4edf9c
+syscall 116 a0=59 a1=0 a2=cc pc=4edfac
+syscall 91 a0=3 a1=0 a2=cc pc=4edf9c
+syscall 64 a0=1fffba0 a1=560000 a2=563238 pc=4e69a4
+syscall 64 a0=1fffba0 a1=560000 a2=563238 pc=4e69a4
+syscall 64 a0=1fffba0 a1=560000 a2=563238 pc=4e69a4
+syscall 64 a0=1fffba0 a1=560000 a2=563238 pc=4e69a4
+syscall 69 a0=5 a1=560000 a2=563238 pc=4e69f4
+syscall 48 a0=0 a1=5e8760 a2=563238 pc=4e68a4
+syscall 120 a0=0 a1=4f0000 a2=2060fa00 pc=4e6d84
+syscall 18 a0=5 a1=4e8dc0 a2=0 pc=4e66b4
+syscall 22 a0=5 a1=4e8dc0 a2=0 pc=4e6704
+syscall 121 a0=80000000 a1=1c0000 a2=0 pc=4e6da4
+syscall 121 a0=80000001 a1=60fad8 a2=0 pc=4e6da4
+syscall 119 a0=1fffb30 a1=1 a2=60fac0 pc=4e6d64
+SIF dma src=60fac0 dst=1c0000 size=14 attr=44
+syscall 119 a0=1fffb30 a1=1 a2=60fd40 pc=4e6d64
+SIF dma src=60fd40 dst=1c0000 size=10 attr=44
+syscall -120 a0=0 a1=2 a2=2060fa20 pc=4e6d94
+syscall 121 a0=80000002 a1=1 a2=60fd40 pc=4e6da4
+syscall 64 a0=1fffb90 a1=1 a2=0 pc=4e69a4
+syscall 119 a0=1fffb00 a1=1 a2=2060fd00 pc=4e6d64
+SIF dma src=2060fd00 dst=1c0000 size=40 attr=44
+RPC BIND sid 80000593 num=0 env=0 rec=0
+syscall -120 a0=0 a1=3 a2=2060fa30 pc=4e6d94
+syscall -67 a0=8 a1=611500 a2=4e92b8 pc=4e69d4
+syscall 68 a0=8 a1=1 a2=2060fd00 pc=4e69e4
+syscall 65 a0=8 a1=1 a2=2060fd00 pc=4e69b4
+syscall 64 a0=1fffb80 a1=4 a2=0 pc=4e69a4
+syscall 119 a0=1fffaf0 a1=1 a2=2060fd00 pc=4e6d64
+SIF dma src=2060fd00 dst=1c0000 size=40 attr=44
+RPC CALL sd 80000593 num=3 env=0 rec=4
+RPC nuevo 80000593 num=3 a los 84
+syscall -120 a0=0 a1=3 a2=2060fa30 pc=4e6d94
+syscall -67 a0=8 a1=611500 a2=4e92b8 pc=4e69d4
+syscall 68 a0=8 a1=1 a2=2060fd00 pc=4e69e4
+syscall 65 a0=8 a1=1 a2=2060fd00 pc=4e69b4
+syscall 66 a0=5 a1=1 a2=2060fd00 pc=4e69c4
+syscall 64 a0=1fffb30 a1=0 a2=5bb404 pc=4e69a4
+syscall 64 a0=1fffb20 a1=0 a2=5bb404 pc=4e69a4
+syscall 47 a0=1fffb20 a1=0 a2=5bb404 pc=4e6894
+syscall 47 a0=5e16e0 a1=5e0000 a2=5bb404 pc=4e6894
+syscall 68 a0=8 a1=5e0000 a2=5bb404 pc=4e69e4
+syscall 47 a0=8 a1=5e0000 a2=5bb404 pc=4e6894
+syscall 66 a0=8 a1=5e0000 a2=5bb404 pc=4e69c4
+syscall 41 a0=1 a1=1f a2=5bb404 pc=4e6834
+syscall 252 a0=1d8 a1=3b5e70 a2=1d8 pc=4e6724
+syscall 64 a0=1fffad0 a1=1f a2=5e0540 pc=4e69a4
+syscall 64 a0=1fffad0 a1=1f a2=5e0540 pc=4e69a4
+syscall 64 a0=1fffad0 a1=1f a2=5e0540 pc=4e69a4
+syscall 47 a0=536f08 a1=34 a2=5e0540 pc=4e6894
+syscall 68 a0=1 a1=34 a2=5e0540 pc=4e69e4
+syscall 47 a0=536f08 a1=47 a2=5e0540 pc=4e6894
+syscall 62 a0=50 a1=50 a2=0 pc=4e6984
+syscall 62 a0=684 a1=684 a2=0 pc=4e6984
+syscall 66 a0=1 a1=530000 a2=537598 pc=4e69c4
+syscall 47 a0=536f08 a1=a00 a2=10 pc=4e6894
+syscall 68 a0=1 a1=a00 a2=10 pc=4e69e4
+syscall 47 a0=536f08 a1=a13 a2=a00 pc=4e6894
+syscall 62 a0=1000 a1=1000 a2=689 pc=4e6984
+syscall 66 a0=1 a1=530000 a2=537598 pc=4e69c4
+syscall 47 a0=536f08 a1=10000 a2=80 pc=4e6894
+syscall 68 a0=1 a1=10000 a2=80 pc=4e69e4
+syscall 47 a0=536f08 a1=100b3 a2=10000 pc=4e6894
+syscall 62 a0=11000 a1=11000 a2=c79 pc=4e6984
+syscall 47 a0=536f08 a1=100b1 a2=537598 pc=4e6894
+syscall 47 a0=536f08 a1=624390 a2=634438 pc=4e6894
+syscall 47 a0=536f08 a1=634410 a2=634408 pc=4e6894
+syscall 66 a0=1 a1=530000 a2=31 pc=4e69c4
+syscall 47 a0=536f08 a1=4b4 a2=5e0540 pc=4e6894
+syscall 68 a0=1 a1=4b4 a2=5e0540 pc=4e69e4
+syscall 47 a0=536f08 a1=4c7 a2=5e0540 pc=4e6894
+syscall 66 a0=1 a1=530000 a2=537598 pc=4e69c4
+syscall 47 a0=536f08 a1=19a36d4 a2=5e0540 pc=4e6894
+syscall 68 a0=1 a1=19a36d4 a2=5e0540 pc=4e69e4
+syscall 47 a0=536f08 a1=19a36e7 a2=5e0540 pc=4e6894
+syscall 62 a0=19a4000 a1=19a4000 a2=1739 pc=4e6984
+syscall 66 a0=1 a1=530000 a2=537598 pc=4e69c4
+syscall 64 a0=1fff8c0 a1=1 a2=0 pc=4e69a4
+SIF dma src=2060fd00 dst=1c0000 size=40 attr=44
+RPC BIND sid 80000003 num=0 env=0 rec=0
+SIF dma src=2060fd00 dst=1c0000 size=40 attr=44
+RPC BIND sid 80000592 num=0 env=0 rec=0
+SIF dma src=5e89c0 dst=1d0000 size=4 attr=0
+SIF dma src=2060fd00 dst=1c0000 size=40 attr=44
+RPC CALL sd 80000592 num=0 env=4 rec=16
+RPC nuevo 80000592 num=0 a los 144
+SIF dma src=2060fd00 dst=1c0000 size=40 attr=44
+RPC BIND sid 80000593 num=0 env=0 rec=0
+SIF dma src=532580 dst=1d0000 size=4 attr=0
+SIF dma src=2060fd00 dst=1c0000 size=40 attr=44
+RPC CALL sd 80000593 num=22 env=4 rec=4
+RPC nuevo 80000593 num=22 a los 158
+SIF dma src=613180 dst=1c0000 size=68 attr=44
+SIF cmd 80000003 opt=0
+SIF dma src=60fac0 dst=1c0000 size=14 attr=44
+SIF dma src=60fd40 dst=1c0000 size=10 attr=44
+SIF dma src=2060fd00 dst=1c0000 size=40 attr=44
+RPC BIND sid 80000003 num=0 env=0 rec=0
+SIF dma src=2060fd00 dst=1c0000 size=40 attr=44
+RPC BIND sid 80000592 num=0 env=0 rec=0
+SIF dma src=5e89c0 dst=1d0000 size=4 attr=0
+SIF dma src=2060fd00 dst=1c0000 size=40 attr=44
+RPC CALL sd 80000592 num=0 env=4 rec=16
+SIF dma src=2060fd00 dst=1c0000 size=40 attr=44
+RPC BIND sid 80000593 num=0 env=0 rec=0
+RPC CALL sd 80000593 num=22 env=4 rec=4
+RPC BIND sid 80000006 num=0 env=0 rec=0
+RPC CALL sd 80000006 num=ff env=0 rec=4
+RPC nuevo 80000006 num=ff a los 230
+RPC CALL sd 80000006 num=0 env=512 rec=8
+RPC nuevo 80000006 num=0 a los 236
+modulo num=0 cdrom0:\IRX\NETCNF.IRX;1
+RPC CALL sd 80000006 num=0 env=512 rec=8
+modulo num=0 cdrom0:\IRX\EZNETCNF.IRX;1
+RPC CALL sd 80000006 num=9 env=512 rec=4
+RPC nuevo 80000006 num=9 a los 248
+  RPC sin servicio 80000006 num=9
+RPC BIND sid 75499128 num=0 env=0 rec=0
+hilo 3 arranca func=3b5ee8 prio=2
+RPC CALL sd 80000593 num=5 env=4 rec=8
+RPC nuevo 80000593 num=5 a los 352
+  RPC sin servicio 80000593 num=5
+RPC BIND sid 8000059c num=0 env=0 rec=0
+RPC CALL sd 8000059c num=0 env=4 rec=4
+RPC nuevo 8000059c num=0 a los 366
+RPC CALL sd 80000593 num=3 env=0 rec=4
+RPC CALL sd 8000059c num=0 env=4 rec=4
+RPC BIND sid 80000595 num=0 env=0 rec=0
+RPC CALL sd 80000595 num=e env=0 rec=4
+RPC nuevo 80000595 num=e a los 398
+RPC CALL sd 80000595 num=1 env=24 rec=0
+RPC nuevo 80000595 num=1 a los 406
+CD lee t=278062 lbn=16 sectores=1 destino=884e00 modo=0
+RPC CALL sd 80000593 num=4 env=0 rec=4
+RPC nuevo 80000593 num=4 a los 412
+RPC CALL sd 8000059c num=0 env=4 rec=4
+RPC CALL sd 80000595 num=e env=0 rec=4
+RPC CALL sd 80000595 num=1 env=24 rec=0
+CD lee t=278062 lbn=261 sectores=1 destino=884e00 modo=0
+RPC CALL sd 80000593 num=4 env=0 rec=4
+RPC CALL sd 8000059c num=0 env=4 rec=4
+RPC CALL sd 80000595 num=e env=0 rec=4
+RPC CALL sd 80000595 num=1 env=24 rec=0
+CD lee t=278062 lbn=262 sectores=1 destino=884e00 modo=0
+RPC CALL sd 80000593 num=4 env=0 rec=4
+RPC CALL sd 8000059c num=0 env=4 rec=4
+RPC CALL sd 80000595 num=e env=0 rec=4
+RPC CALL sd 80000595 num=1 env=24 rec=0
+CD lee t=278062 lbn=263 sectores=1 destino=884e00 modo=0
+RPC CALL sd 80000593 num=4 env=0 rec=4
+RPC CALL sd 8000059c num=0 env=4 rec=4
+RPC CALL sd 80000595 num=e env=0 rec=4
+RPC CALL sd 80000595 num=1 env=24 rec=0
+CD lee t=278062 lbn=264 sectores=1 destino=884e00 modo=0
+RPC CALL sd 80000593 num=4 env=0 rec=4
+RPC CALL sd 8000059c num=0 env=4 rec=4
+RPC CALL sd 80000595 num=e env=0 rec=4
+RPC CALL sd 80000595 num=1 env=24 rec=0
+CD lee t=278062 lbn=265 sectores=1 destino=884e00 modo=0
+RPC CALL sd 80000593 num=4 env=0 rec=4
+RPC CALL sd 8000059c num=0 env=4 rec=4
+RPC CALL sd 80000595 num=e env=0 rec=4
+RPC CALL sd 80000595 num=1 env=24 rec=0
+CD lee t=278062 lbn=266 sectores=1 destino=884e00 modo=0
+RPC CALL sd 80000593 num=4 env=0 rec=4
+RPC CALL sd 8000059c num=0 env=4 rec=4
+RPC CALL sd 80000595 num=e env=0 rec=4
+RPC CALL sd 80000595 num=1 env=24 rec=0
+CD lee t=278062 lbn=267 sectores=1 destino=884e00 modo=0
+RPC CALL sd 80000593 num=4 env=0 rec=4
+RPC CALL sd 8000059c num=0 env=4 rec=4
+RPC CALL sd 80000595 num=e env=0 rec=4
+RPC CALL sd 80000595 num=1 env=24 rec=0
+CD lee t=278062 lbn=268 sectores=1 destino=884e00 modo=0
+RPC CALL sd 80000593 num=4 env=0 rec=4
+CD lee t=278062 lbn=269 sectores=1 destino=884e00 modo=0
+CD lee t=278062 lbn=270 sectores=1 destino=884e00 modo=0
+CD lee t=278062 lbn=271 sectores=1 destino=884e00 modo=0
+modulo num=0 cdrom0:\IRX\SIO2MAN.IRX;1
+modulo num=0 cdrom0:\IRX\PADMAN.IRX;1
+RPC nuevo 80000100 num=1 a los 822
+mando abre puerto=0 datos=5e0e40
+mando abre puerto=1 datos=5e0f40
+modulo num=0 cdrom0:\IRX\MCMAN.IRX;1
+modulo num=0 cdrom0:\IRX\MCSERV.IRX;1
+RPC nuevo 80000400 num=fe a los 870
+SVC 80000400/fe env=48 rec=12: 0 0 0 0 0 0 0 0 0 0 0 0
+tarjeta num=fe
+hilo 4 arranca func=3b5ee8 prio=2
+RPC nuevo 80000400 num=15 a los 933
+SVC 80000400/15 env=48 rec=4: 0 0 0 0 0 0 0 0 0 0 0 0
+RPC nuevo 80000400 num=1 a los 940
+SVC 80000400/1 env=48 rec=4: 0 0 0 1 1 1 0 5e8f00 0 0 0 0
+modulo num=0 cdrom0:\IRX\LIBSD.IRX;1
+modulo num=0 cdrom0:\IRX\SDRDRV.IRX;1
+RPC nuevo 80000701 num=8000 a los 1062
+SVC 80000701/8000 env=64 rec=16: 5e7600 0 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+hilo 5 arranca func=3b5ee8 prio=2
+hilo 6 arranca func=3b5ee8 prio=2
+modulo num=0 cdrom0:\IRX\AUDIO.IRX;1
+RPC nuevo 11 num=0 a los 1106
+SVC 11/0 env=64 rec=64: 145 0 8000 8000 8000 1000 0 6000 800 0 0 0 0 0 0 0
+SONIDO cargas 100000 108000 memoria=110000
+RPC nuevo 12 num=0 a los 1118
+SVC 12/0 env=64 rec=64: 145 ea60 9 6000 1c0000 12f000 252 800 1000 2e3 0 0 0 0 0 0
+SONIDO paginas 6000-12f000-1c0000 n=252/2e3 tam=800/1000
+RPC nuevo 80000701 num=8050 a los 1124
+SVC 80000701/8050 env=64 rec=16: 5e7600 1c00 1e0000 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 1d00 1fffff 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+RPC nuevo 80000701 num=8010 a los 1136
+SVC 80000701/8010 env=64 rec=16: 5e7600 980 3fff 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 a80 3fff 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 0 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 100 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 200 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 300 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 400 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2040 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 2 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 102 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 202 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 302 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 402 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2042 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 4 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 104 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 204 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 304 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 404 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2044 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 6 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 106 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 206 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 306 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 406 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2046 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 8 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 108 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 208 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 308 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 408 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2048 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 a 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 10a 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 20a 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 30a f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 40a 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 204a 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 c 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 10c 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 20c 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 30c f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 40c 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 204c 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 e 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 10e 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 20e 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 30e f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 40e 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 204e 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 10 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 110 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 210 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 310 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 410 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2050 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 12 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 112 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 212 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 312 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 412 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2052 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 14 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 114 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 214 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 314 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 414 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2054 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 16 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 116 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 216 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 316 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 416 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2056 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 18 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 118 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 218 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 318 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 418 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2058 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 1a 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 11a 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 21a 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 31a f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 41a 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 205a 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 1c 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 11c 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 21c 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 31c f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 41c 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 205c 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 1e 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 11e 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 21e 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 31e f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 41e 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 205e 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 20 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 120 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 220 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 320 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 420 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2060 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 22 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 122 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 222 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 322 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 422 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2062 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 24 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 124 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 224 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 324 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 424 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2064 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 26 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 126 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 226 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 326 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 426 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2066 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 28 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 128 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 228 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 328 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 428 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2068 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 2a 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 12a 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 22a 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 32a f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 42a 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 206a 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 2c 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 12c 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 22c 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 32c f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 42c 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 206c 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 2e 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 12e 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 22e 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 32e f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 42e 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 206e 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+RPC nuevo 80000701 num=8130 a los 2044
+SVC 80000701/8130 env=64 rec=64: 0 100 0 0 3a0368 0 0 0 0 1a00 1800 0 2816e8 0 0 0
+RPC nuevo 80000701 num=8070 a los 2050
+SVC 80000701/8070 env=64 rec=16: 5e7600 2 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 b80 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 c80 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+RPC nuevo 80000701 num=8030 a los 2068
+SVC 80000701/8030 env=64 rec=16: 5e7600 1900 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8030 env=64 rec=16: 5e7600 1b00 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8030 env=64 rec=16: 5e7600 1800 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8030 env=64 rec=16: 5e7600 1a00 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8070 env=64 rec=16: 5e7600 2 1 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 1c01 1c0000 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 1d01 1dffff 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 981 3fff 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 a81 3fff 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 1 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 101 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 201 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 301 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 401 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2041 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 3 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 103 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 203 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 303 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 403 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2043 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 5 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 105 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 205 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 305 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 405 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2045 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 7 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 107 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 207 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 307 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 407 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2047 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 9 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 109 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 209 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 309 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 409 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2049 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 b 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 10b 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 20b 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 30b f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 40b 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 204b 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 d 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 10d 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 20d 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 30d f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 40d 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 204d 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 f 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 10f 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 20f 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 30f f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 40f 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 204f 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 11 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 111 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 211 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 311 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 411 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2051 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 13 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 113 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 213 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 313 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 413 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2053 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 15 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 115 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 215 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 315 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 415 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2055 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 17 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 117 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 217 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 317 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 417 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2057 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 19 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 119 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 219 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 319 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 419 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2059 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 1b 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 11b 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 21b 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 31b f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 41b 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 205b 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 1d 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 11d 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 21d 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 31d f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 41d 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 205d 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 1f 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 11f 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 21f 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 31f f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 41f 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 205f 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 21 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 121 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 221 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 321 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 421 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2061 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 23 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 123 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 223 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 323 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 423 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2063 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 25 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 125 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 225 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 325 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 425 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2065 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 27 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 127 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 227 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 327 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 427 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2067 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 29 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 129 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 229 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 329 f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 429 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 2069 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 2b 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 12b 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 22b 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 32b f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 42b 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 206b 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 2d 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 12d 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 22d 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 32d f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 42d 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 206d 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 2f 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 12f 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 22f 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 32f f 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 42f 1fc0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8050 env=64 rec=16: 5e7600 206f 2800 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+RPC nuevo 80000701 num=8131 a los 3002
+SVC 80000701/8131 env=64 rec=64: 1 100 0 0 3a0368 0 0 0 0 1a01 1801 0 2816e8 0 0 0
+SVC 80000701/8070 env=64 rec=16: 5e7600 3 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 b81 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 c81 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8030 env=64 rec=16: 5e7600 1901 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8030 env=64 rec=16: 5e7600 1b01 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8030 env=64 rec=16: 5e7600 1801 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8030 env=64 rec=16: 5e7600 1a01 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8070 env=64 rec=16: 5e7600 3 1 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 d81 7fff 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 e81 7fff 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 800 ffffffff 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 801 ffffffcc 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+RPC nuevo 80000003 num=1 a los 3080
+SVC 80000003/1 env=4 rec=4: 40800
+SVC 80000003/1 env=4 rec=4: 40800
+SVC 80000003/1 env=4 rec=4: 18800
+SVC 80000003/1 env=4 rec=4: 2000
+RPC nuevo 80000006 num=6 a los 3106
+modulo num=6 (memoria)
+RADM t=5 1 ffffffff ffffffff 7fff 7fff 0 0
+  RPC sin servicio 80000593 num=5
+CD lee t=278218 lbn=16 sectores=1 destino=884e00 modo=0
+RPC nuevo 80000001 num=ff a los 3260
+FIO num=ff env=8 rec=8 rb=6121c0:<00>"a<00>@&a<00>
+RPC nuevo 80000001 num=0 a los 3269
+FIO num=0 env=1048 rec=4 rb=6121c0: <00><00><00><a0><f9><ff><01><04><00><00><00><01><00><00><00>p<f0><9d><00>rom0:ROMVER<00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00><00>
+FIO abre rom0:ROMVER -> bien
+RPC nuevo 80000001 num=2 a los 3284
+FIO num=2 env=32 rec=4 rb=6121c0: <00><00><00><10><fa><ff><01><04><00><00><00><01><00><00><00><10>+S<00><0e><00><00><00>:ROM<00><00><00><00>
+RPC nuevo 80000001 num=1 a los 3297
+FIO num=1 env=20 rec=4 rb=6121c0: <00><00><00>P<fa><ff><01><04><00><00><00><01><00><00><00><00><00><00><00>
+SVC 80000701/8010 env=64 rec=16: 5e7600 b80 0 0 90000000 10000 64 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 c80 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 b81 0 0 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 c81 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+RPC nuevo 12 num=10 a los 3438
+SVC 12/10 env=1024 rec=256: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+mando orden 8: 0 0 ffff0100 ffff 1 1 1
+SVC 80000701/8010 env=64 rec=16: 5e7600 b80 0 0 90000000 0 72 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 c80 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 b81 0 0 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 80000701/8010 env=64 rec=16: 5e7600 c81 0 2060fd40 0 ffffffff 1 0 0 0 0 0 0 0 0 0
+SVC 12/10 env=1024 rec=256: b3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+SVC 12/10 env=1024 rec=256: cb 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+SVC 12/10 env=1024 rec=256: df 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+SVC 12/10 env=1024 rec=256: f2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+SONIDO salida=altavoz
+  RPC sin servicio 80000593 num=5
+  RPC sin servicio 80000593 num=5
+CD lee t=282218 lbn=977521 sectores=1 destino=884e00 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282218 lbn=977521 sectores=16 destino=884e00 modo=0
+  RPC sin servicio 80000593 num=5
+  RPC sin servicio 80000593 num=5
+CD lee t=282249 lbn=2787 sectores=1 destino=884e00 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282249 lbn=2787 sectores=1 destino=884e00 modo=0
+  RPC sin servicio 80000593 num=5
+  RPC sin servicio 80000593 num=5
+CD lee t=282265 lbn=1833347 sectores=1 destino=884e00 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282265 lbn=1833347 sectores=1 destino=884e00 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282280 lbn=1833350 sectores=16 destino=634f00 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282312 lbn=1833366 sectores=10 destino=635000 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282343 lbn=1833378 sectores=1 destino=884e00 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282343 lbn=1833378 sectores=1 destino=884e00 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282343 lbn=1833378 sectores=1 destino=884e00 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282343 lbn=1833378 sectores=1 destino=884e00 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282343 lbn=1833378 sectores=1 destino=884e00 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282343 lbn=1833378 sectores=1 destino=884e00 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282343 lbn=1833378 sectores=8 destino=ac6180 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282343 lbn=1833386 sectores=8 destino=aca180 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282343 lbn=1833394 sectores=8 destino=ace180 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282343 lbn=1833402 sectores=8 destino=ad2180 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282343 lbn=1833410 sectores=8 destino=ad6180 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282343 lbn=1833418 sectores=8 destino=ada180 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282343 lbn=1833426 sectores=8 destino=ade180 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282343 lbn=1833434 sectores=8 destino=ae2180 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282343 lbn=1833442 sectores=8 destino=ae6180 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282343 lbn=1833450 sectores=8 destino=aea180 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282343 lbn=1833458 sectores=8 destino=aee180 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282343 lbn=1833466 sectores=8 destino=af2180 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282358 lbn=1833474 sectores=8 destino=af6180 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282358 lbn=1833482 sectores=8 destino=afa180 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282358 lbn=1833490 sectores=8 destino=afe180 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282358 lbn=1833498 sectores=8 destino=b02180 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282358 lbn=1833506 sectores=8 destino=b06180 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282358 lbn=1833514 sectores=8 destino=b0a180 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282358 lbn=1833522 sectores=8 destino=b0e180 modo=0
+  RPC sin servicio 80000593 num=5
+CD lee t=282358 lbn=1833530 sectores=8 destino=b12180 modo=0
+CD lee t=282358 lbn=1833538 sectores=8 destino=b16180 modo=0
+CD lee t=282358 lbn=1833546 sectores=8 destino=b1a180 modo=0
+CD lee t=282358 lbn=1833554 sectores=8 destino=b1e180 modo=0
+CD lee t=282358 lbn=1833562 sectores=8 destino=b22180 modo=0
+CD lee t=282358 lbn=1833570 sectores=8 destino=b26180 modo=0
+CD lee t=282358 lbn=1833578 sectores=8 destino=b2a180 modo=0
+CD lee t=282358 lbn=1833586 sectores=8 destino=b2e180 modo=0
+CD lee t=282358 lbn=1833594 sectores=8 destino=b32180 modo=0
+CD lee t=282358 lbn=1833602 sectores=8 destino=b36180 modo=0
+CD lee t=282358 lbn=1833610 sectores=8 destino=b3a180 modo=0
+CD lee t=282358 lbn=1833618 sectores=8 destino=b3e180 modo=0
+RADM t=4 1 1 1aa800 0 0 0 0
+CD lee t=282358 lbn=1833626 sectores=8 destino=ac6180 modo=0
+CD lee t=282562 lbn=1833634 sectores=8 destino=aca180 modo=0
+CD lee t=282562 lbn=1833642 sectores=8 destino=ace180 modo=0
+CD lee t=282624 lbn=1833650 sectores=8 destino=ad2180 modo=0
+CD lee t=282624 lbn=1833658 sectores=8 destino=ad6180 modo=0
+CD lee t=282702 lbn=1833666 sectores=8 destino=ada180 modo=0
+CD lee t=282702 lbn=1833674 sectores=8 destino=ade180 modo=0
+CD lee t=282765 lbn=1833682 sectores=8 destino=ae2180 modo=0
+CD lee t=282765 lbn=1833690 sectores=8 destino=ae6180 modo=0
+CD lee t=282827 lbn=1833698 sectores=8 destino=aea180 modo=0
+CD lee t=282827 lbn=1833706 sectores=8 destino=aee180 modo=0
+CD lee t=282890 lbn=1833714 sectores=8 destino=af2180 modo=0
+CD lee t=282890 lbn=1833722 sectores=8 destino=af6180 modo=0
+CD lee t=282952 lbn=1833730 sectores=8 destino=afa180 modo=0
+CD lee t=282952 lbn=1833738 sectores=8 destino=afe180 modo=0
+CD lee t=283030 lbn=1833746 sectores=8 destino=b02180 modo=0
+CD lee t=283030 lbn=1833754 sectores=8 destino=b06180 modo=0
+CD lee t=283093 lbn=1833762 sectores=8 destino=b0a180 modo=0
+CD lee t=283093 lbn=1833770 sectores=8 destino=b0e180 modo=0
+CD lee t=283093 lbn=1833778 sectores=8 destino=b12180 modo=0
+CD lee t=283155 lbn=1833786 sectores=8 destino=b16180 modo=0
+CD lee t=283155 lbn=1833794 sectores=8 destino=b1a180 modo=0
+CD lee t=283218 lbn=1833802 sectores=8 destino=b1e180 modo=0
+CD lee t=283218 lbn=1833810 sectores=8 destino=b22180 modo=0
+CD lee t=283327 lbn=1833818 sectores=8 destino=b26180 modo=0
+CD lee t=283327 lbn=1833826 sectores=8 destino=b2a180 modo=0
+CD lee t=283390 lbn=1833834 sectores=8 destino=b2e180 modo=0
+CD lee t=283452 lbn=1833842 sectores=8 destino=b32180 modo=0
+CD lee t=283452 lbn=1833850 sectores=8 destino=b36180 modo=0
+CD lee t=283562 lbn=1833858 sectores=8 destino=b3a180 modo=0
+CD lee t=283562 lbn=1833866 sectores=8 destino=b3e180 modo=0
+CD lee t=283624 lbn=1833874 sectores=8 destino=ac6180 modo=0
+CD lee t=283687 lbn=1833882 sectores=8 destino=aca180 modo=0
+CD lee t=283687 lbn=1833890 sectores=8 destino=ace180 modo=0
+CD lee t=283796 lbn=1833898 sectores=8 destino=ad2180 modo=0
+CD lee t=283796 lbn=1833906 sectores=8 destino=ad6180 modo=0
+HILO 3: codigo 1 pc=4e69f4 funcion=4e69f0
+FIN codigo=1 pc=4e69c4 funcion=4e69c0 saltos=202240827 syscalls=6491976
+DMA 0x10008000: 1  DMA 0x10009000: 454696  DMA 0x1000a000: 272  DMA 0x1000d000: 26615  DMA 0x1000d400: 503  RELOJ fn=4ecbc0 ra=4ecd68 n=1
+RELOJ fn=4ec5e0 ra=4ed3ac n=132082
+RELOJ fn=4ec5e0 ra=4e6e40 n=1
+RELOJ fn=4ec638 ra=4e6e64 n=1
+RELOJ fn=4ec5e0 ra=4e6e94 n=1
+RELOJ fn=3418b8 ra=38e7c4 n=251
+RELOJ fn=3418a8 ra=38e7dc n=251
+RELOJ fn=344b90 ra=1fffffc n=286
+RELOJ fn=4ed0a8 ra=1fffffc n=50
+RELOJ fn=4ecbc0 ra=4ed29c n=50
+RELOJ fn=4ecbc0 ra=4ed2c8 n=50
+RELOJ fn=4ec5e0 ra=46863c n=129638
+RELOJ fn=4ec638 ra=343b14 n=43
+RELOJ fn=4ec5e0 ra=4e6ee0 n=13
+RELOJ fn=4ec638 ra=4e6f04 n=13
+RELOJ fn=4ec5e0 ra=4e6f34 n=13
+T0 modo=0 comp=0
+T1 modo=0 comp=0
+T2 modo=382 comp=0
+T3 modo=0 comp=0
+CUADROS=250 VIBRA ordenes=2 enviadas=0 fallos=0 VU0 entradas: 260:3915 350:4736 VIF0: 0:2 1:1 5:1 20:1 4a:2
+VU0 lanzados=0 pasos=0 malos=0 | VIF0 mpg=2 unpack=0 malos=0
+hilo 1 estado=2 prio=31 espera=0/0 func=0
+hilo 2 estado=4 prio=0 espera=2/3 func=4e7560
+hilo 3 estado=1 prio=2 espera=0/18 func=3b5ee8
+hilo 4 estado=4 prio=2 espera=2/23 func=3b5ee8
+hilo 5 estado=4 prio=2 espera=2/26 func=3b5ee8
+hilo 6 estado=4 prio=2 espera=2/28 func=3b5ee8
+mando: 1:2 6:1 8:1 10:1 16:1 18:1 refrescos=287 modo=79
+cambios de hilo=1671 refrescos=289
+CD lecturas=94 sectores=602 fallos=0 busquedas=0
+temporizadores: consultas=310581 interrupciones=50 | T2 cuenta=94c4 modo=382
+tareas: creadas=1 setjmp=84 longjmp=13 perdidas=0
+SONIDO cargas=0 refrescos=361 arranques=0 muestras=261120 pico=3930 media=206 cortes=0 video tarde=0 evol=0/0
+audio: avisos=134 EV 0 acc=1000d010 chcr=145 tadr=8017a0 wp=8017a0 dctrl=8 fn=4ec5e0 ra=3955bc t=92558109
+EV 1 acc=1000f520 chcr=145 tadr=800000 wp=800000 dctrl=9 fn=391eb8 ra=3955f8 t=92558109
+EV 2 acc=10009000 chcr=145 tadr=8006f0 wp=8006f0 dctrl=9 fn=3951e8 ra=3954d4 t=92558109
+EV 3 acc=1000d800 chcr=45 tadr=800800 wp=800800 dctrl=9 fn=3951e8 ra=3954d4 t=92558109
+EV 4 acc=10009000 chcr=45 tadr=800800 wp=800800 dctrl=9 fn=4ec5e0 ra=3955bc t=92558109
+EV 5 acc=10009000 chcr=45 tadr=800800 wp=800800 dctrl=8 fn=4ec5e0 ra=3955bc t=92558109
+EV 6 acc=1000d010 chcr=145 tadr=800800 wp=800800 dctrl=8 fn=4ec5e0 ra=3955bc t=92558109
+EV 7 acc=1000f520 chcr=145 tadr=800000 wp=800000 dctrl=9 fn=391eb8 ra=3955f8 t=92558109
+EV 8 acc=10009000 chcr=145 tadr=801690 wp=801690 dctrl=9 fn=3951e8 ra=3954d4 t=92558140
+EV 9 acc=1000d800 chcr=45 tadr=8017a0 wp=8017a0 dctrl=9 fn=3951e8 ra=3954d4 t=92558140
+EV 10 acc=10009000 chcr=45 tadr=8017a0 wp=8017a0 dctrl=9 fn=4ec5e0 ra=3955bc t=92558140
+EV 11 acc=10009000 chcr=45 tadr=8017a0 wp=8017a0 dctrl=8 fn=4ec5e0 ra=3955bc t=92558140
+EV 12 acc=1000d010 chcr=145 tadr=8017a0 wp=8017a0 dctrl=8 fn=4ec5e0 ra=3955bc t=92558140
+EV 13 acc=1000f520 chcr=145 tadr=800000 wp=800000 dctrl=9 fn=391eb8 ra=3955f8 t=92558140
+EV 14 acc=10009000 chcr=145 tadr=8006f0 wp=8006f0 dctrl=9 fn=3951e8 ra=3954d4 t=92558140
+EV 15 acc=1000d800 chcr=45 tadr=800800 wp=800800 dctrl=9 fn=3951e8 ra=3954d4 t=92558140
+EV 16 acc=10009000 chcr=45 tadr=800800 wp=800800 dctrl=9 fn=4ec5e0 ra=3955bc t=92558140
+EV 17 acc=10009000 chcr=45 tadr=800800 wp=800800 dctrl=8 fn=4ec5e0 ra=3955bc t=92558140
+EV 18 acc=1000d010 chcr=145 tadr=800800 wp=800800 dctrl=8 fn=4ec5e0 ra=3955bc t=92558140
+EV 19 acc=1000f520 chcr=145 tadr=800000 wp=800000 dctrl=9 fn=391eb8 ra=3955f8 t=92558140
+EV 20 acc=10009000 chcr=145 tadr=801690 wp=801690 dctrl=9 fn=3951e8 ra=3954d4 t=92558171
+EV 21 acc=1000d800 chcr=45 tadr=8017a0 wp=8017a0 dctrl=9 fn=3951e8 ra=3954d4 t=92558171
+EV 22 acc=10009000 chcr=45 tadr=8017a0 wp=8017a0 dctrl=9 fn=4ec5e0 ra=3955bc t=92558171
+EV 23 acc=10009000 chcr=45 tadr=8017a0 wp=8017a0 dctrl=8 fn=4ec5e0 ra=3955bc t=92558171
+EV 24 acc=1000d010 chcr=145 tadr=8017a0 wp=8017a0 dctrl=8 fn=4ec5e0 ra=3955bc t=92558171
+EV 25 acc=1000f520 chcr=145 tadr=800000 wp=800000 dctrl=9 fn=391eb8 ra=3955f8 t=92558171
+EV 26 acc=10009000 chcr=145 tadr=8006f0 wp=8006f0 dctrl=9 fn=3951e8 ra=3954d4 t=92558171
+EV 27 acc=1000d800 chcr=45 tadr=800800 wp=800800 dctrl=9 fn=3951e8 ra=3954d4 t=92558171
+EV 28 acc=10009000 chcr=45 tadr=800800 wp=800800 dctrl=9 fn=4ec5e0 ra=3955bc t=92558171
+EV 29 acc=10009000 chcr=45 tadr=800800 wp=800800 dctrl=8 fn=4ec5e0 ra=3955bc t=92558171
+EV 30 acc=1000d010 chcr=145 tadr=800800 wp=800800 dctrl=8 fn=4ec5e0 ra=3955bc t=92558171
+EV 31 acc=1000f520 chcr=145 tadr=800000 wp=800000 dctrl=9 fn=391eb8 ra=3955f8 t=92558171
+EV 32 acc=10009000 chcr=145 tadr=801690 wp=801690 dctrl=9 fn=3951e8 ra=3954d4 t=92558218
+EV 33 acc=1000d800 chcr=45 tadr=8017a0 wp=8017a0 dctrl=9 fn=3951e8 ra=3954d4 t=92558218
+EV 34 acc=10009000 chcr=45 tadr=8017a0 wp=8017a0 dctrl=9 fn=4ec5e0 ra=3955bc t=92558218
+EV 35 acc=10009000 chcr=45 tadr=8017a0 wp=8017a0 dctrl=8 fn=4ec5e0 ra=3955bc t=92558218
+EV 36 acc=1000d010 chcr=145 tadr=8017a0 wp=8017a0 dctrl=8 fn=4ec5e0 ra=3955bc t=92558218
+EV 37 acc=1000f520 chcr=145 tadr=800000 wp=800000 dctrl=9 fn=391eb8 ra=3955f8 t=92558218
+EV 38 acc=10009000 chcr=145 tadr=8006f0 wp=8006f0 dctrl=9 fn=3951e8 ra=3954d4 t=92558218
+EV 39 acc=1000d800 chcr=45 tadr=800800 wp=800800 dctrl=9 fn=3951e8 ra=3954d4 t=92558218
+EV 40 acc=10009000 chcr=45 tadr=800800 wp=800800 dctrl=9 fn=4ec5e0 ra=3955bc t=92558218
+EV 41 acc=10009000 chcr=45 tadr=800800 wp=800800 dctrl=8 fn=4ec5e0 ra=3955bc t=92558218
+EV 42 acc=1000d010 chcr=145 tadr=800800 wp=800800 dctrl=8 fn=4ec5e0 ra=3955bc t=92558218
+EV 43 acc=1000f520 chcr=145 tadr=800000 wp=800000 dctrl=9 fn=391eb8 ra=3955f8 t=92558218
+EV 44 acc=10009000 chcr=145 tadr=801690 wp=801690 dctrl=9 fn=3951e8 ra=3954d4 t=92558250
+EV 45 acc=1000d800 chcr=45 tadr=8017a0 wp=8017a0 dctrl=9 fn=3951e8 ra=3954d4 t=92558250
+EV 46 acc=10009000 chcr=45 tadr=8017a0 wp=8017a0 dctrl=9 fn=4ec5e0 ra=3955bc t=92558250
+EV 47 acc=10009000 chcr=45 tadr=8017a0 wp=8017a0 dctrl=8 fn=4ec5e0 ra=3955bc t=92558250
+EV 48 acc=1000d010 chcr=145 tadr=8017a0 wp=8017a0 dctrl=8 fn=4ec5e0 ra=3955bc t=92558250
+EV 49 acc=1000f520 chcr=145 tadr=800000 wp=800000 dctrl=9 fn=391eb8 ra=3955f8 t=92558250
+EV 50 acc=10009000 chcr=145 tadr=8006f0 wp=8006f0 dctrl=9 fn=3951e8 ra=3954d4 t=92558250
+EV 51 acc=1000d800 chcr=45 tadr=800800 wp=800800 dctrl=9 fn=3951e8 ra=3954d4 t=92558250
+EV 52 acc=10009000 chcr=45 tadr=800800 wp=800800 dctrl=9 fn=4ec5e0 ra=3955bc t=92558250
+EV 53 acc=10009000 chcr=45 tadr=800800 wp=800800 dctrl=8 fn=4ec5e0 ra=3955bc t=92558250
+EV 54 acc=1000d010 chcr=145 tadr=800800 wp=800800 dctrl=8 fn=4ec5e0 ra=3955bc t=92558250
+EV 55 acc=1000f520 chcr=145 tadr=800000 wp=800000 dctrl=9 fn=391eb8 ra=3955f8 t=92558250
+EV 56 acc=10009000 chcr=145 tadr=801690 wp=801690 dctrl=9 fn=3951e8 ra=3954d4 t=92558281
+EV 57 acc=1000d800 chcr=45 tadr=8017a0 wp=8017a0 dctrl=9 fn=3951e8 ra=3954d4 t=92558281
+EV 58 acc=10009000 chcr=45 tadr=8017a0 wp=8017a0 dctrl=9 fn=4ec5e0 ra=3955bc t=92558281
+EV 59 acc=10009000 chcr=45 tadr=8017a0 wp=8017a0 dctrl=8 fn=4ec5e0 ra=3955bc t=92558281
+EV 60 acc=1000d010 chcr=145 tadr=8017a0 wp=8017a0 dctrl=8 fn=4ec5e0 ra=3955bc t=92558281
+EV 61 acc=1000f520 chcr=145 tadr=800000 wp=800000 dctrl=9 fn=391eb8 ra=3955f8 t=92558281
+EV 62 acc=10009000 chcr=145 tadr=8006f0 wp=8006f0 dctrl=9 fn=3951e8 ra=3954d4 t=92558281
+EV 63 acc=1000d800 chcr=45 tadr=800800 wp=800800 dctrl=9 fn=3951e8 ra=3954d4 t=92558281
+EV 64 acc=10009000 chcr=45 tadr=800800 wp=800800 dctrl=9 fn=4ec5e0 ra=3955bc t=92558281
+EV 65 acc=10009000 chcr=45 tadr=800800 wp=800800 dctrl=8 fn=4ec5e0 ra=3955bc t=92558281
+EV 66 acc=1000d010 chcr=145 tadr=800800 wp=800800 dctrl=8 fn=4ec5e0 ra=3955bc t=92558281
+EV 67 acc=1000f520 chcr=145 tadr=800000 wp=800000 dctrl=9 fn=391eb8 ra=3955f8 t=92558281
+EV 68 acc=10009000 chcr=145 tadr=801690 wp=801690 dctrl=9 fn=3951e8 ra=3954d4 t=92558312
+EV 69 acc=1000d800 chcr=45 tadr=8017a0 wp=8017a0 dctrl=9 fn=3951e8 ra=3954d4 t=92558312
+EV 70 acc=10009000 chcr=45 tadr=8017a0 wp=8017a0 dctrl=9 fn=4ec5e0 ra=3955bc t=92558312
+EV 71 acc=10009000 chcr=45 tadr=8017a0 wp=8017a0 dctrl=8 fn=4ec5e0 ra=3955bc t=92558312
+EV 72 acc=1000d010 chcr=145 tadr=8017a0 wp=8017a0 dctrl=8 fn=4ec5e0 ra=3955bc t=92558312
+EV 73 acc=1000f520 chcr=145 tadr=800000 wp=800000 dctrl=9 fn=391eb8 ra=3955f8 t=92558312
+EV 74 acc=10009000 chcr=145 tadr=8006f0 wp=8006f0 dctrl=9 fn=3951e8 ra=3954d4 t=92558312
+EV 75 acc=1000d800 chcr=45 tadr=800800 wp=800800 dctrl=9 fn=3951e8 ra=3954d4 t=92558312
+EV 76 acc=10009000 chcr=45 tadr=800800 wp=800800 dctrl=9 fn=4ec5e0 ra=3955bc t=92558312
+EV 77 acc=10009000 chcr=45 tadr=800800 wp=800800 dctrl=8 fn=4ec5e0 ra=3955bc t=92558312
+EV 78 acc=1000d010 chcr=145 tadr=800800 wp=800800 dctrl=8 fn=4ec5e0 ra=3955bc t=92558312
+EV 79 acc=1000f520 chcr=145 tadr=800000 wp=800000 dctrl=9 fn=391eb8 ra=3955f8 t=92558312
+EV 80 acc=10009000 chcr=145 tadr=801690 wp=801690 dctrl=9 fn=3951e8 ra=3954d4 t=92558343
+EV 81 acc=1000d800 chcr=45 tadr=8017a0 wp=8017a0 dctrl=9 fn=3951e8 ra=3954d4 t=92558343
+EV 82 acc=10009000 chcr=45 tadr=8017a0 wp=8017a0 dctrl=9 fn=4ec5e0 ra=3955bc t=92558343
+EV 83 acc=10009000 chcr=45 tadr=8017a0 wp=8017a0 dctrl=8 fn=4ec5e0 ra=3955bc t=92558343
+EV 84 acc=1000d010 chcr=145 tadr=8017a0 wp=8017a0 dctrl=8 fn=4ec5e0 ra=3955bc t=92558343
+EV 85 acc=1000f520 chcr=145 tadr=800000 wp=800000 dctrl=9 fn=391eb8 ra=3955f8 t=92558343
+EV 86 acc=10009000 chcr=145 tadr=8006f0 wp=8006f0 dctrl=9 fn=3951e8 ra=3954d4 t=92558343
+EV 87 acc=1000d800 chcr=45 tadr=800800 wp=800800 dctrl=9 fn=3951e8 ra=3954d4 t=92558343
+EV 88 acc=10009000 chcr=45 tadr=800800 wp=800800 dctrl=9 fn=4ec5e0 ra=3955bc t=92558343
+EV 89 acc=10009000 chcr=45 tadr=800800 wp=800800 dctrl=8 fn=4ec5e0 ra=3955bc t=92558343
+EV 90 acc=1000d010 chcr=145 tadr=800800 wp=800800 dctrl=8 fn=4ec5e0 ra=3955bc t=92558343
+EV 91 acc=1000f520 chcr=145 tadr=800000 wp=800000 dctrl=9 fn=391eb8 ra=3955f8 t=92558343
+EV 92 acc=10009000 chcr=145 tadr=801690 wp=801690 dctrl=9 fn=3951e8 ra=3954d4 t=92558375
+EV 93 acc=1000d800 chcr=45 tadr=8017a0 wp=8017a0 dctrl=9 fn=3951e8 ra=3954d4 t=92558375
+EV 94 acc=10009000 chcr=45 tadr=8017a0 wp=8017a0 dctrl=9 fn=4ec5e0 ra=3955bc t=92558375
+EV 95 acc=10009000 chcr=45 tadr=8017a0 wp=8017a0 dctrl=8 fn=4ec5e0 ra=3955bc t=92558375
+EV 96 acc=1000d010 chcr=145 tadr=8017a0 wp=8017a0 dctrl=8 fn=4ec5e0 ra=3955bc t=92558375
+EV 97 acc=1000f520 chcr=145 tadr=800000 wp=800000 dctrl=9 fn=391eb8 ra=3955f8 t=92558375
+EV 98 acc=10009000 chcr=145 tadr=8006f0 wp=8006f0 dctrl=9 fn=3951e8 ra=3954d4 t=92558375
+EV 99 acc=1000d800 chcr=45 tadr=800800 wp=800800 dctrl=9 fn=3951e8 ra=3954d4 t=92558375
+EV 100 acc=10009000 chcr=45 tadr=800800 wp=800800 dctrl=9 fn=4ec5e0 ra=3955bc t=92558375
+EV 101 acc=10009000 chcr=45 tadr=800800 wp=800800 dctrl=8 fn=4ec5e0 ra=3955bc t=92558375
+EV 102 acc=1000d010 chcr=145 tadr=800800 wp=800800 dctrl=8 fn=4ec5e0 ra=3955bc t=92558375
+EV 103 acc=1000f520 chcr=145 tadr=800000 wp=800000 dctrl=9 fn=391eb8 ra=3955f8 t=92558375
+EV 104 acc=10009000 chcr=145 tadr=801690 wp=801690 dctrl=9 fn=3951e8 ra=3954d4 t=92558406
+EV 105 acc=1000d800 chcr=45 tadr=8017a0 wp=8017a0 dctrl=9 fn=3951e8 ra=3954d4 t=92558406
+EV 106 acc=10009000 chcr=45 tadr=8017a0 wp=8017a0 dctrl=9 fn=4ec5e0 ra=3955bc t=92558406
+EV 107 acc=10009000 chcr=45 tadr=8017a0 wp=8017a0 dctrl=8 fn=4ec5e0 ra=3955bc t=92558406
+EV 108 acc=1000d010 chcr=145 tadr=8017a0 wp=8017a0 dctrl=8 fn=4ec5e0 ra=3955bc t=92558406
+EV 109 acc=1000f520 chcr=145 tadr=800000 wp=800000 dctrl=9 fn=391eb8 ra=3955f8 t=92558406
+EV 110 acc=10009000 chcr=145 tadr=8006f0 wp=8006f0 dctrl=9 fn=3951e8 ra=3954d4 t=92558406
+EV 111 acc=1000d800 chcr=45 tadr=800800 wp=800800 dctrl=9 fn=3951e8 ra=3954d4 t=92558406
+EV 112 acc=10009000 chcr=45 tadr=800800 wp=800800 dctrl=9 fn=4ec5e0 ra=3955bc t=92558406
+EV 113 acc=10009000 chcr=45 tadr=800800 wp=800800 dctrl=8 fn=4ec5e0 ra=3955bc t=92558406
+EV 114 acc=1000d010 chcr=145 tadr=800800 wp=800800 dctrl=8 fn=4ec5e0 ra=3955bc t=92558406
+EV 115 acc=1000f520 chcr=145 tadr=800000 wp=800000 dctrl=9 fn=391eb8 ra=3955f8 t=92558406
+EV 116 acc=10009000 chcr=145 tadr=801690 wp=801690 dctrl=9 fn=3951e8 ra=3954d4 t=92558453
+EV 117 acc=1000d800 chcr=45 tadr=8017a0 wp=8017a0 dctrl=9 fn=3951e8 ra=3954d4 t=92558453
+EV 118 acc=10009000 chcr=45 tadr=8017a0 wp=8017a0 dctrl=9 fn=4ec5e0 ra=3955bc t=92558453
+EV 119 acc=10009000 chcr=45 tadr=8017a0 wp=8017a0 dctrl=8 fn=4ec5e0 ra=3955bc t=92558453
+EV 120 acc=1000d010 chcr=145 tadr=8017a0 wp=8017a0 dctrl=8 fn=4ec5e0 ra=3955bc t=92558453
+EV 121 acc=1000f520 chcr=145 tadr=800000 wp=800000 dctrl=9 fn=391eb8 ra=3955f8 t=92558453
+EV 122 acc=10009000 chcr=145 tadr=8006f0 wp=8006f0 dctrl=9 fn=3951e8 ra=3954d4 t=92558453
+EV 123 acc=1000d800 chcr=45 tadr=800800 wp=800800 dctrl=9 fn=3951e8 ra=3954d4 t=92558453
+EV 124 acc=10009000 chcr=45 tadr=800800 wp=800800 dctrl=9 fn=4ec5e0 ra=3955bc t=92558453
+EV 125 acc=10009000 chcr=45 tadr=800800 wp=800800 dctrl=8 fn=4ec5e0 ra=3955bc t=92558453
+EV 126 acc=1000d010 chcr=145 tadr=800800 wp=800800 dctrl=8 fn=4ec5e0 ra=3955bc t=92558453
+EV 127 acc=1000f520 chcr=145 tadr=800000 wp=800000 dctrl=9 fn=391eb8 ra=3955f8 t=92558453
+RAD: listo=1 abiertos=0 lecturas=0 cierres=0 fallos=0 otras=1 | modulos=10 memoria=1ab800 | avisos perdidos=0
+pila: 49aefc 46785c 3a9874 3a9fa8 3b7cc4 3a9ab8 3b82a8 3b81e8 3b0a00 3a9d50 3ba01c 3b5f04
+GS: pmode=8067 smode2=1 dispfb1=51400 display1=1848290 dispfb2=51400 display2=1849292
+RPC: 80000593/3:3 80000592/0:2 80000593/22:2 80000006/ff:1 80000006/0:9 80000006/9:1 80000593/5:86 8000059c/0:96 80000595/e:94 80000595/1:94 80000593/4:93 80000100/1:7 80000400/fe:1 80000400/15:1 80000400/1:1 80000701/8000:1 11/0:1 12/0:1 80000701/8050:52 80000701/8010:260 80000701/8130:1 80000701/8070:4 80000701/8030:8 80000701/8131:1 80000003/1:4 80000006/6:1 80000001/ff:1 80000001/0:1 80000001/2:1 80000001/1:1 12/10:361
+hilo 1 ra=3b64a0 cuenta=202240827
+hilo 2 ra=4e75a8 cuenta=148128
+hilo 3 ra=49a2f4 cuenta=123442
+hilo 4 ra=3b6480 cuenta=385
+hilo 5 ra=3b6480 cuenta=23850
+hilo 6 ra=3b6480 cuenta=4
+VIF avisos=271 pendiente=0/0; manejadores: 11:4ed0a8 2:344b90 5:350c00
+TRABAJADORES vacio/barrera Gciclos: 12.6/0.2 12.5/0.2 12.5/0.2 12.6/0.2 12.6/0.2 12.5/0.2 12.6/0.2 12.6/0.2 barreras=541 diferidas=258
+COPIAS=251 BLOQUES VU1 traducidos=1615426 interpretados=0 HILOS=8 vaciados=16 motivos fb=556 tex=84 subida=0 paleta=0 enlinea=7074 pixeles comparados=0 distintos=0 VU1 comparadas=0 distintas=0
+MOTIVO 10 veces=2 Mciclos=8
+MOTIVO 11 veces=2 Mciclos=0
+MOTIVO 12 veces=9 Mciclos=0
+MOTIVO 14 veces=12 Mciclos=39
+MOTIVO 17 veces=251 Mciclos=0
+ESPERA 245589b fb=a00 veces=2 prims=346791 Mciclos=0
+ESPERA 244d2cb fb=3b40 veces=12 prims=66178 Mciclos=39
+ESPERA 2455c07 fb=a00 veces=2 prims=2574 Mciclos=8
+PARO 0 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=222557 t=92557421
+PARO 1 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=222622 t=92557421
+PARO 2 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=225943 t=92557453
+PARO 3 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=226008 t=92557453
+PARO 4 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=231223 t=92557484
+PARO 5 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=231288 t=92557484
+PARO 6 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=235897 t=92557515
+PARO 7 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=235965 t=92557515
+PARO 8 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=242056 t=92557546
+PARO 9 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=242121 t=92557546
+PARO 10 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=249882 t=92557578
+PARO 11 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=249947 t=92557578
+PARO 12 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=257346 t=92557609
+PARO 13 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=257414 t=92557609
+PARO 14 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=264622 t=92557640
+PARO 15 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=264687 t=92557640
+PARO 16 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=272122 t=92557687
+PARO 17 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=272187 t=92557687
+PARO 18 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=279326 t=92557718
+PARO 19 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=279394 t=92557718
+PARO 20 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=286666 t=92557750
+PARO 21 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=286731 t=92557750
+PARO 22 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=294202 t=92557781
+PARO 23 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=294267 t=92557781
+PARO 24 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=301444 t=92557812
+PARO 25 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=301512 t=92557812
+PARO 26 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=309005 t=92557843
+PARO 27 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=309070 t=92557843
+PARO 28 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=316589 t=92557875
+PARO 29 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=316654 t=92557875
+PARO 30 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=323707 t=92557906
+PARO 31 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=323775 t=92557906
+PARO 32 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=330724 t=92557953
+PARO 33 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=330789 t=92557953
+PARO 34 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=338907 t=92557984
+PARO 35 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=338972 t=92557984
+PARO 36 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=346745 t=92558015
+PARO 37 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=346813 t=92558015
+PARO 38 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=354532 t=92558046
+PARO 39 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=354597 t=92558046
+PARO 40 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=362274 t=92558078
+PARO 41 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=362339 t=92558078
+PARO 42 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=369374 t=92558109
+PARO 43 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=369442 t=92558109
+PARO 44 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=376781 t=92558140
+PARO 45 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=376846 t=92558140
+PARO 46 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=384233 t=92558171
+PARO 47 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=384298 t=92558171
+PARO 48 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=391950 t=92558218
+PARO 49 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=392018 t=92558218
+PARO 50 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=399459 t=92558250
+PARO 51 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=399524 t=92558250
+PARO 52 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=407615 t=92558281
+PARO 53 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=407680 t=92558281
+PARO 54 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=415378 t=92558312
+PARO 55 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=415446 t=92558312
+PARO 56 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=423235 t=92558343
+PARO 57 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=423300 t=92558343
+PARO 58 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=431211 t=92558375
+PARO 59 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=431276 t=92558375
+PARO 60 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=439113 t=92558406
+PARO 61 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=439181 t=92558406
+PARO 62 tipo=2 tadr=8017a0 w0=70000010 w1=0 wp=8017a0 n=447221 t=92558453
+PARO 63 tipo=2 tadr=800800 w0=70000010 w1=0 wp=800800 n=447286 t=92558453
+ahora t=92558531 n=454968
+CADENA chcr=145 qwc=0 tadr=801660 wp=801660 dctrl=9 rbsr=7fff0 rbor=800000 resto=0 parado=0/0
+IRQ=271 REG: 0:22564 1:1214278 2:1213578 3:24592 4:34634 6:3876 7:310 8:3876 9:30 14:3876 15:310 18:251 19:262 1a:3890 1b:4437 34:3876 36:3876 3b:262 3d:3876 3f:581 40:4378 41:262 42:4127 43:54 44:251 45:763 46:251 47:4379 48:262 49:13 4b:12 4c:501 4d:310 4e:4630 4f:560 50:284 51:284 52:284 53:284 61:251 7f:16
+VIDEO dma=454968 mpg=8 unpack=47248 malVIF=0 | VU1 lanz=22612 pasos=30637907 malas=0 largas=0 kicks=20760 | GS prims=421843 pix=0 subidas=284 imgqw=4229988 fmtmal=0 resto=0 esperas=454192
+p0:0 p1:0 p2:0 p3:404526 p4:0 p5:0 p6:17317 p7:0 [0:193066][1:3876][2:3876][3:3876][4:1852][7:271][10:2][13:14975][14:5728][17:16884][20:3876][30:3876][4a:8][50:5348][6c:26488][7c:20760]
+FRAME=a0050 ZBUF=10000f0 SCI=1ff0000027f0000 OFF=700000006c00 TEST=3000a gif 58583904 1926656 67716208
+  SPF 1fff860 cur=1 r0=0 r1=3a902de1 r2=12 r3=42 r4=12 r5=7ff19c r6=4 r7=7ff19c r8=0 r9=89c948 r10=3 r11=7b3af0 r12=1fff690 r13=70001024 r14=20000000 r15=7000102c r16=0 r17=7ff190 r18=883610 r19=1 r20=884c94 r21=5e1590 r22=550000 r23=550000 r24=4a854a854a854a85 r25=5d0000 r26=0 r27=0 r28=5c2ef0 r29=1fff860 r30=550000 r31=3b64a0
+  ST 1fff5e0: 0000007f 00000000 00000000 00000000
+  ST 1fff5f0: 00000001 00000000 00000000 00000000
+  ST 1fff600: 00000001 00000000 00000000 00000000
+  ST 1fff610: 007b3af0 00000000 00000000 00000000
+  ST 1fff620: 007b4994 00000000 00000000 00000000
+  ST 1fff630: 0033b968 00000000 00000000 00000000
+  ST 1fff640: 007b3af0 00000000 3f0e00d1 3f550140
+  ST 1fff650: 007b4994 00000000 3f168754 00000000
+  ST 1fff660: 0033b968 00000000 00000000 00000000
+  ST 1fff670: 3f0e00d1 3f550140 3f0e00d1 3f550140
+  ST 1fff680: 3f168754 00000000 3f168754 00000000
+  ST 1fff690: 0038f39c 00000000 00000000 00000000
+  ST 1fff6a0: 000000ff 00000000 00000000 00000000
+  ST 1fff6b0: 009eaf2c 00000000 00000000 00000000
+  ST 1fff6c0: 009eae80 00000000 00000000 00000000
+  ST 1fff6d0: 0038f580 00000000 00000000 00000000
+  ST 1fff6e0: 0038f7dc 00000000 00000000 00000000
+  ST 1fff6f0: 00000004 00000000 00000000 00000000
+  ST 1fff700: 007b4d50 00000000 00000000 00000000
+  ST 1fff710: 007b3af0 00000000 00000000 00000000
+  ST 1fff720: 0038e038 00000000 00000000 00000000
+  ST 1fff730: 007b53f0 00000000 00000000 00000000
+  ST 1fff740: 007b3af0 00000000 00000000 00000000
+  ST 1fff750: 0038da74 00000000 00000000 00000000
+  ST 1fff760: ffffffff ffffffff 00000000 00000000
+  ST 1fff770: 007b3af0 00000000 00000000 00000000
+  ST 1fff780: 0045baa8 00000000 00000000 00000000
+  ST 1fff790: fffffffe ffffffff 00000000 00000000
+  ST 1fff7a0: 005d4380 00000000 00000000 00000000
+  ST 1fff7b0: 3f800000 44fa0000 3fbef88c 3fb16e24
+  ST 1fff7c0: 00000006 ffffffff 009eb100 00000000
+  ST 1fff7d0: 0045a44c 00000000 00000000 00000000
+  ST 1fff7e0: 00198e30 00000000 00000000 00000000
+  ST 1fff7f0: 003bb0ec 00000000 00000000 00000000
+  ST 1fff800: 003bb10c 00000000 00000000 00000000
+  ST 1fff810: 003bb0c4 00000000 00000000 00000000
+  ST 1fff820: 003b0350 00000000 00000000 00000000
+  ST 1fff830: 008846c0 00000000 00000000 00000000
+  ST 1fff840: 003ba700 00000000 00000000 00000000
+  ST 1fff850: 003ba720 00000000 00000000 00000000
+  ST 1fff860: 003ba80c 00000000 00000000 00000000
+  ST 1fff870: 003b9e50 00000000 00000000 00000000
+  ST 1fff880: 00004000 00000000 00000000 00000000
+  ST 1fff890: 00ad6180 00000000 00000000 00000000
+  ST 1fff8a0: 008846c0 00000000 00000000 00000000
+  ST 1fff8b0: 00000001 00000000 00000000 00000000
+  ST 1fff8c0: 003bb1bc 00000000 00000000 00000000
+  ST 1fff8d0: 0045caa0 00000000 00000000 00000000
+CARGADOR 799df0 lista=7a9300 activo=0
+SISTEMAS 798430: 799df0 7a9830 7a9880 7fe990 7ffb70 8c9d70 8ca740 8d5890 8ca490 969220 9bc5e0 9c5798 9dd070 9dd6b0 9deae0 9df050 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 7a9770 9b55f0 9b6550 9bc580 9be088 9be010 9c56e0 9c6800 9c6840 9db540 9db680 9dd870 9df190 9def28 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+gp 9dfb40 gp 9dd070 gp 8c9d70 gp 9bc5e0 gp 0 gp 0 gp 9bf8c0 gp 0 gp 0 gp 566bb8 gp 566bc8 gp 566bd8 
+  [7a9300 estado=1 h=0 : ..U...........z.design/permanent/controllers.god................................................Controllers.............................]
+  [7a93a0 estado=1 h=0 : ..U.............design\startup.god..............................................................Script..............................P~..]
+  REP 9eab20 f104=0 f128=0 f120=0: 55eb78 1 9eac90 9eae80 9eb080 9e8970 0 0 69766f4d 69755165 74 0 0 0 0 0 2 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1f1 5a2e38 5a2e20 0 1 9eb080 9eae80 4 9eb100
+  JUG 9eac90: 5a2e38 5a2e20 0 1 9eb080 9eae80 4 9eb100 3f800000 0 0 1 0 0 0 0 0 0 2 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  SUB +10=9eb080: 55eb48 0 2 21 587ff0 1 0 0 b6fae0 0 0 11 b479a8 9f40a8 10 8fd0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 45aae0 40030000 280 1c0 19a 2c 2b 1e 1 0
+  SUB +14=9eae80: 5a3090 5a3078 0 2 9eaf70 0 20 280 1c0 3f800000 3f800000 6 6 9eb090 0 0 100 100 9f4090 100 0 100 100 b6fab0 200 0 80 100 b69610 0 100 100 c0 bafe90 100 100 100 c0 bf0290 200
+SPR bytes=63837984 malos=0
+hw ultimo=10008000 accesos=461813
+ultimos: v1=66 a0=12 a1=7ff19c
+2:1 16:3 18:2 19:1 20:3 22:2 23:1 32:5 34:5 41:2 43:760 47:3368871 48:372 60:1 61:1 62:5 64:1147 65:1116 66:1556226 67:1968 68:1557730 69:472 74:2 75:4 90:3 91:12 100:72 107:1(?) 113:1 115:13 116:18 118:2 119:1352 120:1626 121:11 122:10 131:2 252:1 254:152 

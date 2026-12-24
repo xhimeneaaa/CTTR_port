@@ -1,0 +1,19 @@
+CONTROLES - Crash Tag Team Racing
+
+Flechas  = mover
+Z        = X
+X        = circulo
+A        = cuadrado
+S        = triangulo
+Enter    = START
+Q / W    = L1 / R1
+1 / 2    = L2 / R2
+
+Mando PS4 o Xbox: conectalo antes de abrir el juego.
+Botones iguales a los de PS2 (Share = SELECT, Options = START).
+
+F2 = proporcion 4:3 o estirado
+F3 = suave o pixelado
+F4 = cambiar idioma (se aplica al volver a abrir el juego)
+
+El menu tarda unos 15 segundos. Cierra la ventana del juego para salir.

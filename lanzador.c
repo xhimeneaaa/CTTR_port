@@ -117,8 +117,16 @@ static void configurar_idioma(void) {
 
 int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
     char perfil[MAX_PATH], dir[MAX_PATH * 2], iso[MAX_PATH * 2], cmd[MAX_PATH * 4];
+<<<<<<< HEAD
     char debug[8] = "";
     (void)a; (void)b; (void)c; (void)d;
+=======
+    if (!GetEnvironmentVariableA("USERPROFILE", perfil, MAX_PATH)) {
+        error("No se encontro USERPROFILE."); return 1;
+    }
+    snprintf(dir, sizeof(dir), "%s\\Documents\\CTTR_port\\data", perfil);
+    if (!SetCurrentDirectoryA(dir)) { error("No existe la carpeta CTTR_port\\data."); return 1; }
+>>>>>>> 95f624e (Rename jugar directory to data)
 
     if (!buscar_dir_jugar(dir, sizeof(dir))) {
         error("No existe la carpeta jugar junto al lanzador ni en Documents\\CTTR_port\\jugar.");
@@ -183,6 +191,6 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
     int r = ejecutar(cmd, log);
     CloseHandle(log);
     if (r == -1) error("No se pudo iniciar juego.exe.");
-    else if (r != 0) error("El juego se cerro con un error. Revisa jugar\\jugar.log.");
+    else if (r != 0) error("El juego se cerro con un error. Revisa data\\jugar.log.");
     return r;
 }
