@@ -62,9 +62,3 @@ From a Visual Studio Developer Command Prompt (or after adjusting the `vcvars64.
 ```bat
 build.bat
 ```
-
-## Contributors
-
-- **xhimeneaaa** — Project author and maintainer
-- **Claude Code** — Development and port assistance
-- **Antigravity** — Repository cleanup, ISO extractor, launcher improvements, and release preparation
