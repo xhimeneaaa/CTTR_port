@@ -1,62 +1,35 @@
-# CTTR_port
+# Crash Tag Team Racing Port
 
-Static port / recompilation of *Crash Tag Team Racing* (PS2, `SLES_534.39`) for Windows, with a Win32 launcher in [lanzador.c](lanzador.c).
+Port para Windows de *Crash Tag Team Racing* de PS2.
 
-> **Note:** This repository does not include the game ISO. You must provide your own legal copy of *Crash Tag Team Racing*.
+## Instalación
 
-## Project Structure
+1. Usa una copia legal de la ISO del juego.
+2. Ejecuta `extraer_iso.bat` o `python extractor.py "C:\ruta\al\juego.iso"`.
+3. Comprueba que existan `cttr_elf\SLES_534.39` y `data\juego.exe`.
+4. Ejecuta `CrashTTR.exe`.
 
-- [lanzador.c](lanzador.c) — Windows launcher that detects the OS language, backs up the memory card, opens `controles.txt`, and runs `jugar\juego.exe`.
-- [extractor.py](extractor.py) / [extraer_iso.bat](extraer_iso.bat) — Standalone ISO 9660 extractor (no external tools required).
-- [build.bat](build.bat) — MSVC build script for `gen.dll`.
-- `cttr_elf/` — Extracted PS2 executable (`SLES_534.39`, provided by the user via the extractor).
-- `src/` — Source code and modules (`gen/`, `genmut/`, `s_gen/`, `s_genmut/`, `gl/`, `gpusrc/`, `inst/`, `ext/`).
-- `tools/scripts/` — Auxiliary development scripts.
+La ISO debe estar disponible al iniciar el juego. También puedes indicar su ubicación con `CTTR_ISO`.
 
-## Quick Start
+## Controles
 
-1. Place your legal *Crash Tag Team Racing* ISO in `Downloads` (or set the `CTTR_ISO` environment variable to its path).
-2. Drag and drop your ISO onto [`extraer_iso.bat`](extraer_iso.bat) (or double-click it if the ISO is in `Downloads`), or run:
-   ```bat
-   python extractor.py "path\to\your.iso"
-   ```
-   This extracts:
-   - `SLES_534.39` → `cttr_elf/SLES_534.39` (required).
-   - `AUDIO.IRX`, `LIBSD.IRX`, `SDRDRV.IRX` (if present) → `irx/`.
-3. Run `CrashTTR.exe`.
-   - The launcher checks for both the ISO and `cttr_elf\SLES_534.39`.
-   - It looks for `jugar/` next to the executable, falling back to `%USERPROFILE%\Documents\CTTR_port\jugar`.
-   - On first launch, the game language is detected automatically from Windows (`en`, `fr`, `es`, `de`, `it`, `nl`).
-   - Your memory card (`jugar\tarjeta`) is backed up to `jugar\tarjeta_inicio`.
-   - Game output is written to `jugar\jugar.log`.
+- Flechas: mover
+- `Z`, `X`, `A`, `S`: botones del mando
+- `Enter`: Start
+- `Q`, `W`: L1/R1
+- `1`, `2`: L2/R2
+- `F2`: proporción de pantalla
+- `F3`: suavizado
+- `F4`: idioma
 
-## Optional Environment Variables
+También son compatibles los mandos de PlayStation y Xbox.
 
-| Variable | Description |
-|---|---|
-| `CTTR_ISO` | Custom path to your game ISO. |
-| `IDIOMA` | Override language code (`en`, `fr`, `es`, `de`, `it`, `nl`). |
-| `VENTANA` | Defaults to `1` if not set. |
-| `CHOP` | Defaults to `1` if not set. |
-| `VUBLK` | Defaults to `nuevos.bin` if not set. |
+## Compilar
 
-## Default Controls
-
-- **Arrow keys:** D-pad / move
-- **Z / X / A / S:** Cross / Circle / Square / Triangle
-- **Enter:** START
-- **Q / W:** L1 / R1
-- **1 / 2:** L2 / R2
-- **F2:** toggle 4:3 / stretched aspect ratio
-- **F3:** toggle smooth / pixelated scaling
-- **F4:** cycle language (applies on next launch)
-
-PS4 and Xbox controllers are also supported when connected before launching the game.
-
-## Building `gen.dll`
-
-From a Visual Studio Developer Command Prompt (or after adjusting the `vcvars64.bat` path in [build.bat](build.bat)):
+Desde una Developer Command Prompt de Visual Studio:
 
 ```bat
 build.bat
 ```
+
+La ISO original no se incluye en este repositorio.
