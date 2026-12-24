@@ -153,9 +153,9 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
         return 1;
 
     if (GetFileAttributesA("..\\cttr_elf\\SLES_534.39") == INVALID_FILE_ATTRIBUTES) {
-        char extraer[] = "py -3 ..\\iso_extract.py .\\game.iso";
+        char extraer[] = "..\\iso_extract.exe .\\game.iso";
         if (ejecutar(extraer, NULL) != 0) {
-            error("Could not extract the game files from the selected ISO. Install Python 3 and try again.");
+            error("Could not extract the game files from the selected ISO.");
             return 1;
         }
     }
