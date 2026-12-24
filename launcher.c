@@ -1,6 +1,7 @@
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include <commdlg.h>
 
 static void error(const char *msg) {
@@ -22,6 +23,77 @@ static int seleccionar_iso(char *dest, size_t cap) {
         error("Could not copy the ISO into the data folder.");
         return 0;
     }
+    return 1;
+}
+
+static unsigned int le32(const unsigned char *p) {
+    return (unsigned int)p[0] | ((unsigned int)p[1] << 8) |
+           ((unsigned int)p[2] << 16) | ((unsigned int)p[3] << 24);
+}
+
+static int extraer_archivo_iso(FILE *iso, unsigned int extent, unsigned int size,
+                               const char *destino) {
+    unsigned char buffer[65536];
+    FILE *out = fopen(destino, "wb");
+    unsigned int restante = size;
+    if (!out) return 0;
+    if (fseek(iso, (long long)extent * 2048, SEEK_SET) != 0) { fclose(out); return 0; }
+    while (restante) {
+        unsigned int n = restante > sizeof(buffer) ? sizeof(buffer) : restante;
+        if (fread(buffer, 1, n, iso) != n || fwrite(buffer, 1, n, out) != n) {
+            fclose(out); DeleteFileA(destino); return 0;
+        }
+        restante -= n;
+    }
+    fclose(out);
+    return 1;
+}
+
+static int buscar_sles(FILE *iso, unsigned int extent, unsigned int size,
+                       unsigned int *resultado_extent, unsigned int *resultado_size) {
+    unsigned char *data = (unsigned char *)malloc(size);
+    unsigned int pos = 0;
+    int ok = 0;
+    if (!data || fseek(iso, (long long)extent * 2048, SEEK_SET) != 0 || fread(data, 1, size, iso) != size) {
+        free(data); return 0;
+    }
+    while (pos < size) {
+        unsigned int len = data[pos];
+        unsigned int name_len;
+        unsigned char flags;
+        if (!len) { pos = ((pos / 2048) + 1) * 2048; continue; }
+        if (pos + len > size || len < 34) break;
+        name_len = data[pos + 32];
+        flags = data[pos + 25];
+        if (!(flags & 2) && name_len >= 12 && memcmp(data + pos + 33, "SLES_534.39", 11) == 0) {
+            *resultado_extent = le32(data + pos + 2);
+            *resultado_size = le32(data + pos + 10);
+            ok = 1; break;
+        }
+        pos += len;
+    }
+    free(data);
+    return ok;
+}
+
+static int extraer_sles_desde_iso(const char *iso_path) {
+    unsigned char pvd[2048];
+    unsigned int root_extent, root_size, file_extent, file_size;
+    FILE *iso = fopen(iso_path, "rb");
+    if (!iso) return 0;
+    if (fseek(iso, 16L * 2048, SEEK_SET) != 0 || fread(pvd, 1, sizeof(pvd), iso) != sizeof(pvd) ||
+        pvd[0] != 1 || memcmp(pvd + 1, "CD001", 5) != 0) { fclose(iso); return 0; }
+    root_extent = le32(pvd + 156 + 2);
+    root_size = le32(pvd + 156 + 10);
+    if (!buscar_sles(iso, root_extent, root_size, &file_extent, &file_size)) { fclose(iso); return 0; }
+    CreateDirectoryA("..\\cttr_elf", NULL);
+    fclose(iso);
+    iso = fopen(iso_path, "rb");
+    if (!iso) return 0;
+    if (!extraer_archivo_iso(iso, file_extent, file_size, "..\\cttr_elf\\SLES_534.39")) {
+        fclose(iso); return 0;
+    }
+    fclose(iso);
     return 1;
 }
 
@@ -153,9 +225,8 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
         return 1;
 
     if (GetFileAttributesA("..\\cttr_elf\\SLES_534.39") == INVALID_FILE_ATTRIBUTES) {
-        char extraer[] = "..\\iso_extract.exe .\\game.iso";
-        if (ejecutar(extraer, NULL) != 0) {
-            error("Could not extract the game files from the selected ISO.");
+        if (!extraer_sles_desde_iso(iso)) {
+            error("Could not extract SLES_534.39 from the selected ISO.");
             return 1;
         }
     }
