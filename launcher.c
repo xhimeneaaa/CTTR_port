@@ -158,7 +158,6 @@ static void mostrar_controles(void) {
               "El menu tarda unos 15 segundos. Cierra la ventana del juego para salir.\n", t);
         fclose(t);
     }
-    return;
     STARTUPINFOA si = { sizeof(si) };
     PROCESS_INFORMATION pi;
     char cmd[] = "notepad.exe ..\\controls.txt";
@@ -259,6 +258,7 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
             error("The ISO extraction finished but SLES_534.39 was not created.");
             return 1;
         }
+        Sleep(1000);
     }
 
     configurar_idioma();
