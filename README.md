@@ -6,9 +6,6 @@
 
 ![Windows x64](https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge)
 [![Latest release](https://img.shields.io/github/v/release/xhimeneaaa/CTTR_port?style=for-the-badge&label=Release&color=F97316)](https://github.com/xhimeneaaa/CTTR_port/releases/latest)
-![Languages](https://img.shields.io/badge/Languages-6-805AD5?style=for-the-badge)
-
-[![Download the main build for Windows](https://img.shields.io/badge/Download_main_build-Windows_ZIP-16834A?style=for-the-badge&logo=github&logoColor=white)](https://github.com/xhimeneaaa/CTTR_port/archive/refs/heads/main.zip)
 
 [Quick start](#quick-start) · [Controls](#controls) · [Save files](#save-files) · [Troubleshooting](#troubleshooting)
 
@@ -23,7 +20,7 @@
 
 | Step | What to do |
 | :---: | --- |
-| 1️⃣ | [Download the Windows ZIP](https://github.com/xhimeneaaa/CTTR_port/archive/refs/heads/main.zip) and extract it to a new folder. |
+| 1️⃣ | Open the [latest release](https://github.com/xhimeneaaa/CTTR_port/releases/latest), download the **CTTR_port** ZIP under **Assets**, and extract it to a new folder. |
 | 2️⃣ | Run **`CrashTTR.exe`** and select your ISO when prompted. |
 | 3️⃣ | Wait for setup to finish. The game starts automatically. 🏎️ |
 
