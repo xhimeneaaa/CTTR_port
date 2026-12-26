@@ -9,6 +9,18 @@ static void error(const char *msg) {
 }
 
 static DWORD ultimo_error_proceso = 0;
+static DWORD pid_a_enfocar = 0;
+static BOOL CALLBACK encontrar_ventana_juego(HWND hwnd, LPARAM dato) {
+    DWORD pid = 0;
+    (void)dato;
+    GetWindowThreadProcessId(hwnd, &pid);
+    if (pid == pid_a_enfocar && IsWindowVisible(hwnd) && GetWindow(hwnd, GW_OWNER) == NULL) {
+        ShowWindow(hwnd, SW_RESTORE);
+        SetForegroundWindow(hwnd);
+        return FALSE;
+    }
+    return TRUE;
+}
 
 static int seleccionar_iso(char *dest, size_t cap) {
     char seleccionado[MAX_PATH] = "";
@@ -128,6 +140,17 @@ static int ejecutar(char *cmd, HANDLE salida) {
                         CREATE_NO_WINDOW, NULL, directorio, &si, &pi)) {
         ultimo_error_proceso = GetLastError();
         return -1;
+    }
+    if (salida) {
+        pid_a_enfocar = pi.dwProcessId;
+        AllowSetForegroundWindow(pi.dwProcessId);
+        for (int intento = 0; intento < 50; ++intento) {
+            DWORD foreground_pid = 0;
+            EnumWindows(encontrar_ventana_juego, 0);
+            GetWindowThreadProcessId(GetForegroundWindow(), &foreground_pid);
+            if (foreground_pid == pi.dwProcessId) break;
+            Sleep(100);
+        }
     }
     WaitForSingleObject(pi.hProcess, INFINITE);
     GetExitCodeProcess(pi.hProcess, &codigo);
