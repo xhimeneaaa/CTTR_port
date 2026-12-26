@@ -158,6 +158,7 @@ static void mostrar_controles(void) {
               "El menu tarda unos 15 segundos. Cierra la ventana del juego para salir.\n", t);
         fclose(t);
     }
+    return;
     STARTUPINFOA si = { sizeof(si) };
     PROCESS_INFORMATION pi;
     char cmd[] = "notepad.exe ..\\controls.txt";
