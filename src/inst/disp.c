@@ -22246,4 +22246,19 @@ static const struct{u32 a;int(*f)(Ctx*);}tab[]={
 {0x506354u,fn_00506354},
 {0x50636cu,fn_0050636C},
 };
-int dispatch(Ctx*c,u32 a){int l=0,h=22238;while(l<=h){int m=(l+h)/2;if(tab[m].a==a)return tab[m].f(c);if(tab[m].a<a)l=m+1;else h=m-1;}c->pc=a;return 3;}
+u32 repx, nrep;
+static int (*targets[0x110000])(Ctx *);
+static int ready;
+int dispatch(Ctx *c, u32 a) {
+    u32 index = (a - 0x100000u) >> 2;
+    if (!ready) {
+        for (size_t j = 0; j < sizeof(tab)/sizeof(tab[0]); ++j)
+            targets[(tab[j].a - 0x100000u) >> 2] = tab[j].f;
+        ready = 1;
+    }
+    if ((u32)c->r[31][0] == 0x208cf8u) { repx = (u32)c->r[16][0]; ++nrep; }
+    if (index < 0x110000u && !(a & 3) && targets[index])
+        return targets[index](c);
+    c->pc = a;
+    return 3;
+}

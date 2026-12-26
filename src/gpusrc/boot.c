@@ -279,7 +279,7 @@ int main(int ac, char **av) {
     { Ctx *k = vctx; u32 a, n = 0; printf("pila:"); for (a = (u32)k->r[29][0] & ~3u; n < 45 && a < ((u32)k->r[29][0] & ~3u) + 0x4000; a += 8) { u32 v = L32(k, a), w; if (v >= 0x100010 && v < 0x500000 && !(v & 3) && !L32(k, a + 4)) { w = L32(k, v - 8); if (w >> 26 == 3 || (w >> 26 == 0 && (w & 63) == 9)) { printf(" %x", v); n++; } } } puts(""); }
     { u32 *g = (u32 *)(hwmem + 0x800000); printf("GS: pmode=%x smode2=%x dispfb1=%x display1=%x dispfb2=%x display2=%x\n", g[0], g[8], g[0x70/4], g[0x80/4], g[0x90/4], g[0xa0/4]); }
     { int k; printf("RPC:"); for (k = 0; k < 128 && rs[k].n; k++) printf(" %x/%x:%u", rs[k].s, rs[k].m, rs[k].n); puts(""); for (k = 1; k < 7; k++) if (th[k].c) printf("hilo %d ra=%x cuenta=%u\n", k, (u32)th[k].c->r[31][0], th[k].c->n); }
-    printf("VIF avisos=%u pendiente=%d/%d; manejadores:", vifirqs, vif_stall, vif_pend); for (i = 0; i < nih; i++) printf(" %d:%x", ih[i].cause, ih[i].fn); puts(""); video_stats(); video_bmp("foto_fin.bmp");
+    printf("VIF avisos=%u pendiente=%d/%d; manejadores:", vifirqs, vif_stall, vif_pend); for (i = 0; i < nih; i++) printf(" %d:%x", ih[i].cause, ih[i].fn); puts(""); video_stats();
     printf("SPR bytes=%u malos=%u\n", spr_bytes, spr_bad);
     printf("hw ultimo=%x accesos=%u\n", hwlast, hwreads);
     printf("ultimos: v1=%d a0=%x a1=%x\n", (s32)c.r[3][0], (u32)c.r[4][0], (u32)c.r[5][0]);
