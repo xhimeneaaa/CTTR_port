@@ -278,6 +278,16 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
     HANDLE log = CreateFileA("game.log", GENERIC_WRITE, FILE_SHARE_READ, &sa,
                              CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
     if (log == INVALID_HANDLE_VALUE) { error("No se pudo crear game.log (el juego ya esta abierto?)."); return 1; }
+    {
+        SYSTEMTIME st;
+        char header[96];
+        DWORD written = 0;
+        GetLocalTime(&st);
+        snprintf(header, sizeof(header), "CTTR launch %04u-%02u-%02u %02u:%02u:%02u\r\n",
+                 st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond);
+        WriteFile(log, header, (DWORD)strlen(header), &written, NULL);
+        FlushFileBuffers(log);
+    }
 
     mostrar_controles();
 
@@ -289,7 +299,7 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
         snprintf(mensaje, sizeof(mensaje), "Could not start juego.exe (Windows error %lu).", (unsigned long)ultimo_error_proceso);
         error(mensaje);
     }
-    /* The game may return a nonzero status after normal shutdown. */
+    /* juego.exe puede devolver un codigo distinto de cero al cerrarse normalmente. */
     return r;
 }
 
