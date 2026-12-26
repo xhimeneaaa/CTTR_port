@@ -190,6 +190,8 @@ static void mostrar_controles(void) {
     STARTUPINFOA si = { sizeof(si) };
     PROCESS_INFORMATION pi;
     char cmd[] = "notepad.exe ..\\controls.txt";
+    si.dwFlags = STARTF_USESHOWWINDOW;
+    si.wShowWindow = SW_SHOWNOACTIVATE;
     if (CreateProcessA(NULL, cmd, NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi)) {
         CloseHandle(pi.hThread);
         CloseHandle(pi.hProcess);
