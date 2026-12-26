@@ -27,6 +27,13 @@ tarjeta_usuario_copia/
 jugar/tarjeta/
 jugar/tarjeta_inicio/
 
+# Local saves and memory card backups
+memory_card/
+memory_card_backup/
+tarjeta/
+tarjeta_inicio/
+BESLES-53439-*/
+
 # Archivos extraídos de la ISO original (cada usuario debe aportar los suyos)
 *.iso
 *.ISO
