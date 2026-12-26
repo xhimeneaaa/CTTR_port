@@ -241,8 +241,16 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
     }
 
     snprintf(iso, sizeof(iso), "%s\\game.iso", dir);
-    if (GetFileAttributesA(iso) == INVALID_FILE_ATTRIBUTES && !seleccionar_iso(iso, sizeof(iso)))
-        return 1;
+    if (GetFileAttributesA(iso) == INVALID_FILE_ATTRIBUTES) {
+        char iso_env[MAX_PATH];
+        DWORD n = GetEnvironmentVariableA("CTTR_ISO", iso_env, sizeof(iso_env));
+        if (n > 0 && n < sizeof(iso_env)) {
+            if (!CopyFileA(iso_env, iso, FALSE)) {
+                error("Could not copy the ISO from CTTR_ISO into the data folder.");
+                return 1;
+            }
+        } else if (!seleccionar_iso(iso, sizeof(iso))) return 1;
+    }
 
     if (GetFileAttributesA("..\\cttr_elf\\SLES_534.39") == INVALID_FILE_ATTRIBUTES) {
         if (!extraer_sles_desde_iso(iso)) {
