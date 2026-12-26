@@ -1,72 +1,54 @@
-<div align="center">
+# Crash Tag Team Racing - Windows Port
 
-# 🏁 Crash Tag Team Racing — Windows Port
-
-**The PS2 classic, now on your PC.**
-
-![Windows](https://img.shields.io/badge/Windows-x64-0078D6?style=for-the-badge&logo=windows)
-![Version](https://img.shields.io/badge/version-0.1.1-orange?style=for-the-badge)
-
-</div>
-
-## 🚀 How to play
-
-| Step | What to do |
-|:---:|---|
-| 1️⃣ | Open **`CrashTTR.exe`** |
-| 2️⃣ | Select your ISO (first time only) |
-| 3️⃣ | Race! 🏎️ |
+Play *Crash Tag Team Racing* on Windows x64 with a keyboard or controller.
 
 > [!IMPORTANT]
-> The game is **not included**. You need your own legal copy as an ISO (PAL / Europe version).
-
-## 🎮 Controls
-
-| Action | Key |
-|---|:---:|
-| Move | Arrow keys |
-| ✕ / ○ / □ / △ | `Z` `X` `A` `S` |
-| START | `Enter` |
-| L1 / R1 | `Q` `W` |
-| L2 / R2 | `1` `2` |
-| 4:3 / stretched | `F2` |
-| Smooth / pixelated | `F3` |
-| Change language (after restart) | `F4` |
-
-🕹️ Using a **PS4 or Xbox** controller? Connect it before opening the game.
-
-## 🌍 Languages
-
-English · Français · Español · Deutsch · Italiano · Nederlands
-
-Automatically detected from your Windows settings.
-
-## Fixes & Improvements
-
-- **Auto-detect Windows language:** On first launch, `CrashTTR.exe` detects the Windows UI language (`en`, `fr`, `es`, `de`, `it`, `nl`). Changes made with `F4` are preserved.
-- **Automatic ISO setup:** On first launch, `CrashTTR.exe` lets you select your legal ISO and copies it to `data\game.iso`.
-- **Fixed launcher paths:** `launcher.c` locates `data\` relative to `CrashTTR.exe`, supports `CTTR_ISO`, and verifies `cttr_elf\SLES_534.39` before launching.
-- **Fixed `build.bat`:** Removed the hardcoded temporary path and duplicate compiler invocation.
+> You need your own ISO of the PAL Europe/Australia edition (`SLES_534.39`). Leave enough free space for a second copy of the ISO.
 
 ## How to Play
 
-1. Download and extract the Windows port.
-2. Run `CrashTTR.exe` and select your legal *Crash Tag Team Racing* ISO.
-3. The ISO is copied into `data\game.iso` and the game starts.
+1. [Download the current main build](https://github.com/xhimeneaaa/CTTR_port/archive/refs/heads/main.zip) and extract the entire ZIP to a new folder.
+2. Open `CrashTTR.exe` and select your ISO when prompted.
+3. Wait for setup to finish. The launcher copies your ISO to `data\game.iso`, extracts `cttr_elf\SLES_534.39`, and starts the game automatically.
 
-## ❓ Troubleshooting
+On future launches, just open `CrashTTR.exe`. Keep `data\game.iso` in place. You can move the original ISO elsewhere. Setup requires no Python or separate extractor.
 
-- **The menu takes a while:** this is normal, about 15 seconds.
-- **The game closes:** check `data\game.log`.
-- **You want to change the ISO:** delete `iso_path.txt`.
+## What's New on Main
 
-<details>
-<summary>🛠️ For developers</summary>
+- **Performance.** All game modules now compile with speed optimizations. The game uses a direct lookup table for indirect calls and skips background profiling writes.
+- **Saves.** The game reads and writes `data\memory_card` directly without creating a `tarjeta` link.
+- **Window focus.** The game stays in front when `controls.txt` opens in Notepad.
 
-- `launcher.c`: Windows launcher.
-- `build.bat`: builds `gen.dll` with Visual Studio.
-- `src/`: source code. `tools/`: utilities.
-- Optional environment variables: `CTTR_ISO`, `IDIOMA`, `VENTANA`, `CHOP`, `VUBLK`.
+## Keeping Your Saves
 
-</details>
+Before updating, close the game and back up `data\memory_card` outside the installation folder. If you used an older build, check `data\tarjeta` for saves too.
+
+Extract the update to a new folder. Before launching, copy the **contents** of the save folder you want to use into the new `data\memory_card`. Keep your backup until you have loaded your progress.
+
+## Controls
+
+Connect your PS4 or Xbox controller before starting the game.
+
+| Action | Keyboard |
+| --- | --- |
+| Move | Arrow keys |
+| Cross / Circle / Square / Triangle | `Z` / `X` / `A` / `S` |
+| Start | `Enter` |
+| L1 / R1 | `Q` / `W` |
+| L2 / R2 | `1` / `2` |
+| Toggle 4:3 or stretched display | `F2` |
+| Toggle smooth or pixelated graphics | `F3` |
+| Cycle through languages | `F4` |
+
+Choose English, French, Spanish, German, Italian, or Dutch with `F4`. Restart the game to apply your choice.
+
+## Troubleshooting
+
+- **Slow startup.** Allow about 15 seconds after setup for the menu to appear.
+- **Unexpected exit.** Copy `data\game.log` before trying again. Each launch replaces the previous log.
+- **Changing the ISO.** Close the game and move both `data\game.iso` and `cttr_elf\SLES_534.39` to a backup folder. Reopen `CrashTTR.exe` to select the new image.
+
+## Building from Source
+
+Run `build.bat` from an x64 Visual Studio Developer Command Prompt with the C++ tools installed. It builds `data\juego.exe` and `CrashTTR.exe`. Intermediate files go to `%TEMP%`.
 
