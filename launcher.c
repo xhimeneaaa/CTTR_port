@@ -244,11 +244,17 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
         return 1;
 
     if (GetFileAttributesA("..\\cttr_elf\\SLES_534.39") == INVALID_FILE_ATTRIBUTES) {
-        if (!extraer_sles_desde_iso(iso)) {
-            error("Could not extract SLES_534.39 from the selected ISO.");
-            return 1;
+        int extraido = 0;
+        int intento;
+        for (intento = 0; intento < 3; ++intento) {
+            if (extraer_sles_desde_iso(iso) &&
+                GetFileAttributesA("..\\cttr_elf\\SLES_534.39") != INVALID_FILE_ATTRIBUTES) {
+                extraido = 1;
+                break;
+            }
+            Sleep(500);
         }
-        if (GetFileAttributesA("..\\cttr_elf\\SLES_534.39") == INVALID_FILE_ATTRIBUTES) {
+        if (!extraido) {
             error("The ISO extraction finished but SLES_534.39 was not created.");
             return 1;
         }
