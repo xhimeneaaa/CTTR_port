@@ -10,13 +10,17 @@ static void error(const char *msg) {
 
 static DWORD ultimo_error_proceso = 0;
 static DWORD pid_a_enfocar = 0;
+static HWND ventana_juego = NULL;
 static BOOL CALLBACK encontrar_ventana_juego(HWND hwnd, LPARAM dato) {
     DWORD pid = 0;
     (void)dato;
     GetWindowThreadProcessId(hwnd, &pid);
     if (pid == pid_a_enfocar && IsWindowVisible(hwnd) && GetWindow(hwnd, GW_OWNER) == NULL) {
+        ventana_juego = hwnd;
         ShowWindow(hwnd, SW_RESTORE);
+        SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
         SetForegroundWindow(hwnd);
+        SetWindowPos(hwnd, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
         return FALSE;
     }
     return TRUE;
@@ -146,6 +150,7 @@ static int ejecutar(char *cmd, HANDLE salida) {
         AllowSetForegroundWindow(pi.dwProcessId);
         for (int intento = 0; intento < 50; ++intento) {
             DWORD foreground_pid = 0;
+            ventana_juego = NULL;
             EnumWindows(encontrar_ventana_juego, 0);
             GetWindowThreadProcessId(GetForegroundWindow(), &foreground_pid);
             if (foreground_pid == pi.dwProcessId) break;
