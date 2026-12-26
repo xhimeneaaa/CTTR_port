@@ -1,15 +1,15 @@
-/* Tarjeta de memoria del puerto 1: carpeta "tarjeta" junto al programa. Protocolo de libmc 2.8. */
+/* Tarjeta de memoria del puerto 1: carpeta "memory_card" junto al programa. Protocolo de libmc 2.8. */
 static FILE *mcf[16]; static char mccwd[256]; static u32 mc_ops[32], mc_errs;
 /* ruta del juego -> ruta local; 0 si el nombre no es admisible */
 static int mc_path(const char *n, char *o, u32 oz) {
-    char t[512]; u32 k, l; CreateDirectoryA("tarjeta", 0);
+    char t[512]; u32 k, l; CreateDirectoryA("memory_card", 0);
     if (strlen(n) > 200) return 0;
     if (*n == '/') { strcpy(t, n + 1); } else { sprintf(t, "%s%s%s", mccwd, *mccwd ? "/" : "", n); }
     if (strstr(t, "..")) return 0;
     for (k = 0; t[k]; k++) { char x = t[k]; if (!((x >= '0' && x <= '9') || (x >= 'A' && x <= 'Z') || (x >= 'a' && x <= 'z') || strchr("~-_. /*?", x))) return 0; if (x == '/') t[k] = '\\'; }
     l = (u32)strlen(t); while (l && t[l - 1] == '\\') t[--l] = 0;
-    if (l + 12 > oz) return 0;
-    sprintf(o, "tarjeta%s%s", l ? "\\" : "", t); return 1;
+    if (l + 13 > oz) return 0;
+    sprintf(o, "memory_card%s%s", l ? "\\" : "", t); return 1;
 }
 static int mc_dir(Ctx *c, const u32 *w, const char *n) {
     static HANDLE h; static int more; WIN32_FIND_DATAA fd; char p[300]; int r = 0, max = (int)w[3]; u32 tb = w[4] & 0x1ffffff;
@@ -50,7 +50,7 @@ static int mc_do(Ctx *c, u32 num, const u8 *d) {
     case 10: if (w[0] > 15 || !mcf[w[0]]) return -4; fflush(mcf[w[0]]); return 0;
     case 12: { u32 b = w[4] & 0x1ffffff; if (b) { S8(c, b, '/'); for (k = 0; mccwd[k]; k++) S8(c, b + 1 + k, mccwd[k]); S8(c, b + 1 + k, 0); }
         if (!mc_path(n, p, sizeof p)) return -4; k = GetFileAttributesA(p); if (k == INVALID_FILE_ATTRIBUTES || !(k & FILE_ATTRIBUTE_DIRECTORY)) return -4;
-        strncpy(mccwd, strlen(p) > 8 ? p + 8 : "", 255); for (k = 0; mccwd[k]; k++) if (mccwd[k] == '\\') mccwd[k] = '/'; return 0; }
+        strncpy(mccwd, strlen(p) > 12 ? p + 12 : "", 255); for (k = 0; mccwd[k]; k++) if (mccwd[k] == '\\') mccwd[k] = '/'; return 0; }
     case 13: if (w[0]) return -11; return mc_dir(c, w, n);
     case 14: {                                   /* cambiar datos; con 0x10, el nombre */
         char q[300], nn[32], *z; u32 b = w[4] & 0x1ffffff; if (w[0]) return -11; if (!(w[2] & 0x10)) return 0;

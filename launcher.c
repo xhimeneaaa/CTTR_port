@@ -278,6 +278,10 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
         return 1;
     }
 
+    /* El juego guarda directamente en memory_card. */
+    if (GetFileAttributesA("memory_card") == INVALID_FILE_ATTRIBUTES)
+        CreateDirectoryA("memory_card", NULL);
+
     snprintf(iso, sizeof(iso), "%s\\game.iso", dir);
     if (GetFileAttributesA(iso) == INVALID_FILE_ATTRIBUTES) {
         char iso_env[MAX_PATH];
@@ -348,6 +352,7 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
 
     snprintf(cmd, sizeof(cmd), "\"%s\\juego.exe\" \"%s\\..\\cttr_elf\\SLES_534.39\" 4294967295 \"%s\"", dir, dir, iso);
     int r = ejecutar(cmd, log);
+    DeleteFileA("foto_fin.bmp");
     {
         char resultado[96];
         DWORD escritos = 0;
