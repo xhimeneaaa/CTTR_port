@@ -306,6 +306,13 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
 
     snprintf(cmd, sizeof(cmd), "\"%s\\juego.exe\" \"%s\\..\\cttr_elf\\SLES_534.39\" 4294967295 \"%s\"", dir, dir, iso);
     int r = ejecutar(cmd, log);
+    {
+        char resultado[96];
+        DWORD escritos = 0;
+        int n = snprintf(resultado, sizeof(resultado), "\\r\\nLauncher process result: %d\\r\\n", r);
+        if (n > 0) WriteFile(log, resultado, (DWORD)n, &escritos, NULL);
+        FlushFileBuffers(log);
+    }
     CloseHandle(log);
     if (r == -1) {
         char mensaje[128];
