@@ -8,6 +8,8 @@ static void error(const char *msg) {
     MessageBoxA(NULL, msg, "Crash Tag Team Racing", MB_ICONERROR);
 }
 
+static DWORD ultimo_error_proceso = 0;
+
 static int seleccionar_iso(char *dest, size_t cap) {
     char seleccionado[MAX_PATH] = "";
     OPENFILENAMEA ofn = {0};
@@ -122,8 +124,10 @@ static int ejecutar(char *cmd, HANDLE salida) {
         si.hStdOutput = si.hStdError = salida;
     }
     if (!CreateProcessA(NULL, cmd, NULL, NULL, salida != NULL,
-                        CREATE_NO_WINDOW, NULL, directorio, &si, &pi))
+                        CREATE_NO_WINDOW, NULL, directorio, &si, &pi)) {
+        ultimo_error_proceso = GetLastError();
         return -1;
+    }
     WaitForSingleObject(pi.hProcess, INFINITE);
     GetExitCodeProcess(pi.hProcess, &codigo);
     CloseHandle(pi.hThread);
@@ -280,7 +284,11 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
     snprintf(cmd, sizeof(cmd), "\".\\juego.exe\" ..\\cttr_elf\\SLES_534.39 4294967295 \"%s\"", iso);
     int r = ejecutar(cmd, log);
     CloseHandle(log);
-    if (r == -1) error("No se pudo iniciar juego.exe.");
+    if (r == -1) {
+        char mensaje[128];
+        snprintf(mensaje, sizeof(mensaje), "Could not start juego.exe (Windows error %lu).", (unsigned long)ultimo_error_proceso);
+        error(mensaje);
+    }
     else if (r != 0) error("El juego se cerro con un error. Revisa data\\game.log.");
     return r;
 }
