@@ -281,7 +281,7 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
 
     mostrar_controles();
 
-    snprintf(cmd, sizeof(cmd), "\".\\juego.exe\" ..\\cttr_elf\\SLES_534.39 4294967295 \"%s\"", iso);
+    snprintf(cmd, sizeof(cmd), "\"%s\\juego.exe\" \"%s\\cttr_elf\\SLES_534.39\" 4294967295 \"%s\"", dir, dir, iso);
     int r = ejecutar(cmd, log);
     CloseHandle(log);
     if (r == -1) {
