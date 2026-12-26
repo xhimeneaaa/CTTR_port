@@ -299,7 +299,8 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
         snprintf(mensaje, sizeof(mensaje), "Could not start juego.exe (Windows error %lu).", (unsigned long)ultimo_error_proceso);
         error(mensaje);
     }
-    else if (r != 0) error("El juego se cerro con un error. Revisa data\\game.log.");
+    /* juego.exe puede devolver un codigo distinto de cero al cerrar normalmente;
+       el detalle de ejecucion queda en data\\game.log. */
     return r;
 }
 
