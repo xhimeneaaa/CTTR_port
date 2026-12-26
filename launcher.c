@@ -248,6 +248,10 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
             error("Could not extract SLES_534.39 from the selected ISO.");
             return 1;
         }
+        if (GetFileAttributesA("..\\cttr_elf\\SLES_534.39") == INVALID_FILE_ATTRIBUTES) {
+            error("The ISO extraction finished but SLES_534.39 was not created.");
+            return 1;
+        }
     }
 
     configurar_idioma();
