@@ -38,7 +38,7 @@ static int extraer_archivo_iso(FILE *iso, unsigned int extent, unsigned int size
     FILE *out = fopen(destino, "wb");
     unsigned int restante = size;
     if (!out) return 0;
-    if (fseek(iso, (long long)extent * 2048, SEEK_SET) != 0) { fclose(out); return 0; }
+    if (_fseeki64(iso, (__int64)extent * 2048, SEEK_SET) != 0) { fclose(out); return 0; }
     while (restante) {
         unsigned int n = restante > sizeof(buffer) ? sizeof(buffer) : restante;
         if (fread(buffer, 1, n, iso) != n || fwrite(buffer, 1, n, out) != n) {
@@ -55,7 +55,7 @@ static int buscar_sles(FILE *iso, unsigned int extent, unsigned int size,
     unsigned char *data = (unsigned char *)malloc(size);
     unsigned int pos = 0;
     int ok = 0;
-    if (!data || fseek(iso, (long long)extent * 2048, SEEK_SET) != 0 || fread(data, 1, size, iso) != size) {
+    if (!data || _fseeki64(iso, (__int64)extent * 2048, SEEK_SET) != 0 || fread(data, 1, size, iso) != size) {
         free(data); return 0;
     }
     while (pos < size) {
@@ -86,16 +86,17 @@ static int buscar_sles(FILE *iso, unsigned int extent, unsigned int size,
 static int extraer_sles_desde_iso(const char *iso_path) {
     unsigned char pvd[2048];
     unsigned int root_extent, root_size, file_extent, file_size;
-    char raiz[MAX_PATH], destino[MAX_PATH];
+    char exe[MAX_PATH], raiz[MAX_PATH], destino[MAX_PATH];
     char *separador;
     FILE *iso = fopen(iso_path, "rb");
     if (!iso) return 0;
-    if (fseek(iso, 16L * 2048, SEEK_SET) != 0 || fread(pvd, 1, sizeof(pvd), iso) != sizeof(pvd) ||
+    if (_fseeki64(iso, 16LL * 2048, SEEK_SET) != 0 || fread(pvd, 1, sizeof(pvd), iso) != sizeof(pvd) ||
         pvd[0] != 1 || memcmp(pvd + 1, "CD001", 5) != 0) { fclose(iso); return 0; }
     root_extent = le32(pvd + 156 + 2);
     root_size = le32(pvd + 156 + 10);
     if (!buscar_sles(iso, root_extent, root_size, &file_extent, &file_size, 0)) { fclose(iso); return 0; }
-    if (!GetCurrentDirectoryA(sizeof(raiz), raiz)) { fclose(iso); return 0; }
+    if (!GetModuleFileNameA(NULL, exe, sizeof(exe))) { fclose(iso); return 0; }
+    strcpy_s(raiz, sizeof(raiz), exe);
     separador = strrchr(raiz, '\\');
     if (!separador) { fclose(iso); return 0; }
     *separador = '\0';
@@ -246,6 +247,10 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
     if (GetFileAttributesA("..\\cttr_elf\\SLES_534.39") == INVALID_FILE_ATTRIBUTES) {
         if (!extraer_sles_desde_iso(iso)) {
             error("Could not extract SLES_534.39 from the selected ISO.");
+            return 1;
+        }
+        if (GetFileAttributesA("..\\cttr_elf\\SLES_534.39") == INVALID_FILE_ATTRIBUTES) {
+            error("SLES_534.39 was extracted outside the game folder. Extraction stopped.");
             return 1;
         }
     }
