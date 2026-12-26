@@ -7,33 +7,28 @@
 ![Windows x64](https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge)
 [![Latest release](https://img.shields.io/github/v/release/xhimeneaaa/CTTR_port?style=for-the-badge&label=Release&color=F97316)](https://github.com/xhimeneaaa/CTTR_port/releases/latest)
 
-[Quick start](#quick-start) · [Controls](#controls) · [Save files](#save-files) · [Troubleshooting](#troubleshooting)
+[Features](#features) · [Controls](#controls) · [Troubleshooting](#troubleshooting) · [**📖 Tutorial**](#tutorial)
 
 </div>
 
-> [!IMPORTANT]
-> Bring your own **PAL Europe/Australia ISO** (`SLES_534.39`). Setup makes a local copy, so leave enough free space for a second ISO.
+Play *Crash Tag Team Racing* on Windows with a keyboard or controller. Explore the park on foot, then hit the track and team up with another car to take turns driving and firing the turret.
 
-<a id="quick-start"></a>
+<a id="features"></a>
 
-## 🚀 Quick start
+## 🏎️ Features & compatibility
 
-| Step | What to do |
-| :---: | --- |
-| 1️⃣ | Open the [latest release](https://github.com/xhimeneaaa/CTTR_port/releases/latest), download the **CTTR_port** ZIP under **Assets**, and extract it to a new folder. |
-| 2️⃣ | Run **`CrashTTR.exe`** and select your ISO when prompted. |
-| 3️⃣ | Wait for setup to finish. The game starts automatically. 🏎️ |
-
-The launcher copies your ISO to `data\game.iso` and extracts `cttr_elf\SLES_534.39`. Setup requires no Python or separate extractor.
-
-> [!TIP]
-> **Next time, just open `CrashTTR.exe`.** Keep `data\game.iso` in place. You can move the original ISO elsewhere.
-
-## ⚡ What's new on main
-
-- **Performance** — All game modules compile with speed optimizations. The game uses a direct lookup table for indirect calls and skips background profiling writes.
-- **Save files** — The game saves directly to `data\memory_card` without creating a `tarjeta` link.
-- **Window focus** — The game stays in front when `controls.txt` opens in Notepad.
+| Feature | Details |
+| --- | --- |
+| 🖥️ Platform | Windows x64 |
+| 🎞️ Frame rate | 50 FPS target (PAL). Actual FPS depends on your PC and the scene. |
+| 🎮 Controllers | DualShock 4 (PS4), Xbox and other XInput controllers |
+| 📳 Vibration | Supported on DualShock 4 over USB or Bluetooth and on rumble-capable XInput controllers |
+| ⌨️ Keyboard | Arrow keys for movement and steering, with action keys listed below |
+| 📺 Display | Switch between 4:3 and stretched display with <kbd>F2</kbd> |
+| 🖼️ Image filtering | Switch between smooth and pixelated graphics with <kbd>F3</kbd> |
+| 🌍 Languages | English, Français, Español, Deutsch, Italiano and Nederlands |
+| 💾 Saves | Local saves in `data\memory_card` with a backup in `data\memory_card_backup` |
+| 💿 Setup | Built-in ISO setup. No Python or separate extractor required. |
 
 <a id="controls"></a>
 
@@ -52,22 +47,7 @@ Connect your **PS4 or Xbox controller** before starting the game.
 | Smooth or pixelated graphics | <kbd>F3</kbd> |
 | Change language | <kbd>F4</kbd> |
 
-## 🌍 Languages
-
-**English** · **Français** · **Español** · **Deutsch** · **Italiano** · **Nederlands**
-
 Press <kbd>F4</kbd> to cycle through languages. Restart the game to apply your choice.
-
-<a id="save-files"></a>
-
-## 💾 Save files
-
-> [!WARNING]
-> Before updating, close the game and back up `data\memory_card` outside the installation folder. Older builds may also have saves in `data\tarjeta`.
-
-1. Extract the update to a new folder.
-2. Copy the **contents** of your backed-up save folder into the new `data\memory_card`.
-3. Start the game and check your progress before deleting your backup.
 
 <a id="troubleshooting"></a>
 
@@ -94,7 +74,35 @@ Close the game and move both `data\game.iso` and `cttr_elf\SLES_534.39` to a bac
 
 </details>
 
-## 🛠️ Building from source
+<a id="tutorial"></a>
 
-Run `build.bat` from an x64 Visual Studio Developer Command Prompt with the C++ tools installed. It builds `data\juego.exe` and `CrashTTR.exe`. Intermediate files go to `%TEMP%`.
+## 📖 Tutorial
+
+> [!IMPORTANT]
+> You'll need your own ISO of the **PAL Europe/Australia edition** (`SLES_534.39`). Leave enough free space for a second copy of the ISO.
+
+### 1. Download the Windows port
+
+Open the [latest release](https://github.com/xhimeneaaa/CTTR_port/releases/latest). Under **Assets**, download the ZIP whose name starts with `CTTR_port-v`. Right-click the ZIP in Windows, select **Extract All**, and choose a new folder.
+
+### 2. Set up your controller
+
+If you're using a controller, connect it before opening the game. For a wireless DualShock 4, pair it in Windows Bluetooth settings first. Keyboard players can skip this step.
+
+### 3. Select your ISO
+
+Open the extracted folder and run **`CrashTTR.exe`**. Select your ISO and click **Open**. The launcher copies it to `data\game.iso`, extracts `cttr_elf\SLES_534.39`, and starts the game automatically.
+
+### 4. Start playing
+
+The controls guide opens in Notepad. Give the game about 15 seconds to reach the menu, then press <kbd>Enter</kbd> or **Start** on your controller.
+
+> [!TIP]
+> Next time, just run `CrashTTR.exe`. Keep `data\game.iso` in place. You can move the original ISO elsewhere.
+
+### Updating without losing progress
+
+Close the game and back up `data\memory_card` outside the installation folder. Extract the latest release to a new folder and copy the **contents** of your backup into the new `data\memory_card` before launching. Keep the backup until you've loaded your save.
+
+[↑ Back to features](#features)
 
