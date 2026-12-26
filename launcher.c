@@ -285,9 +285,22 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
     set_env_default("VUBLK", "new_block.bin");
 
     SECURITY_ATTRIBUTES sa = { sizeof(sa), NULL, TRUE };
+    DeleteFileA("game.log");
     HANDLE log = CreateFileA("game.log", GENERIC_WRITE, FILE_SHARE_READ, &sa,
                              CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
     if (log == INVALID_HANDLE_VALUE) { error("No se pudo crear game.log (el juego ya esta abierto?)."); return 1; }
+    {
+        SYSTEMTIME ahora;
+        char cabecera[128];
+        DWORD escritos;
+        GetLocalTime(&ahora);
+        snprintf(cabecera, sizeof(cabecera),
+                 "CTTR launch log\\r\\nStarted: %04u-%02u-%02u %02u:%02u:%02u\\r\\n\\r\\n",
+                 ahora.wYear, ahora.wMonth, ahora.wDay,
+                 ahora.wHour, ahora.wMinute, ahora.wSecond);
+        WriteFile(log, cabecera, (DWORD)strlen(cabecera), &escritos, NULL);
+        FlushFileBuffers(log);
+    }
 
     mostrar_controles();
 
