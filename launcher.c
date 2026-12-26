@@ -16,11 +16,19 @@ static BOOL CALLBACK encontrar_ventana_juego(HWND hwnd, LPARAM dato) {
     (void)dato;
     GetWindowThreadProcessId(hwnd, &pid);
     if (pid == pid_a_enfocar && IsWindowVisible(hwnd) && GetWindow(hwnd, GW_OWNER) == NULL) {
+        HWND foreground = GetForegroundWindow();
+        DWORD foreground_thread = foreground ? GetWindowThreadProcessId(foreground, NULL) : 0;
+        DWORD current_thread = GetCurrentThreadId();
+        if (foreground_thread && foreground_thread != current_thread)
+            AttachThreadInput(current_thread, foreground_thread, TRUE);
         ventana_juego = hwnd;
         ShowWindow(hwnd, SW_RESTORE);
         SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
         SetForegroundWindow(hwnd);
+        BringWindowToTop(hwnd);
         SetWindowPos(hwnd, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
+        if (foreground_thread && foreground_thread != current_thread)
+            AttachThreadInput(current_thread, foreground_thread, FALSE);
         return FALSE;
     }
     return TRUE;
