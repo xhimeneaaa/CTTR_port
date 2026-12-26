@@ -42,7 +42,7 @@ static int seleccionar_iso(char *dest, size_t cap) {
     ofn.nMaxFile = sizeof(seleccionado);
     ofn.lpstrFilter = "Imagen ISO (*.iso)\0*.iso\0Todos los archivos\0*.*\0";
     ofn.lpstrTitle = "Select your Crash Tag Team Racing ISO";
-    ofn.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST;
+    ofn.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
     if (!GetOpenFileNameA(&ofn)) return 0;
     if (!CopyFileA(seleccionado, dest, FALSE)) {
         error("Could not copy the ISO into the data folder.");
@@ -288,6 +288,10 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
                 return 1;
             }
         } else if (!seleccionar_iso(iso, sizeof(iso))) return 1;
+        if (!SetCurrentDirectoryA(dir)) {
+            error("Could not restore the game data folder after selecting the ISO.");
+            return 1;
+        }
     }
 
     if (GetFileAttributesA("..\\cttr_elf\\SLES_534.39") == INVALID_FILE_ATTRIBUTES) {
