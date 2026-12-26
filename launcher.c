@@ -244,21 +244,10 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
         return 1;
 
     if (GetFileAttributesA("..\\cttr_elf\\SLES_534.39") == INVALID_FILE_ATTRIBUTES) {
-        int extraido = 0;
-        int intento;
-        for (intento = 0; intento < 3; ++intento) {
-            if (extraer_sles_desde_iso(iso) &&
-                GetFileAttributesA("..\\cttr_elf\\SLES_534.39") != INVALID_FILE_ATTRIBUTES) {
-                extraido = 1;
-                break;
-            }
-            Sleep(500);
-        }
-        if (!extraido) {
-            error("The ISO extraction finished but SLES_534.39 was not created.");
+        if (!extraer_sles_desde_iso(iso)) {
+            error("Could not extract SLES_534.39 from the selected ISO.");
             return 1;
         }
-        Sleep(1000);
     }
 
     configurar_idioma();
@@ -286,22 +275,9 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
     set_env_default("VUBLK", "new_block.bin");
 
     SECURITY_ATTRIBUTES sa = { sizeof(sa), NULL, TRUE };
-    DeleteFileA("game.log");
     HANDLE log = CreateFileA("game.log", GENERIC_WRITE, FILE_SHARE_READ, &sa,
                              CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
     if (log == INVALID_HANDLE_VALUE) { error("No se pudo crear game.log (el juego ya esta abierto?)."); return 1; }
-    {
-        SYSTEMTIME ahora;
-        char cabecera[128];
-        DWORD escritos;
-        GetLocalTime(&ahora);
-        snprintf(cabecera, sizeof(cabecera),
-                 "CTTR launch log\\r\\nStarted: %04u-%02u-%02u %02u:%02u:%02u\\r\\n\\r\\n",
-                 ahora.wYear, ahora.wMonth, ahora.wDay,
-                 ahora.wHour, ahora.wMinute, ahora.wSecond);
-        WriteFile(log, cabecera, (DWORD)strlen(cabecera), &escritos, NULL);
-        FlushFileBuffers(log);
-    }
 
     mostrar_controles();
 
@@ -313,8 +289,7 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
         snprintf(mensaje, sizeof(mensaje), "Could not start juego.exe (Windows error %lu).", (unsigned long)ultimo_error_proceso);
         error(mensaje);
     }
-    /* juego.exe puede devolver un codigo distinto de cero al cerrar normalmente;
-       el detalle de ejecucion queda en data\\game.log. */
+    /* The game may return a nonzero status after normal shutdown. */
     return r;
 }
 
