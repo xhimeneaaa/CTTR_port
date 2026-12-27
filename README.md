@@ -86,7 +86,9 @@ Close the game and move both `data\game.iso` and `cttr_elf\SLES_534.39` to a bac
 
 ### 1. Download the Windows port
 
-Open the [latest release](https://github.com/xhimeneaaa/CTTR_port/releases/latest). Under **Assets**, choose the **Windows x64** ZIP if you are unsure. Choose **Windows x64 AVX2** only if your processor supports AVX2. Both editions include the same game features. Right-click the ZIP in Windows, select **Extract All**, and choose a new folder.
+Open the [latest release](https://github.com/xhimeneaaa/CTTR_port/releases/latest). Under **Assets**, download the ZIP ending in `-windows.zip`. Right-click the ZIP in Windows, select **Extract All**, and choose a new folder.
+
+Keep both executables in `data`. Run `CrashTTR.exe` to select AVX2 automatically on compatible PCs. Other PCs use the standard version. Check `data\game.log` to see which executable started.
 
 ### 2. Set up your controller
 

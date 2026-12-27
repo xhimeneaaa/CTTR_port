@@ -9,20 +9,13 @@ Play on one PC with a keyboard and a controller or two compatible controllers. S
 ## Performance and fixes
 
 - Pixelated mode reuses scaling calculations and repeated rows without changing the output resolution.
-- The optional AVX2 build optimizes video processing on compatible CPUs. Performance varies by hardware and track, especially in split-screen races.
+- `CrashTTR.exe` automatically selects AVX2 when supported by your CPU and Windows. Other PCs use the standard version. Performance varies by hardware and track, especially in split-screen races.
 - Press **F5** to show or hide the FPS counter. Multiplayer frame timings are recorded in `data\game.log` every five seconds.
 - The game window now shows the launcher icon in the title bar and on the Windows taskbar.
 
-## Which ZIP should I download?
-
-| Download | Choose this if |
-| --- | --- |
-| `CTTR_port-v0.1.3-windows-x64.zip` | You want the standard build or are unsure about CPU support. |
-| `CTTR_port-v0.1.3-windows-x64-avx2.zip` | Your CPU supports AVX2 and you want to try the optimized build. |
-
 ## How to play
 
-1. Extract one Windows ZIP into a new folder. If upgrading, back up `data\memory_card` first.
+1. Download and extract `CTTR_port-v0.1.3-windows.zip` into a new folder. If upgrading, back up `data\memory_card` first.
 2. Run `CrashTTR.exe` and select your own PAL game ISO on first launch. The launcher sets up the game automatically.
 3. Choose **Multiplayer** for local play. Use two XInput controllers or two WinMM controllers if both players want gamepads. Mixed pairs are unsupported.
 

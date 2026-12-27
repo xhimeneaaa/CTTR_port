@@ -22,18 +22,20 @@ powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; $files=Get-Ch
 if errorlevel 1 goto fail
 cl /nologo /O2 /Ob2 /MP8 /w /DBOOT /c /I"%ROOT%src\inst" p??.c "%ROOT%src\inst\disp.c" "%ROOT%src\gpusrc\boot.c"
 if errorlevel 1 goto fail
-rem Optional local build for CPUs with AVX2 support.
-set "VIDEO_FLAGS="
-if /I "%~1"=="avx2" set "VIDEO_FLAGS=/arch:AVX2 /fp:precise"
-cl /nologo /O2 /Ob2 /w /DBOOT /c %VIDEO_FLAGS% /I"%ROOT%src\inst" "%ROOT%src\gpusrc\video.c"
+cl /nologo /O2 /Ob2 /w /DBOOT /c /I"%ROOT%src\inst" "%ROOT%src\gpusrc\video.c"
+if errorlevel 1 goto fail
+cl /nologo /O2 /Ob2 /w /DBOOT /c /arch:AVX2 /fp:precise /Fovideo-avx2.obj /I"%ROOT%src\inst" "%ROOT%src\gpusrc\video.c"
 if errorlevel 1 goto fail
 rc /nologo /i "%ROOT%src" /fo launcher.res "%ROOT%src\launcher.rc"
 if errorlevel 1 goto fail
 link /nologo /STACK:268435456 /OUT:juego.exe p??.obj disp.obj boot.obj video.obj launcher.res user32.lib gdi32.lib opengl32.lib winmm.lib synchronization.lib
 if errorlevel 1 goto fail
+link /nologo /STACK:268435456 /OUT:juego-avx2.exe p??.obj disp.obj boot.obj video-avx2.obj launcher.res user32.lib gdi32.lib opengl32.lib winmm.lib synchronization.lib
+if errorlevel 1 goto fail
 cl /nologo /O2 /W3 "%ROOT%launcher.c" launcher.res /Fe:CrashTTR.exe /link user32.lib comdlg32.lib
 if errorlevel 1 goto fail
 copy /Y juego.exe "%ROOT%data\juego.exe" || goto fail
+copy /Y juego-avx2.exe "%ROOT%data\juego-avx2.exe" || goto fail
 copy /Y CrashTTR.exe "%ROOT%CrashTTR.exe" || goto fail
 popd
 exit /b 0

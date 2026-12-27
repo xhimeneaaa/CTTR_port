@@ -264,8 +264,16 @@ static void configurar_idioma(void) {
     }
 }
 
+/* Windows reports AVX2 only when the OS can preserve the required registers. */
+static const char *game_binary(BOOL avx2) {
+    DWORD attr = GetFileAttributesA("juego-avx2.exe");
+    if (avx2 && attr != INVALID_FILE_ATTRIBUTES && !(attr & FILE_ATTRIBUTE_DIRECTORY))
+        return "juego-avx2.exe";
+    return "juego.exe";
+}
+
 int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
-    char perfil[MAX_PATH], dir[MAX_PATH * 2], iso[MAX_PATH * 2], cmd[MAX_PATH * 4];
+    char dir[MAX_PATH * 2], iso[MAX_PATH * 2], cmd[MAX_PATH * 7];
     char debug[8] = "";
     (void)a; (void)b; (void)c; (void)d;
 
@@ -355,7 +363,12 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
 
     mostrar_controles();
 
-    snprintf(cmd, sizeof(cmd), "\"%s\\juego.exe\" \"%s\\..\\cttr_elf\\SLES_534.39\" 4294967295 \"%s\"", dir, dir, iso);
+    const char *binary = game_binary(IsProcessorFeaturePresent(PF_AVX2_INSTRUCTIONS_AVAILABLE));
+    char selected[64];
+    DWORD bytes;
+    snprintf(selected, sizeof(selected), "Game binary: %s\r\n", binary);
+    WriteFile(log, selected, (DWORD)strlen(selected), &bytes, NULL);
+    snprintf(cmd, sizeof(cmd), "\"%s\\%s\" \"%s\\..\\cttr_elf\\SLES_534.39\" 4294967295 \"%s\"", dir, binary, dir, iso);
     int r = ejecutar(cmd, log);
     DeleteFileA("foto_fin.bmp");
     {
@@ -368,7 +381,7 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
     CloseHandle(log);
     if (r == -1) {
         char mensaje[128];
-        snprintf(mensaje, sizeof(mensaje), "Could not start juego.exe (Windows error %lu).", (unsigned long)ultimo_error_proceso);
+        snprintf(mensaje, sizeof(mensaje), "Could not start %s (Windows error %lu).", binary, (unsigned long)ultimo_error_proceso);
         error(mensaje);
     }
     /* juego.exe puede devolver un codigo distinto de cero al cerrarse normalmente. */
