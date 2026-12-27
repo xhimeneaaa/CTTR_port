@@ -24,7 +24,9 @@ cl /nologo /O2 /Ob2 /MP8 /w /DBOOT /c /I"%ROOT%src\inst" p??.c "%ROOT%src\inst\d
 if errorlevel 1 goto fail
 link /nologo /STACK:268435456 /OUT:juego.exe p??.obj disp.obj boot.obj video.obj user32.lib gdi32.lib opengl32.lib winmm.lib synchronization.lib
 if errorlevel 1 goto fail
-cl /nologo /O2 /W3 "%ROOT%launcher.c" /Fe:CrashTTR.exe /link user32.lib comdlg32.lib
+rc /nologo /i "%ROOT%src" /fo launcher.res "%ROOT%src\launcher.rc"
+if errorlevel 1 goto fail
+cl /nologo /O2 /W3 "%ROOT%launcher.c" launcher.res /Fe:CrashTTR.exe /link user32.lib comdlg32.lib
 if errorlevel 1 goto fail
 copy /Y juego.exe "%ROOT%data\juego.exe" || goto fail
 copy /Y CrashTTR.exe "%ROOT%CrashTTR.exe" || goto fail
