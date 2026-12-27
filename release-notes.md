@@ -1,16 +1,28 @@
+# CTTR_port v0.1.2
+
 ## Fixes & Improvements
 
-Select your ISO once and the game starts as soon as setup finishes. You no longer need to reopen `CrashTTR.exe` to play.
-
-- **First launch.** Choosing an ISO from another folder no longer changes where the launcher looks for game files.
-- **Automatic setup.** The launcher copies your ISO to `data\game.iso` and extracts `cttr_elf\SLES_534.39` before starting the game. No Python or separate extractor is required.
-- **Window focus.** The controls guide opens in Notepad while the game stays in front.
-- **Startup logs.** Each launch replaces `data\game.log`. If the game closes unexpectedly, save a copy of the log before trying again.
+- **In-game FPS counter** Press <kbd>F5</kbd> to show the frame rate in green in the upper-left corner. It updates once a second and starts hidden. Press <kbd>F5</kbd> again to hide it.
+- **Performance improvements:** Fixed minor performance issues and optimized several routines to reduce stuttering and improve gameplay smoothness.
+- **Controller vibration:** Added vibration support for compatible controllers.
+- **Fixed first launch:** The game now starts immediately after ISO setup, without requiring a second launch.
+- **Automatic ISO extraction:** `CrashTTR.exe` automatically copies your ISO to `data\game.iso` and extracts `SLES_534.39`. No Python or external tools required.
+- **Improved save management:** Game saves now use `data\memory_card` directly, without creating additional folders or symbolic links.
+- **Fixed startup paths:** Improved file detection regardless of the installation directory.
+- **Improved window focus:** `controls.txt` opens without hiding the game window.
+- **Updated logging:** `data\game.log` is refreshed on every launch.
+- **Removed unnecessary debug output:** Disabled background profiling and automatic screenshots.
+- **Improved build system:** `build.bat` now supports compiling both the game and the launcher.
 
 ## How to Play
 
-1. Extract `CTTR_port-v0.1.2.zip` to a new folder.
-2. Run `CrashTTR.exe` and select your own *Crash Tag Team Racing* ISO (PAL, Europe/Australia, `SLES_534.39`).
-3. Wait for the ISO to finish copying. The game starts automatically.
+1. Download and extract `CTTR_port-v0.1.2.zip`.
+2. Run `CrashTTR.exe`.
+3. Select your own legal *Crash Tag Team Racing* ISO (PAL / Europe version).
+4. Wait for the automatic setup to finish and enjoy!
 
-Next time, just run `CrashTTR.exe`. Keep `data\game.iso` in place. The original ISO is only needed for setup.
+> [!NOTE]
+> ISO selection is only required on the first launch. All necessary files are stored locally for future launches.
+
+> [!IMPORTANT]
+> The original game is not included. You must provide your own legally obtained ISO.

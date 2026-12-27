@@ -21,6 +21,7 @@ Play *Crash Tag Team Racing* on Windows with a keyboard or controller. Explore t
 | --- | --- |
 | 🖥️ Platform | Windows x64 |
 | 🎞️ Frame rate | 50 FPS target (PAL). Actual FPS depends on your PC and the scene. |
+| 📊 FPS counter | Press <kbd>F5</kbd> to show or hide the current frame rate. |
 | 🎮 Controllers | DualShock 4 (PS4), Xbox and other XInput controllers |
 | 📳 Vibration | Supported on DualShock 4 over USB or Bluetooth and on rumble-capable XInput controllers |
 | ⌨️ Keyboard | Arrow keys for movement and steering, with action keys listed below |
@@ -100,6 +101,10 @@ The controls guide opens in Notepad. Give the game about 15 seconds to reach the
 
 > [!TIP]
 > Next time, just run `CrashTTR.exe`. Keep `data\game.iso` in place. You can move the original ISO elsewhere.
+
+### 5. Check your frame rate (optional)
+
+Press <kbd>F5</kbd> while playing. A green FPS counter appears in the upper-left corner and updates once a second. Press <kbd>F5</kbd> again to hide it. The counter starts hidden each time you launch the game.
 
 ### Updating without losing progress
 
