@@ -191,7 +191,7 @@ static void mostrar_controles(void) {
               "Botones iguales a los de PS2 (Share = SELECT, Options = START).\n\n"
               "F2 = proporcion 4:3 o estirado\n"
               "F3 = suave o pixelado\n"
-              "F4 = cambiar idioma (se aplica al volver a abrir el juego)\n\n"
+              "F4 = cambiar idioma (se aplica al volver a abrir el juego)\nF5 = mostrar u ocultar FPS\n\n"
               "El menu tarda unos 15 segundos. Cierra la ventana del juego para salir.\n", t);
         fclose(t);
     }

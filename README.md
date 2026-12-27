@@ -46,6 +46,7 @@ Connect your **PS4 or Xbox controller** before starting the game.
 | 4:3 or stretched display | <kbd>F2</kbd> |
 | Smooth or pixelated graphics | <kbd>F3</kbd> |
 | Change language | <kbd>F4</kbd> |
+| Show or hide the FPS counter | <kbd>F5</kbd> |
 
 Press <kbd>F4</kbd> to cycle through languages. Restart the game to apply your choice.
 

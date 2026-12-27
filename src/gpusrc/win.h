@@ -23,6 +23,25 @@ static void win_scale(const u32 *src, int w, int h, int X, int Y, int pix) {
         for (x = 0; x < X; x++) { __m128i q = _mm_unpacklo_epi8(_mm_loadl_epi64((__m128i *)(row + lx[x])), z); short g = (short)lf[x]; q = _mm_mullo_epi16(q, _mm_set_epi16(g, g, g, g, 256 - g, 256 - g, 256 - g, 256 - g)); q = _mm_srli_epi16(_mm_add_epi16(q, _mm_unpackhi_epi64(q, q)), 8); o[x] = (u32)_mm_cvtsi128_si32(_mm_packus_epi16(q, q)); }
     }
 }
+/* Window thread only. Ignore repeated paints of an unchanged snapshot. */
+static int fps_visible;
+static u64 fps_start;
+static unsigned fps_frames;
+static char fps_text[32];
+static void fps_reset(void) {
+    fps_start = GetTickCount64();
+    fps_frames = 0;
+    strcpy(fps_text, "-- FPS");
+}
+static void fps_sample(int fresh) {
+    u64 now = GetTickCount64();
+    fps_frames += fresh;
+    if (now - fps_start >= 1000) {
+        snprintf(fps_text, sizeof fps_text, "%.1f FPS", fps_frames * 1000.0 / (now - fps_start));
+        fps_frames = 0;
+        fps_start = now;
+    }
+}
 static void win_show(HWND h, HDC d) {
     RECT r; int W, H, X, Y, l, t; BITMAPINFO bi = {0}; GetClientRect(h, &r); W = r.right; H = r.bottom; if (W < 8 || H < 8 || !ww) return; X = W; Y = H;
     if (!win_ancha) { if (W * 3 > H * 4) X = H * 4 / 3; else Y = W * 3 / 4; }
@@ -30,7 +49,17 @@ static void win_show(HWND h, HDC d) {
     win_scale(wpx, ww, wh, X, Y, win_pix); l = (W - X) / 2; t = (H - Y) / 2;
     if (l > 0) { PatBlt(d, 0, 0, l, H, BLACKNESS); PatBlt(d, l + X, 0, W - l - X, H, BLACKNESS); } if (t > 0) { PatBlt(d, 0, 0, W, t, BLACKNESS); PatBlt(d, 0, t + Y, W, H - t - Y, BLACKNESS); }
     bi.bmiHeader.biSize = sizeof bi.bmiHeader; bi.bmiHeader.biWidth = X; bi.bmiHeader.biHeight = -Y; bi.bmiHeader.biPlanes = 1; bi.bmiHeader.biBitCount = 32;
-    SetDIBitsToDevice(d, l, t, X, Y, 0, 0, 0, Y, win_big, &bi, DIB_RGB_COLORS); GdiFlush();
+    SetDIBitsToDevice(d, l, t, X, Y, 0, 0, 0, Y, win_big, &bi, DIB_RGB_COLORS);
+    if (fps_visible) {
+        int saved = SaveDC(d);
+        SelectObject(d, GetStockObject(DEFAULT_GUI_FONT));
+        SetBkMode(d, OPAQUE);
+        SetBkColor(d, RGB(12, 16, 24));
+        SetTextColor(d, RGB(90, 255, 145));
+        TextOutA(d, l + 10, t + 10, fps_text, (int)strlen(fps_text));
+        if (saved) RestoreDC(d, saved);
+    }
+    GdiFlush();
 }
 /* muestra la imagen en su propio hilo: 4:3 y ampliacion suave. F2 estira, F3 pixelado */
 static DWORD WINAPI win_thr(LPVOID a) {
@@ -39,16 +68,24 @@ static DWORD WINAPI win_thr(LPVOID a) {
             AdjustWindowRect(&r, WS_OVERLAPPEDWINDOW, 0);
             hw = CreateWindowA("cttr", "Crash Tag Team Racing", WS_OVERLAPPEDWINDOW | WS_VISIBLE | WS_CLIPCHILDREN | WS_CLIPSIBLINGS, 80, 60, r.right - r.left, r.bottom - r.top, 0, 0, k.hInstance, 0);
       if (!hw) return 0; SetForegroundWindow(hw); }
+    fps_visible = getenv("CTTR_SHOW_FPS") != NULL;
+    fps_reset();
     extern u32 video_snapn(void); MSG m; u32 ls = ~0u; u64 lt = 0; int w, h; (void)a;
     for (;;) {
         u32 k = video_snapn(); u64 q = GetTickCount64();
         while (PeekMessageA(&m, 0, 0, 0, PM_REMOVE)) { TranslateMessage(&m); DispatchMessageA(&m); }
         if (k == ls && q - lt < 80) { Sleep(1); continue; }
+        if (fps_visible) fps_sample(k != ls);
         ls = k; lt = q; video_frame(wpx, &w, &h); ww = w; wh = h;
         { HDC d = GetDC(hw); win_show(hw, d); ReleaseDC(hw, d); }
     }
 }
 static LRESULT CALLBACK wproc(HWND h, UINT m, WPARAM a, LPARAM b) {
+    if (m == WM_KEYDOWN && a == VK_F5 && !(b & (1L << 30))) {
+        fps_visible = !fps_visible;
+        fps_reset();
+        return 0;
+    }
     if (m == WM_CLOSE) { win_quit = 1; return 0; }
     if (m == WM_ERASEBKGND && win_gl > 0) return 1;
     if (m == WM_PAINT && win_gl > 0) { ValidateRect(h, 0); return 0; }
