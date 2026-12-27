@@ -41,3 +41,9 @@ cttr_elf/SLES_534.39
 irx/*.IRX
 irx/*.irx
 
+
+# Generated local game data
+/data/iso_path.txt
+/data/language.txt
+/data/new_block.bin
+/data/game.log

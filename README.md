@@ -22,6 +22,7 @@ Play *Crash Tag Team Racing* on Windows with a keyboard or controller. Explore t
 | 🖥️ Platform | Windows x64 |
 | 🎞️ Frame rate | 50 FPS target (PAL). Actual FPS depends on your PC and the scene. |
 | 📊 FPS counter | Press <kbd>F5</kbd> to show or hide the current frame rate. |
+| 👥 Local multiplayer | Two players on one PC with a keyboard and a controller or two compatible controllers |
 | 🎮 Controllers | DualShock 4 (PS4), Xbox and other XInput controllers |
 | 📳 Vibration | Supported on DualShock 4 over USB or Bluetooth and on rumble-capable XInput controllers |
 | ⌨️ Keyboard | Arrow keys for movement and steering, with action keys listed below |
@@ -85,7 +86,7 @@ Close the game and move both `data\game.iso` and `cttr_elf\SLES_534.39` to a bac
 
 ### 1. Download the Windows port
 
-Open the [latest release](https://github.com/xhimeneaaa/CTTR_port/releases/latest). Under **Assets**, download the ZIP whose name starts with `CTTR_port-v`. Right-click the ZIP in Windows, select **Extract All**, and choose a new folder.
+Open the [latest release](https://github.com/xhimeneaaa/CTTR_port/releases/latest). Under **Assets**, choose the **Windows x64** ZIP if you are unsure. Choose **Windows x64 AVX2** only if your processor supports AVX2. Both editions include the same game features. Right-click the ZIP in Windows, select **Extract All**, and choose a new folder.
 
 ### 2. Set up your controller
 
@@ -105,6 +106,19 @@ The controls guide opens in Notepad. Give the game about 15 seconds to reach the
 ### 5. Check your frame rate (optional)
 
 Press <kbd>F5</kbd> while playing. A green FPS counter appears in the upper-left corner and updates once a second. Press <kbd>F5</kbd> again to hide it. The counter starts hidden each time you launch the game.
+
+### Play together on one PC
+
+Select **Multiplayer** from the main menu. The game assigns controls automatically.
+
+| Connected devices | Player 1 | Player 2 |
+| --- | --- | --- |
+| Keyboard and one controller | Keyboard | Controller |
+| Two XInput controllers or two WinMM controllers | First controller | Second controller |
+
+With one controller, use the keyboard to navigate as Player 1 after entering Multiplayer. Return to the main menu to use that controller for single-player again. Mixed XInput and WinMM pairs are not supported in this build.
+
+Press <kbd>F5</kbd> to check the frame rate. Split-screen races can run slower than single-player races. While multiplayer is active, `data\game.log` records frame timing every five seconds.
 
 ### Updating without losing progress
 

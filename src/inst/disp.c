@@ -5,6 +5,34 @@ int coswap(Ctx*c,u32 f){return dispatch(c,f);}
 int cojump(Ctx*c,u32 b){return 9;}
 void coset(Ctx*c,u32 b){}
 #endif
+/* SLES_534.39 screen entry and update callbacks. Keep the selected
+   routing through the race until the next menu takes ownership. */
+#ifdef BOOT
+extern void pad_screen(int multiplayer, u32 callback);
+#define SCREEN_CALLBACK(addr, multi) static int screen_##addr(Ctx *c) { pad_screen(multi, 0x##addr); return fn_##addr(c); }
+/* MainMenu */
+SCREEN_CALLBACK(001FB188, 0)
+SCREEN_CALLBACK(001FB298, 0)
+/* Multiplayer */
+SCREEN_CALLBACK(0020A4B0, 1)
+SCREEN_CALLBACK(0020A938, 1)
+/* MultiplayerSetup */
+SCREEN_CALLBACK(0020B7B0, 1)
+SCREEN_CALLBACK(0020B578, 1)
+/* Numplayer */
+SCREEN_CALLBACK(002174A0, 1)
+SCREEN_CALLBACK(00217BA8, 1)
+/* Singleplayer */
+SCREEN_CALLBACK(00276210, 0)
+SCREEN_CALLBACK(00275CA8, 0)
+/* SingleplayerSetup */
+SCREEN_CALLBACK(00276400, 0)
+SCREEN_CALLBACK(00276B68, 0)
+#undef SCREEN_CALLBACK
+#define SCREEN_FN(addr) screen_##addr
+#else
+#define SCREEN_FN(addr) fn_##addr
+#endif
 static const struct{u32 a;int(*f)(Ctx*);}tab[]={
 {0x100008u,fn_00100008},
 {0x100010u,fn_00100010},
@@ -5935,10 +5963,10 @@ static const struct{u32 a;int(*f)(Ctx*);}tab[]={
 {0x1fb080u,fn_001FB080},
 {0x1fb0a8u,fn_001FB0A8},
 {0x1fb120u,fn_001FB120},
-{0x1fb188u,fn_001FB188},
+{0x1fb188u,SCREEN_FN(001FB188)},
 {0x1fb1d0u,fn_001FB1D0},
 {0x1fb290u,fn_001FB290},
-{0x1fb298u,fn_001FB298},
+{0x1fb298u,SCREEN_FN(001FB298)},
 {0x1fb360u,fn_001FB360},
 {0x1fb468u,fn_001FB468},
 {0x1fb550u,fn_001FB550},
@@ -6362,7 +6390,7 @@ static const struct{u32 a;int(*f)(Ctx*);}tab[]={
 {0x20a218u,fn_0020A218},
 {0x20a2a8u,fn_0020A2A8},
 {0x20a338u,fn_0020A338},
-{0x20a4b0u,fn_0020A4B0},
+{0x20a4b0u,SCREEN_FN(0020A4B0)},
 {0x20a650u,fn_0020A650},
 {0x20a6e0u,fn_0020A6E0},
 {0x20a738u,fn_0020A738},
@@ -6370,7 +6398,7 @@ static const struct{u32 a;int(*f)(Ctx*);}tab[]={
 {0x20a7e8u,fn_0020A7E8},
 {0x20a840u,fn_0020A840},
 {0x20a870u,fn_0020A870},
-{0x20a938u,fn_0020A938},
+{0x20a938u,SCREEN_FN(0020A938)},
 {0x20a998u,fn_0020A998},
 {0x20a9e8u,fn_0020A9E8},
 {0x20aa00u,fn_0020AA00},
@@ -6383,7 +6411,7 @@ static const struct{u32 a;int(*f)(Ctx*);}tab[]={
 {0x20b418u,fn_0020B418},
 {0x20b440u,fn_0020B440},
 {0x20b4b0u,fn_0020B4B0},
-{0x20b578u,fn_0020B578},
+{0x20b578u,SCREEN_FN(0020B578)},
 {0x20b680u,fn_0020B680},
 {0x20b6b8u,fn_0020B6B8},
 {0x20b6c4u,fn_0020B6C4},
@@ -6396,7 +6424,7 @@ static const struct{u32 a;int(*f)(Ctx*);}tab[]={
 {0x20b774u,fn_0020B774},
 {0x20b790u,fn_0020B790},
 {0x20b7a8u,fn_0020B7A8},
-{0x20b7b0u,fn_0020B7B0},
+{0x20b7b0u,SCREEN_FN(0020B7B0)},
 {0x20b7e0u,fn_0020B7E0},
 {0x20b8f0u,fn_0020B8F0},
 {0x20b918u,fn_0020B918},
@@ -6687,9 +6715,9 @@ static const struct{u32 a;int(*f)(Ctx*);}tab[]={
 {0x2171b0u,fn_002171B0},
 {0x217218u,fn_00217218},
 {0x2172c8u,fn_002172C8},
-{0x2174a0u,fn_002174A0},
+{0x2174a0u,SCREEN_FN(002174A0)},
 {0x2178d0u,fn_002178D0},
-{0x217ba8u,fn_00217BA8},
+{0x217ba8u,SCREEN_FN(00217BA8)},
 {0x217e10u,fn_00217E10},
 {0x217fb0u,fn_00217FB0},
 {0x218380u,fn_00218380},
@@ -8753,7 +8781,7 @@ static const struct{u32 a;int(*f)(Ctx*);}tab[]={
 {0x275bb0u,fn_00275BB0},
 {0x275c68u,fn_00275C68},
 {0x275c88u,fn_00275C88},
-{0x275ca8u,fn_00275CA8},
+{0x275ca8u,SCREEN_FN(00275CA8)},
 {0x275e60u,fn_00275E60},
 {0x275fb0u,fn_00275FB0},
 {0x276008u,fn_00276008},
@@ -8761,14 +8789,14 @@ static const struct{u32 a;int(*f)(Ctx*);}tab[]={
 {0x276080u,fn_00276080},
 {0x2760a8u,fn_002760A8},
 {0x276130u,fn_00276130},
-{0x276210u,fn_00276210},
+{0x276210u,SCREEN_FN(00276210)},
 {0x276248u,fn_00276248},
 {0x276250u,fn_00276250},
 {0x2762a0u,fn_002762A0},
 {0x2762b0u,fn_002762B0},
 {0x2762d0u,fn_002762D0},
 {0x2762f0u,fn_002762F0},
-{0x276400u,fn_00276400},
+{0x276400u,SCREEN_FN(00276400)},
 {0x2766b0u,fn_002766B0},
 {0x276858u,fn_00276858},
 {0x276960u,fn_00276960},
@@ -8776,7 +8804,7 @@ static const struct{u32 a;int(*f)(Ctx*);}tab[]={
 {0x2769e0u,fn_002769E0},
 {0x276a70u,fn_00276A70},
 {0x276ae8u,fn_00276AE8},
-{0x276b68u,fn_00276B68},
+{0x276b68u,SCREEN_FN(00276B68)},
 {0x276c10u,fn_00276C10},
 {0x276c30u,fn_00276C30},
 {0x276c50u,fn_00276C50},

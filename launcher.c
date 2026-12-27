@@ -187,7 +187,7 @@ static void mostrar_controles(void) {
               "Enter    = START\n"
               "Q / W    = L1 / R1\n"
               "1 / 2    = L2 / R2\n\n"
-              "Mando PS4 o Xbox: conectalo antes de abrir el juego.\n"
+              "Individual: teclado o mando. Multijugador: J1 teclado y J2 mando, o un mando compatible por jugador.\n"
               "Botones iguales a los de PS2 (Share = SELECT, Options = START).\n\n"
               "F2 = proporcion 4:3 o estirado\n"
               "F3 = suave o pixelado\n"
@@ -330,6 +330,11 @@ int WINAPI WinMain(HINSTANCE a, HINSTANCE b, LPSTR c, int d) {
     }
 
     set_env_default("VENTANA", "1");
+    /* Cap the software renderer without increasing its default on smaller CPUs. */
+    SYSTEM_INFO cpu;
+    GetSystemInfo(&cpu);
+    if (cpu.dwNumberOfProcessors > 8)
+        set_env_default("HILOS", "4");
     set_env_default("CHOP", "1");
     set_env_default("VUBLK", "new_block.bin");
 

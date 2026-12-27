@@ -192,8 +192,15 @@ static __forceinline void texc(const St *g, float s, float t, float q, float u, 
 }
 /* reparto de filas: franjas de 4 filas, la franja (y/4)%8 va al hilo (franja % hilos). Asi y, y+32, y+64...
    (que comparten memoria cuando se pinta mas alla del ancho del bufer, como en la consola) son del mismo hilo */
-#define MINE(y) (id < 0 || (u32)(((y) >> 2) & 7) % (u32)nwk == (u32)id)
-static int band_has(int id, int y0, int y1) { int b; if (y1 < y0) return 0; if ((y1 >> 2) - (y0 >> 2) >= 7) return 1; for (b = y0 >> 2; b <= y1 >> 2; b++) if ((u32)(b & 7) % (u32)nwk == (u32)id) return 1; return 0; }
+/* Eight repeating four-row bands. Duplicate the mask for spans crossing band 7. */
+static u32 band_mask[8];
+#define MINE(y) (id < 0 || (band_mask[id] & (1u << (((y) >> 2) & 7))))
+static int band_has(int id, int y0, int y1) {
+    if (y1 < y0) return 0;
+    int first = y0 >> 2, span = (y1 >> 2) - first;
+    if (span >= 7) return 1;
+    return (band_mask[id] & (((2u << span) - 1) << (first & 7))) != 0;
+}
 static __m128 vstq(const Vtx *v) { return _mm_set_ps(v->fog, v->q, v->t, v->s); }
 static __m128 vuv(const Vtx *v) { return _mm_set_ps(0, 0, v->v, v->u); }
 static __forceinline __m128 bar(__m128 a, __m128 b, __m128 c, double A, double B, double C) { return _mm_add_ps(_mm_add_ps(_mm_mul_ps(a, _mm_set1_ps((float)A)), _mm_mul_ps(b, _mm_set1_ps((float)B))), _mm_mul_ps(c, _mm_set1_ps((float)C))); }
@@ -282,8 +289,10 @@ static DWORD WINAPI worker(LPVOID arg) {
     for (;;) {
         u64 t0_ = __rdtsc();
         for (spin = 0; (p = rprod) == c; spin++) {
-            _mm_pause();
-            if (spin > 20000) { InterlockedIncrement(&wsleep); if (rprod == c) { LONG v = c; WaitOnAddress(&rprod, &v, sizeof v, 2); } InterlockedDecrement(&wsleep); spin = 0; }
+            if (spin < 384) { _mm_pause(); continue; }
+            InterlockedIncrement(&wsleep);
+            while (rprod == c) WaitOnAddress(&rprod, &c, sizeof c, 16);
+            InterlockedDecrement(&wsleep);
         }
         wst[id][0] += __rdtsc() - t0_;
         for (; c != p; ) {
@@ -305,6 +314,7 @@ static DWORD WINAPI worker(LPVOID arg) {
 static void r_init(void) {
     SYSTEM_INFO s; int i; GetSystemInfo(&s); nwk = (int)s.dwNumberOfProcessors - 4; SetPriorityClass(GetCurrentProcess(), ABOVE_NORMAL_PRIORITY_CLASS); if (getenv("HILOS")) nwk = atoi(getenv("HILOS")); if (nwk < 1) nwk = 1; if (nwk > 8) nwk = 8;
     pixchk = getenv("PIXCHK") != 0; if (getenv("VIGILA")) { vw_at = strtoul(getenv("VIGILA"), 0, 16); pw_at = (u32 *)gm + vw_at; } prv = malloc(sizeof(Prim) * NPR);
+    for (i = 0; i < 8; i++) band_mask[i % nwk] |= 0x101u << i;
     for (i = 0; i < nwk; i++) CreateThread(0, 0, worker, (LPVOID)(size_t)i, 0, 0);
 }
 static int gpu_q = -1; extern int gpu_on; static u32 gpu_up_n; static void gpu_escribe_zona(u32 a, u32 ae); static void gpu_marca(u32 a, u32 ae);

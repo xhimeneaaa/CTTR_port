@@ -20,11 +20,16 @@ pushd "%OBJDIR%" || exit /b 1
 rem Strip profiling from generated code in the temporary build directory only.
 powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; $files=Get-ChildItem -LiteralPath (Join-Path $env:ROOT 'src\inst') -Filter 'p??.c'; if ($files.Count -ne 45) {throw 'Missing game sources'}; foreach ($f in $files) { $s=[IO.File]::ReadAllText($f.FullName) -replace 'fcnt\[[^\]]+\]\+\+;', '' -replace 'hk1\(c\);',''; [IO.File]::WriteAllText((Join-Path $env:OBJDIR $f.Name),$s) }"
 if errorlevel 1 goto fail
-cl /nologo /O2 /Ob2 /MP8 /w /DBOOT /c /I"%ROOT%src\inst" p??.c "%ROOT%src\inst\disp.c" "%ROOT%src\gpusrc\boot.c" "%ROOT%src\gpusrc\video.c"
+cl /nologo /O2 /Ob2 /MP8 /w /DBOOT /c /I"%ROOT%src\inst" p??.c "%ROOT%src\inst\disp.c" "%ROOT%src\gpusrc\boot.c"
 if errorlevel 1 goto fail
-link /nologo /STACK:268435456 /OUT:juego.exe p??.obj disp.obj boot.obj video.obj user32.lib gdi32.lib opengl32.lib winmm.lib synchronization.lib
+rem Optional local build for CPUs with AVX2 support.
+set "VIDEO_FLAGS="
+if /I "%~1"=="avx2" set "VIDEO_FLAGS=/arch:AVX2 /fp:precise"
+cl /nologo /O2 /Ob2 /w /DBOOT /c %VIDEO_FLAGS% /I"%ROOT%src\inst" "%ROOT%src\gpusrc\video.c"
 if errorlevel 1 goto fail
 rc /nologo /i "%ROOT%src" /fo launcher.res "%ROOT%src\launcher.rc"
+if errorlevel 1 goto fail
+link /nologo /STACK:268435456 /OUT:juego.exe p??.obj disp.obj boot.obj video.obj launcher.res user32.lib gdi32.lib opengl32.lib winmm.lib synchronization.lib
 if errorlevel 1 goto fail
 cl /nologo /O2 /W3 "%ROOT%launcher.c" launcher.res /Fe:CrashTTR.exe /link user32.lib comdlg32.lib
 if errorlevel 1 goto fail

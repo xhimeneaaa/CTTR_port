@@ -1,28 +1,35 @@
-# CTTR_port v0.1.2
+## Two-player split-screen on Windows
 
-## Fixes & Improvements
+Play on one PC with a keyboard and a controller or two compatible controllers. Select **Multiplayer** from the main menu. The game switches controls automatically.
 
-- **In-game FPS counter** Press <kbd>F5</kbd> to show the frame rate in green in the upper-left corner. It updates once a second and starts hidden. Press <kbd>F5</kbd> again to hide it.
-- **Performance improvements:** Fixed minor performance issues and optimized several routines to reduce stuttering and improve gameplay smoothness.
-- **Controller vibration:** Added vibration support for compatible controllers.
-- **Fixed first launch:** The game now starts immediately after ISO setup, without requiring a second launch.
-- **Automatic ISO extraction:** `CrashTTR.exe` automatically copies your ISO to `data\game.iso` and extracts `SLES_534.39`. No Python or external tools required.
-- **Improved save management:** Game saves now use `data\memory_card` directly, without creating additional folders or symbolic links.
-- **Fixed startup paths:** Improved file detection regardless of the installation directory.
-- **Improved window focus:** `controls.txt` opens without hiding the game window.
-- **Updated logging:** `data\game.log` is refreshed on every launch.
-- **Removed unnecessary debug output:** Disabled background profiling and automatic screenshots.
-- **Improved build system:** `build.bat` now supports compiling both the game and the launcher.
+- **Keyboard and one controller** — Player 1 uses the keyboard and Player 2 uses the controller.
+- **Two controllers** — Each player gets a controller. Use two XInput devices or two WinMM devices.
+- **Automatic switching** — Return to the main menu to use a single controller for Player 1 again. No extra keys or setup required.
 
-## How to Play
+## Performance and fixes
 
-1. Download and extract `CTTR_port-v0.1.2.zip`.
-2. Run `CrashTTR.exe`.
-3. Select your own legal *Crash Tag Team Racing* ISO (PAL / Europe version).
-4. Wait for the automatic setup to finish and enjoy!
+- Pixelated mode reuses scaling calculations and repeated rows without changing the output resolution.
+- The optional AVX2 build optimizes video processing on compatible CPUs. Performance varies by hardware and track, especially in split-screen races.
+- Press **F5** to show or hide the FPS counter. Multiplayer frame timings are recorded in `data\game.log` every five seconds.
+- The game window now shows the launcher icon in the title bar and on the Windows taskbar.
 
-> [!NOTE]
-> ISO selection is only required on the first launch. All necessary files are stored locally for future launches.
+## Which ZIP should I download?
 
-> [!IMPORTANT]
-> The original game is not included. You must provide your own legally obtained ISO.
+| Download | Choose this if |
+| --- | --- |
+| `CTTR_port-v0.1.3-windows-x64.zip` | You want the standard build or are unsure about CPU support. |
+| `CTTR_port-v0.1.3-windows-x64-avx2.zip` | Your CPU supports AVX2 and you want to try the optimized build. |
+
+## How to play
+
+1. Extract one Windows ZIP into a new folder. If upgrading, back up `data\memory_card` first.
+2. Run `CrashTTR.exe` and select your own PAL game ISO on first launch. The launcher sets up the game automatically.
+3. Choose **Multiplayer** for local play. Use two XInput controllers or two WinMM controllers if both players want gamepads. Mixed pairs are unsupported.
+
+## Planned releases
+
+- **v0.1.4** - Experimental two-player LAN races on the same local network.
+- **v0.1.5** - Private rooms and Internet play from separate networks.
+- **v0.1.6** - Multiplayer expansion and synchronization improvements.
+
+This build supports local play on one PC only.
