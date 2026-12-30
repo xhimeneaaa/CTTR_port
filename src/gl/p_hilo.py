@@ -26,11 +26,7 @@ A.append(r'''
 #define GK_LD(x) __atomic_load_n(&(x), __ATOMIC_ACQUIRE)
 #define GK_ST(x, v) __atomic_store_n(&(x), (v), __ATOMIC_RELEASE)
 #endif
-#ifdef __SWITCH__
-#define GKSZ (48u << 20)
-#else
 #define GKSZ (128u << 20)
-#endif
 static GK_TLS int soy_gl; static int gk_on; static u8 *gk_buf; static u64 gk_wr, gk_rd; static u64 gk_pub;
 typedef struct { u32 op, len; long long a[10]; } GkH;
 static void gk_espera(void) { static int k; if (++k & 63) _mm_pause(); else Sleep(0); }
@@ -60,7 +56,7 @@ for i, (n, ld, ar, d) in enumerate(F):
     if d: body += '      h->a[9] = dp != 0; if (dp && sz) memcpy(h + 1, dp, sz);\n'
     body += '      gk_manda(len); }\n'
     A.append('static void R_%s(%s) {\n%s}\n' % (n, params, body))
-    A.append('#ifdef __SWITCH__\n#define RL_%s glad_%s\n#else\n#define RL_%s %s\n#endif\n' % (n, n, n, ('%s_' % n) if ld else '(%s)' % n))
+    A.append('#define RL_%s %s\n' % (n, ('%s_' % n) if ld else '(%s)' % n))
     A.append('#ifdef %s\n#undef %s\n#endif\n#define %s(...) R_%s(__VA_ARGS__)\n' % (n, n, n, n))
 # ejecutor
 ex = ['static void gk_ejecuta(GkH *h) {\n    long long *a = h->a; const void *dp = (const void *)(h + 1); (void)dp;\n    switch (h->op) {\n']
@@ -77,21 +73,12 @@ LAYER_A = ''.join(A)
 assert s.count('/* ---------- shaders ---------- */') == 2; s = s.replace('/* ---------- shaders ---------- */', LAYER_A + '/* ---------- shaders ---------- */', 1)
 # parte B: ordenes con espera, dibujo, hilo
 B = r'''
-#ifdef __SWITCH__
-#define RL_glDrawArrays glad_glDrawArrays
-#define RL_glReadPixels glad_glReadPixels
-#define RL_glGenTextures glad_glGenTextures
-#define RL_glDeleteTextures glad_glDeleteTextures
-#define RL_glGenFramebuffers glad_glGenFramebuffers
-#define RL_glDeleteFramebuffers glad_glDeleteFramebuffers
-#else
 #define RL_glDrawArrays (glDrawArrays)
 #define RL_glReadPixels (glReadPixels)
 #define RL_glGenTextures (glGenTextures)
 #define RL_glDeleteTextures (glDeleteTextures)
 #define RL_glGenFramebuffers glGenFramebuffers_
 #define RL_glDeleteFramebuffers glDeleteFramebuffers_
-#endif
 /* ordenes especiales: dibujar (con sus vertices), leer pixeles y nombres nuevos (esperan) */
 static GLuint gk_tn[1024], gk_fn[256]; static int gk_ntn, gk_nfn;
 ''' + ''.join(ex) + r'''

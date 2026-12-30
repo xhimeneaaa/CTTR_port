@@ -1,12 +1,7 @@
-/* Dibujo con la grafica (OpenGL 3.3 core) para la Switch. Se activa con GPU=1.
+/* Dibujo con la grafica (OpenGL 3.3 core). Se activa con GPU=1.
    El dibujo por procesador sigue siendo el exacto; este es para velocidad.
    Zonas de imagen de la PS2 -> texturas RGBA16F (color/255, alfa/128) para que la mezcla del GS cuadre.
    Lo que el juego vuelve a leer de la memoria (paletas, copias, texturas de 8/4 bits) se baja de la grafica solo entonces. */
-#ifdef __SWITCH__
-#include <glad/glad.h>
-#include <EGL/egl.h>
-#define GPA(n) ((void *)eglGetProcAddress(n))
-#else
 #include <GL/gl.h>
 #define GPA(n) ((void *)wglGetProcAddress(n))
 typedef char GLchar; typedef ptrdiff_t GLsizeiptr; typedef ptrdiff_t GLintptr;
@@ -78,12 +73,10 @@ G_(void, glDeleteFramebuffers, (GLsizei, const GLuint *)) G_(void, glBlitFramebu
 #define glBlendEquation glBlendEquation_
 #define glBlitFramebuffer glBlitFramebuffer_
 #define glDeleteFramebuffers glDeleteFramebuffers_
-#endif
 
 int gpu_on = -1;
 static u32 gpu_bm[8], gpu_txn[4]; static u32 gpu_stat[8]; static u64 gpu_tc[8]; static u32 gpu_por[8]; static int gpu_motivo;                          /* lotes, vertices, zonas, texturas, bajadas, subidas, cambios */
 /* ---------- contexto ---------- */
-#ifndef __SWITCH__
 __declspec(dllexport) DWORD NvOptimusEnablement = 0;
 static LONG WINAPI gpu_exc(EXCEPTION_POINTERS *e) { static int n; if (e->ExceptionRecord->ExceptionCode >= 0xc0000000u && n++ < 3) { printf("EXCEPCION %lx en +%llx%c", e->ExceptionRecord->ExceptionCode, (unsigned long long)((char *)e->ExceptionRecord->ExceptionAddress - (char *)GetModuleHandleA(0)), 10); fflush(stdout); } return EXCEPTION_CONTINUE_SEARCH; }
 static int gpu_ctx(void) {
@@ -103,11 +96,6 @@ static int gpu_ctx(void) {
 #undef L_
     printf("GPU: %s | %s\n", glGetString(GL_RENDERER), glGetString(GL_VERSION)); return 1;
 }
-#else
-int gpu_ctx(void);                               /* en la Switch lo crea main_nx.c (EGL) */
-void gpu_swap(void);
-extern int nx_win_w, nx_win_h;
-#endif
 
 
 /* ---------- hilo propio para la grafica ----------
@@ -122,22 +110,13 @@ extern int nx_win_w, nx_win_h;
 #define GK_LD(x) __atomic_load_n(&(x), __ATOMIC_ACQUIRE)
 #define GK_ST(x, v) __atomic_store_n(&(x), (v), __ATOMIC_RELEASE)
 #endif
-#ifdef __SWITCH__
-#define GKSZ (48u << 20)
-#else
 #define GKSZ (128u << 20)
-#endif
 static GK_TLS int soy_gl; static int gk_on; static u8 *gk_buf; static u64 gk_wr, gk_rd; static u64 gk_pub;
 static volatile LONG gk_wait;
 typedef struct { u32 op, len; long long a[10]; } GkH;
 static void gk_espera(void) { static int k; if (++k & 63) _mm_pause(); else Sleep(0); }
 static void gk_pub_now(void) {
-#ifdef __SWITCH__
-    __atomic_store_n(&gk_pub, gk_wr, __ATOMIC_SEQ_CST);
-    if (__atomic_load_n(&gk_wait, __ATOMIC_SEQ_CST)) WakeByAddressAll((void *)&gk_pub);
-#else
     GK_ST(gk_pub, gk_wr);
-#endif
 }
 static u8 *gk_pide(int op, u32 datos, u32 *len) {      /* reserva sitio para una orden; devuelve la cabecera */
     u32 n = (u32)((sizeof(GkH) + datos + 15) & ~15u); u64 w = gk_wr; u32 o = (u32)(w & (GKSZ - 1));
@@ -148,116 +127,28 @@ static u8 *gk_pide(int op, u32 datos, u32 *len) {      /* reserva sitio para una
 static void gk_manda_b(u32 n, int imm) { gk_wr += n; if (imm || gk_wr - gk_pub >= 8192) gk_pub_now(); }
 static void gk_manda(u32 n) { gk_manda_b(n, 0); }
 static u32 gk_bpp(long long f, long long t) { u32 c = f == 0x1908 ? 4 : f == 0x1907 ? 3 : 1, z = (t == 0x1401 || t == 0x1400) ? 1 : (t == 0x1403 || t == 0x1402 || t == 0x140B) ? 2 : 4; return c * z; }
-#ifdef __SWITCH__
-#define RL_glBindTexture glad_glBindTexture
-#else
 #define RL_glBindTexture (glBindTexture)
-#endif
-#ifdef __SWITCH__
-#define RL_glUseProgram glad_glUseProgram
-#else
 #define RL_glUseProgram glUseProgram_
-#endif
-#ifdef __SWITCH__
-#define RL_glDisable glad_glDisable
-#else
 #define RL_glDisable (glDisable)
-#endif
-#ifdef __SWITCH__
-#define RL_glEnable glad_glEnable
-#else
 #define RL_glEnable (glEnable)
-#endif
-#ifdef __SWITCH__
-#define RL_glActiveTexture glad_glActiveTexture
-#else
 #define RL_glActiveTexture glActiveTexture_
-#endif
-#ifdef __SWITCH__
-#define RL_glUniform1i glad_glUniform1i
-#else
 #define RL_glUniform1i glUniform1i_
-#endif
-#ifdef __SWITCH__
-#define RL_glUniform4i glad_glUniform4i
-#else
 #define RL_glUniform4i glUniform4i_
-#endif
-#ifdef __SWITCH__
-#define RL_glUniform4f glad_glUniform4f
-#else
 #define RL_glUniform4f glUniform4f_
-#endif
-#ifdef __SWITCH__
-#define RL_glBindFramebuffer glad_glBindFramebuffer
-#else
 #define RL_glBindFramebuffer glBindFramebuffer_
-#endif
-#ifdef __SWITCH__
-#define RL_glTexParameteri glad_glTexParameteri
-#else
 #define RL_glTexParameteri (glTexParameteri)
-#endif
-#ifdef __SWITCH__
-#define RL_glFramebufferTexture2D glad_glFramebufferTexture2D
-#else
 #define RL_glFramebufferTexture2D glFramebufferTexture2D_
-#endif
-#ifdef __SWITCH__
-#define RL_glViewport glad_glViewport
-#else
 #define RL_glViewport (glViewport)
-#endif
-#ifdef __SWITCH__
-#define RL_glScissor glad_glScissor
-#else
 #define RL_glScissor (glScissor)
-#endif
-#ifdef __SWITCH__
-#define RL_glColorMask glad_glColorMask
-#else
 #define RL_glColorMask (glColorMask)
-#endif
-#ifdef __SWITCH__
-#define RL_glDepthFunc glad_glDepthFunc
-#else
 #define RL_glDepthFunc (glDepthFunc)
-#endif
-#ifdef __SWITCH__
-#define RL_glDepthMask glad_glDepthMask
-#else
 #define RL_glDepthMask (glDepthMask)
-#endif
-#ifdef __SWITCH__
-#define RL_glBlendFuncSeparate glad_glBlendFuncSeparate
-#else
 #define RL_glBlendFuncSeparate glBlendFuncSeparate_
-#endif
-#ifdef __SWITCH__
-#define RL_glBlendEquation glad_glBlendEquation
-#else
 #define RL_glBlendEquation glBlendEquation_
-#endif
-#ifdef __SWITCH__
-#define RL_glBlitFramebuffer glad_glBlitFramebuffer
-#else
 #define RL_glBlitFramebuffer glBlitFramebuffer_
-#endif
-#ifdef __SWITCH__
-#define RL_glFlush glad_glFlush
-#else
 #define RL_glFlush (glFlush)
-#endif
-#ifdef __SWITCH__
-#define RL_glTexSubImage2D glad_glTexSubImage2D
-#else
 #define RL_glTexSubImage2D (glTexSubImage2D)
-#endif
-#ifdef __SWITCH__
-#define RL_glTexImage2D glad_glTexImage2D
-#else
 #define RL_glTexImage2D (glTexImage2D)
-#endif
 static void R_glBindTexture(long long a0, long long a1) {
     if (!gk_on || soy_gl) { RL_glBindTexture(a0, a1); return; }
     { u32 len; GkH *h = (GkH *)gk_pide(10, 0, &len);
@@ -638,11 +529,6 @@ static const char *gpu_td =
 "}\n";
 static const char *gpu_vs2 = "#version 330 core\nlayout(location=0) in vec4 P; uniform vec4 uRt; void main() { gl_Position = vec4(P.x * 2.0 / uRt.x - 1.0, P.y * 2.0 / uRt.y - 1.0, 0.0, 1.0); }\n";
 static GLuint gpu_prog, gpu_cvp, gpu_tdp, gpu_paltex, gpu_tdfb, gpu_vao, gpu_vbo, gpu_fbo, gpu_fbr, gpu_tab[7];
-#ifdef __SWITCH__
-static GLuint gpu_prp, gpu_linsam; static GLint prUv;
-static const char *gpu_pr_vs = "#version 330 core\nuniform vec4 uUv;\nout vec2 vUv;\nvoid main() {\n  vec2 p = vec2((gl_VertexID == 1 || gl_VertexID == 2 || gl_VertexID == 4) ? 1.0 : 0.0, (gl_VertexID == 2 || gl_VertexID == 4 || gl_VertexID == 5) ? 1.0 : 0.0);\n  gl_Position = vec4(p.x * 2.0 - 1.0, 1.0 - p.y * 2.0, 0.0, 1.0);\n  vUv = uUv.xy + p * uUv.zw;\n}\n";
-static const char *gpu_pr_fs = "#version 330 core\nin vec2 vUv; uniform sampler2D tx; out vec4 o;\nvoid main() { o = vec4(texture(tx, vUv).rgb, 1.0); }\n";
-#endif
 static GLint mgD, mgRt, mgM; static GLuint gmr[4]; static int gmr_k; static GLuint gpu_mgp, gpu_gmt, gpu_mkt, gpu_tmpt, gpu_tmpf; static GLint tdQ, clC, clS, clRt; static GLuint gpu_clp, gpu_cbuf, gpu_clfb, gpu_idx; static GLint uRt, uA, uB, uT, uF, uBl, cvD, cvS, cvRt, tdD, tdS, tdX, tdRt; static GLuint gpu_t8, gpu_t4;
 static GLuint gpu_sh(GLenum t, const char *s) { GLuint h = glCreateShader(t); GLint ok; char l[2048]; glShaderSource(h, 1, &s, 0); glCompileShader(h); glGetShaderiv(h, GL_COMPILE_STATUS, &ok); if (!ok) { glGetShaderInfoLog(h, sizeof l, 0, l); printf("GPU shader: %s\n", l); } return h; }
 static GLuint gpu_pg(const char *v, const char *f) { GLuint p = glCreateProgram(); GLint ok; char l[2048]; glAttachShader(p, gpu_sh(GL_VERTEX_SHADER, v)); glAttachShader(p, gpu_sh(GL_FRAGMENT_SHADER, f)); glLinkProgram(p); glGetProgramiv(p, GL_LINK_STATUS, &ok); if (!ok) { glGetProgramInfoLog(p, sizeof l, 0, l); printf("GPU enlace: %s\n", l); } return p; }
@@ -680,37 +566,14 @@ static GLint vb_pon(const void *v, int n) {
     f = (GLint)(vb_off / sizeof(GV)); vb_off += (sz + 63) & ~63u; return f;
 }
 
-#ifdef __SWITCH__
-#define RL_glDrawArrays glad_glDrawArrays
-#define RL_glReadPixels glad_glReadPixels
-#define RL_glGenTextures glad_glGenTextures
-#define RL_glDeleteTextures glad_glDeleteTextures
-#define RL_glGenFramebuffers glad_glGenFramebuffers
-#define RL_glDeleteFramebuffers glad_glDeleteFramebuffers
-#else
 #define RL_glDrawArrays (glDrawArrays)
 #define RL_glReadPixels (glReadPixels)
 #define RL_glGenTextures (glGenTextures)
 #define RL_glDeleteTextures (glDeleteTextures)
 #define RL_glGenFramebuffers glGenFramebuffers_
 #define RL_glDeleteFramebuffers glDeleteFramebuffers_
-#endif
 /* ordenes especiales: dibujar (con sus vertices), leer pixeles y nombres nuevos (esperan) */
 static GLuint gk_tn[1024], gk_fn[256]; static int gk_ntn, gk_nfn;
-#ifdef __SWITCH__
-static void gk_present_exec(GLuint tex, int rw, int rh, int ox, int oy, int w, int h) {
-    RL_glBindFramebuffer(GL_FRAMEBUFFER, 0);
-    RL_glDisable(GL_SCISSOR_TEST); RL_glDisable(GL_DEPTH_TEST); RL_glDisable(GL_BLEND);
-    RL_glColorMask(1, 1, 1, 1); RL_glViewport(0, 0, nx_win_w, nx_win_h);
-    RL_glUseProgram(gpu_prp);
-    RL_glActiveTexture(GL_TEXTURE0); RL_glBindTexture(GL_TEXTURE_2D, tex);
-    glad_glBindSampler(0, gpu_linsam);
-    RL_glUniform4f(prUv, (GLfloat)ox / (GLfloat)rw, (GLfloat)oy / (GLfloat)rh, (GLfloat)w / (GLfloat)rw, (GLfloat)h / (GLfloat)rh);
-    RL_glDrawArrays(GL_TRIANGLES, 0, 6);
-    glad_glBindSampler(0, 0);
-    gpu_swap();
-}
-#endif
 static void gk_ejecuta(GkH *h) {
     long long *a = h->a; const void *dp = (const void *)(h + 1); (void)dp;
     switch (h->op) {
@@ -749,9 +612,6 @@ static void gk_corre(GkH *h) {
     case 4: RL_glGenFramebuffers(256, gk_fn); GK_ST(*(u64 *)(intptr_t)a[7], 1); break;
     case 5: RL_glDeleteTextures(1, (const GLuint *)&a[0]); break;
     case 6: RL_glDeleteFramebuffers(1, (const GLuint *)&a[0]); break;
-#ifdef __SWITCH__
-    case 7: gk_present_exec((GLuint)a[0], (int)a[1], (int)a[2], (int)a[3], (int)a[4], (int)a[5], (int)a[6]); break;
-#endif
     }
 }
 static void gk_espera_op(int op, long long *args, int na) {   /* manda y espera a que el hilo de la grafica la haga */
@@ -797,14 +657,7 @@ static DWORD WINAPI gk_hilo(LPVOID x) {
         while ((w = GK_LD(gk_pub)) == rd) {
             if (++k < 1000) _mm_pause();
             else {
-#ifdef __SWITCH__
-                InterlockedIncrement(&gk_wait);
-                if ((w = GK_LD(gk_pub)) == rd) { u64 v = rd; WaitOnAddress(&gk_pub, &v, 8, 2); }
-                InterlockedDecrement(&gk_wait);
-                k = 0;
-#else
                 Sleep(0);
-#endif
             }
         }
         while (rd < w) { h = (GkH *)(gk_buf + (rd & (GKSZ - 1))); if (h->op) gk_corre(h); rd += h->len; GK_ST(gk_rd, rd); } }
@@ -1288,16 +1141,6 @@ static void gpu_ini_real(void) {
     glVertexAttribPointer(0, 4, GL_FLOAT, 0, sizeof(GV), (void *)0); glVertexAttribPointer(1, 4, GL_UNSIGNED_BYTE, 0, sizeof(GV), (void *)28); glVertexAttribPointer(2, 3, GL_FLOAT, 0, sizeof(GV), (void *)16);
     glEnableVertexAttribArray(0); glEnableVertexAttribArray(1); glEnableVertexAttribArray(2);
     glGenFramebuffers(1, &gpu_fbo); glGenFramebuffers(1, &gpu_fbr);
-#ifdef __SWITCH__
-    gpu_prp = gpu_pg(gpu_pr_vs, gpu_pr_fs); glUseProgram(gpu_prp);
-    prUv = glGetUniformLocation(gpu_prp, "uUv"); glUniform1i(glGetUniformLocation(gpu_prp, "tx"), 0);
-    glGenSamplers(1, &gpu_linsam);
-    glSamplerParameteri(gpu_linsam, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-    glSamplerParameteri(gpu_linsam, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-    glSamplerParameteri(gpu_linsam, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-    glSamplerParameteri(gpu_linsam, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-    glUseProgram(gpu_prog);
-#endif
 }
 static GLuint dep_de(Rt *r, u32 zbp, u32 zps) {
     if (r->dep && r->zbp == (int)zbp) return r->dep;
@@ -1348,11 +1191,7 @@ static void gpu_flush_(void) {
     gu_ok = 1;
     DIBUJA(gvb, nv);
     gpu_stat[0]++; gpu_stat[1] += nv;
-#ifdef __SWITCH__
-    { static int fn = -1, c; if (fn < 0) { const char *e = getenv("FLUSHN"); fn = e ? atoi(e) : 0; } if (fn > 0 && ++c >= fn) { c = 0; glFlush(); } }
-#else
     { static int fn = -1, c; if (fn < 0) { const char *e = getenv("FLUSHN"); fn = e ? atoi(e) : 16; } if (fn > 0 && ++c >= fn) { c = 0; glFlush(); } }   /* que la grafica empiece ya */
-#endif
 }
 static int st_igual(const St *a, const St *b) {    /* lo que cambia como se pinta (el tipo de primitiva no) */
     if (!b) return 0;
@@ -1407,26 +1246,6 @@ static void gpu_prim_(int type, int n) {
 }
 /* enganches con el resto del GS */
 static void gpu_present(void) {
-#ifdef __SWITCH__
-    u64 *g = (u64 *)(hwmem + 0x800000); int c2 = (g[0] & 2) != 0;
-    u64 fb = g[c2 ? 0x90 / 8 : 0x70 / 8], di = g[c2 ? 0xa0 / 8 : 0x80 / 8];
-    u32 bp = (u32)(fb & 0x1ff) * 32, bw = (u32)(fb >> 9 & 63), f = (u32)(fb >> 15 & 31);
-    int ox = (int)(fb >> 32 & 0x7ff), oy = (int)(fb >> 43 & 0x7ff);
-    int w = (int)((di >> 32 & 0xfff) + 1) / (int)((di >> 23 & 15) + 1), h = (int)((di >> 44 & 0x7ff) + 1);
-    Rt *r;
-    if (gpu_on <= 0) return;
-    if (w > 1024) w = 1024; if (h > 576) h = 576; if (w < 16) w = 16; if (h < 16) h = 16;
-    if (!bw) bw = 1;
-    gpu_flush();
-    r = rt_busca(bp, bw, f);
-    rt_prepara(r, ox, oy, ox + w - 1, oy + h - 1);
-    gs_sucio = 1;
-    if (!gk_on || soy_gl) { gk_present_exec(r->tex, r->w, r->h, ox, oy, w, h); return; }
-    { u32 len; GkH *h_ = (GkH *)gk_pide(7, 0, &len);
-      h_->a[0] = (long long)r->tex; h_->a[1] = r->w; h_->a[2] = r->h;
-      h_->a[3] = ox; h_->a[4] = oy; h_->a[5] = w; h_->a[6] = h;
-      gk_manda_b(len, 1); }
-#endif
 }
 static void gpu_baja_zona(u32 a, u32 ae) { gpu_motivo = 3; mem_baja(a, ae); gpu_motivo = 0; }
 static void gpu_baja_vista(u32 a, u32 ae) { if (gpu_on <= 0) return; gpu_flush(); gpu_motivo = 4; mem_baja(a, ae > 0x4000 ? 0x4000 : ae); gpu_motivo = 0; }   /* la imagen que se ve */

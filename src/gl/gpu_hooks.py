@@ -13,10 +13,9 @@ r = sub(r, "static void r_touch(u32 a, u32 ae) {\n", "static int gpu_q = -1; ext
 r = sub(r, "static int r_defer(u32 a, u32 ae, const u8 *d, u32 n) {\n", "static int r_defer(u32 a, u32 ae, const u8 *d, u32 n) {\n    if (gpu_q > 0 && gpu_on) { gpu_up_n = n; gpu_escribe_zona(a, ae); gpu_up_n = 0; gpu_marca(a, ae); return 0; }\n")
 r = sub(r, 'int vn, v8;\n} St;', 'int vn, v8; u32 palgpu; int csa, cpsm; u64 palh;\n} St;')
 # imagen visible: con la grafica, lo pintado se baja antes de copiarlo a la pantalla
-r = sub(r, "    if (pfb != bp || nf == bp) return;", "    if (pfb != bp || nf == bp) return;\n#ifdef __SWITCH__\n    if (gpu_on > 0 && !getenv(\"SINPANTALLA\")) { gpu_present(); vl_frame(); return; }\n#endif")
 r = sub(r, "      if (sq && barok > 0 && rpub != flrp", "      if (gpu_on <= 0 && sq && barok > 0 && rpub != flrp")
 r = sub(r, "    FLR(13)\n    snap_do(o, n, bp); vl_frame();", "    FLR(13)\n    if (gpu_on > 0) gpu_baja_vista(bp, bp + (n + 255) / 256);\n    snap_do(o, n, bp); vl_frame();")
-r = sub(r, "static void snap_take(u32 nf) {", "extern int gpu_on; static void gpu_baja_vista(u32 a, u32 ae); static void gpu_present(void);\nstatic void snap_take(u32 nf) {")
+r = sub(r, "static void snap_take(u32 nf) {", "extern int gpu_on; static void gpu_baja_vista(u32 a, u32 ae);\nstatic void snap_take(u32 nf) {")
 r = r.rstrip() + '\n#include "gpu.h"\n'
 g = sub(g, "static void img_local(void) {\n", "static void gpu_baja_todo(void); static void gpu_recarga_todo(void); static void gpu_baja_zona(u32 a, u32 ae); static void gpu_baja_clut(u32 cbp, int cpsm, int csm2, int f, int csa); extern int gpu_on;\nstatic void img_local(void) {\n    if (gpu_on > 0) gpu_baja_todo();\n")
 g = sub(g, "    n = f == 0x13 || f == 0x1b ? 256 : 16; sombra = clut_hazard(", "    if (gpu_on > 0) gpu_baja_clut(cbp, cpsm, csm2, f, csa);\n    n = f == 0x13 || f == 0x1b ? 256 : 16; sombra = clut_hazard(")
@@ -29,8 +28,6 @@ if 'gs_flush(); if (h[0] == 9)' in q:
     q = sub(q, "if (h[0] >= 9) { gs_flush();", "if (h[0] >= 9) { gs_flush(); gpu_baja_todo();")
     open(d + '/gsq.h', 'w').write(q)
 v = open(d + '/video.c').read()
-if 'video_frame(' in v and 'gpu_baja_vista' not in v:
-    v = v.replace('    if (snap && snapbp == bp', '#ifdef __SWITCH__\n    if (gpu_on > 0 && (!snap || snapbp != bp)) { u32 nb = bw * 32 * (u32)((h + 31) / 32); gpu_baja_vista(bp, bp + nb + 1); }\n#endif\n    if (snap && snapbp == bp', 1)
 if 'printf("REPETIDO' in v and 'gpu_resumen' not in v:
     v = v.replace('printf("REPETIDO', 'if (gpu_on > 0) gpu_resumen(); printf("REPETIDO', 1)
 open(d + '/video.c', 'w').write(v)

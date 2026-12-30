@@ -1,10 +1,7 @@
-/* Dibujo con la grafica (OpenGL 3.3 core) para la Switch. Se activa con GPU=1.
+/* Dibujo con la grafica (OpenGL 3.3 core). Se activa con GPU=1.
    El dibujo por procesador sigue siendo el exacto; este es para velocidad.
    Zonas de imagen de la PS2 -> texturas RGBA16F (color/255, alfa/128) para que la mezcla del GS cuadre.
    Lo que el juego vuelve a leer de la memoria (paletas, copias, texturas de 8/4 bits) se baja de la grafica solo entonces. */
-#ifdef __SWITCH__
-#include <glad/glad.h>
-#else
 #include <GL/gl.h>
 typedef char GLchar; typedef ptrdiff_t GLsizeiptr; typedef ptrdiff_t GLintptr;
 #define GL_ARRAY_BUFFER 0x8892
@@ -75,12 +72,10 @@ G_(void, glDeleteFramebuffers, (GLsizei, const GLuint *)) G_(void, glBlitFramebu
 #define glBlendEquation glBlendEquation_
 #define glBlitFramebuffer glBlitFramebuffer_
 #define glDeleteFramebuffers glDeleteFramebuffers_
-#endif
 
 int gpu_on = -1;
 static u32 gpu_bm[8], gpu_txn[4]; static u32 gpu_stat[8]; static u64 gpu_tc[8]; static u32 gpu_por[8]; static int gpu_motivo;                          /* lotes, vertices, zonas, texturas, bajadas, subidas, cambios */
 /* ---------- contexto ---------- */
-#ifndef __SWITCH__
 __declspec(dllexport) DWORD NvOptimusEnablement = 0;
 static LONG WINAPI gpu_exc(EXCEPTION_POINTERS *e) { static int n; if (e->ExceptionRecord->ExceptionCode >= 0xc0000000u && n++ < 3) { printf("EXCEPCION %lx en +%llx%c", e->ExceptionRecord->ExceptionCode, (unsigned long long)((char *)e->ExceptionRecord->ExceptionAddress - (char *)GetModuleHandleA(0)), 10); fflush(stdout); } return EXCEPTION_CONTINUE_SEARCH; }
 static int gpu_ctx(void) {
@@ -100,9 +95,6 @@ static int gpu_ctx(void) {
 #undef L_
     printf("GPU: %s | %s\n", glGetString(GL_RENDERER), glGetString(GL_VERSION)); return 1;
 }
-#else
-int gpu_ctx(void);                               /* en la Switch lo crea main_nx.c (EGL) */
-#endif
 
 
 /* ---------- hilo propio para la grafica ----------
