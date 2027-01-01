@@ -178,21 +178,22 @@ static void mostrar_controles(void) {
     if (GetFileAttributesA(ruta) == INVALID_FILE_ATTRIBUTES) {
         FILE *t = fopen(ruta, "w");
         if (!t) return;
-        fputs("CONTROLES - Crash Tag Team Racing\n\n"
-              "Flechas  = mover\n"
-              "Z        = X\n"
-              "X        = circulo\n"
-              "A        = cuadrado\n"
-              "S        = triangulo\n"
-              "Enter    = START\n"
-              "Q / W    = L1 / R1\n"
-              "1 / 2    = L2 / R2\n\n"
-              "Individual: teclado o mando. Multijugador: J1 teclado y J2 mando, o un mando compatible por jugador.\n"
-              "Botones iguales a los de PS2 (Share = SELECT, Options = START).\n\n"
-              "F2 = proporcion 4:3 o estirado\n"
-              "F3 = suave o pixelado\n"
-              "F4 = cambiar idioma (se aplica al volver a abrir el juego)\nF5 = mostrar u ocultar FPS\n\n"
-              "El menu tarda unos 15 segundos. Cierra la ventana del juego para salir.\n", t);
+        fputs("CONTROLS - Crash Tag Team Racing\n\n"
+              "Arrow keys = move\n"
+              "Z          = X\n"
+              "X          = Circle\n"
+              "A          = Square\n"
+              "S          = Triangle\n"
+              "Enter      = START\n"
+              "Q / W      = L1 / R1\n"
+              "1 / 2      = L2 / R2\n\n"
+              "Single-player: keyboard or controller. Multiplayer: P1 keyboard and P2 controller, or one compatible controller per player.\n"
+              "Buttons match the PS2 layout (Share = SELECT, Options = START).\n\n"
+              "F2 = 4:3 or stretched aspect ratio\n"
+              "F3 = smooth or pixelated scaling\n"
+              "F4 = change language (applies on next launch)\n"
+              "F5 = show or hide FPS\n\n"
+              "The menu takes about 15 seconds to load. Close the game window to exit.\n", t);
         fclose(t);
     }
     STARTUPINFOA si = { sizeof(si) };
