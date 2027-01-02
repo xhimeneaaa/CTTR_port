@@ -126,5 +126,15 @@ Press <kbd>F5</kbd> to check the frame rate. Split-screen races can run slower t
 
 Close the game and back up `data\memory_card` outside the installation folder. Extract the latest release to a new folder and copy the **contents** of your backup into the new `data\memory_card` before launching. Keep the backup until you've loaded your save.
 
+## ⚖️ License and copyright
+
+**Copyright (c) 2026 xhimeneaaa**
+
+The [MIT License](LICENSE) applies only to the original code written by xhimeneaaa for CTTR_port. You may use, copy, modify, and redistribute that code, including commercially. Keep the copyright notice above and the MIT permission notice in all copies or substantial portions of the code.
+
+The license does not cover the original game code, assets, trademarks, or other third-party material. *Crash Tag Team Racing* and all associated intellectual property belong to their respective owners.
+
+CTTR_port is an unofficial, non-commercial fan project. It is not affiliated with or endorsed by Activision. You must provide your own legally obtained copy of the original game.
+
 [↑ Back to features](#features)
 
